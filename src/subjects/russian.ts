@@ -1,38 +1,42 @@
 import { createSeededRandom, shuffleWith } from "../domain/random";
 import type { ChoiceSubject } from "../core/choiceSubject";
-import words from "./russian-words.json";
+import curriculum from "./russian-words.json";
 
-function stressOptions(word: string) {
-  const plain = word.replace("\u0301", "");
-  return Array.from(plain).flatMap((letter, index) =>
-    "аеёиоуыэюя".includes(letter)
-      ? [plain.slice(0, index + 1) + "\u0301" + plain.slice(index + 1)]
-      : [],
-  );
-}
+// Some supplied distractors are valid in a different meaning or grammatical form.
+const contexts: Partial<Record<string, string>> = {
+  "петух": "На заборе кукарекает …",
+  "русский": "В школе мы учим … язык.",
+  "до свидания": "Что говорят при прощании?",
+  "скоро": "Поезд приедет …",
+  "стакан": "На столе стоит пустой …",
+  "яблоко": "На ветке висит одно спелое …",
+  "около": "Мы встретились … школы.",
+  "потом": "Сначала уроки, … прогулка.",
+  "трамвай": "К остановке подъехал один …",
+  "шоссе": "Машины едут по широкому …",
+  "Новый год": "Как называется праздник 1 января?",
+  "С Новым годом!": "Как поздравляют 1 января?",
+  "С днём рождения!": "Как поздравляют именинника?",
+};
 
 export const russian: ChoiceSubject = {
   id: "russian",
   title: "Словарные слова",
-  defaultGroups: ["first", "stress"],
-  groups: [
-    { id: "first", label: "Первые 16 слов" },
-    { id: "second", label: "Ещё 16 слов" },
-    { id: "stress", label: "Слова с ударением" },
-  ],
-  cards: words.map(([id, stressed, ...misspellings], index) => {
-    const spelling = misspellings.length > 0;
-    const answer = spelling ? stressed.replace("\u0301", "") : stressed;
+  defaultGroups: ["1"],
+  groups: [1, 2, 3, 4].map((grade) => ({ id: String(grade), label: grade + " класс" })),
+  cards: curriculum.words.map(({ word, grade, mask, options, answer }) => {
+    const [before, between, after] = mask.split("_");
+    const fill = (pair: string) => before + pair[0] + between + pair[1] + after;
     return {
-      id,
-      groups: [spelling ? (index < 16 ? "first" : "second") : "stress"],
+      id: word,
+      groups: [String(grade)],
       question(seed) {
-        const options = spelling ? [answer, ...misspellings] : stressOptions(stressed);
         return {
-          instruction: spelling ? "Как пишется слово?" : "Где ударение?",
-          recording: "audio/" + id + ".mp3",
-          answer,
-          options: shuffleWith(options, createSeededRandom(seed)),
+          instruction: "Выбери верное написание",
+          text: mask,
+          context: contexts[word],
+          answer: fill(answer),
+          options: shuffleWith(options.map(fill), createSeededRandom(seed)),
         };
       },
     };

@@ -35,7 +35,7 @@ function initial(subject: ChoiceSubject): Learner {
 function candidates(subject: ChoiceSubject, learner: Learner, now: number) {
   const { progress, settings } = learner;
   const day = calendar.dateKey(now);
-  const used = Object.values(progress).filter((entry) => entry.introducedDay === day).length;
+  const used = subject.cards.filter(({ id }) => progress[id]?.introducedDay === day).length;
   const due = subject.cards.filter(({ id }) => {
     const time = progress[id]?.memory.nextDueAt;
     return time != null && time <= now;

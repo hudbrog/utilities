@@ -100,12 +100,6 @@ for (const subject of ["russian", "multiplication"]) {
     if (!sw.includes(path)) throw new Error("Missing subject precache entry: " + path);
   }
   if (sw.includes("audio/en/") || sw.includes("curriculum-review.json")) throw new Error("English assets leaked into " + subject);
-  if (subject === "russian") {
-    const words = JSON.parse(await readFile("src/subjects/russian-words.json", "utf8"));
-    for (const [id] of words) {
-      const path = "audio/" + id + ".mp3";
-      if (!(await readFile(folder + path)).length || !sw.includes(path)) throw new Error("Missing dictation: " + id);
-    }
-  }
+  if (subject === "russian" && sw.includes(".mp3")) throw new Error("Unexpected Russian audio in precache");
 }
 console.log("Verified both subject installs and their offline assets.");

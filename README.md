@@ -96,7 +96,7 @@ and clear them after review. Flags work offline and are included in backups.
 The generated assets are checked in. A normal build needs only the usual JS
 dependencies. To add or correct a recording, see [the generator](tools/pronunciation/README.md).
 
-## Russian dictation and multiplication
+## Russian spelling and multiplication
 
 Three independently installable PWAs share the review state transitions in
 `src/core/review.ts`, FSRS-6, the study calendar, and queue helpers. English
@@ -105,7 +105,7 @@ keeps its existing URL, manifest identity, database and backup format.
 | App | Pages path | Content |
 | --- | --- | --- |
 | English | `/utilities/` | Existing Duolingo and workbook curricula |
-| Russian | `/utilities/russian/` | 32 spelling cards and 8 stress cards with locally cached dictation |
+| Russian | `/utilities/russian/` | 263 two-letter spelling exercises for grades 1–4 from «Школа России» |
 | Multiplication | `/utilities/multiplication/` | Factors 1–10, with one memory record per unordered pair |
 
 Each subject has its own worker, icons and IndexedDB database. Parents choose
@@ -116,8 +116,8 @@ same session without changing its FSRS schedule a second time.
 Run `pnpm dev:russian` or `pnpm dev:multiplication` to develop one of the new
 apps. The normal build produces all three in a single Pages artifact.
 
-Russian MP3s are generated with Piper's `ru_RU-denis-medium` voice. To rebuild,
-install `piper-tts` and FFmpeg, download the [voice and its adjacent JSON
-configuration](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium),
-then run `python tools/pronunciation/russian.py /path/to/ru_RU-denis-medium.onnx`.
-The generator checks primary stress against the marked vowel before synthesis.
+The Russian curriculum in `src/subjects/russian-words.json` supplies the mask,
+four letter pairs and the correct pair for each entry. The child sees the mask
+and chooses between four complete spellings. A brief context clarifies entries
+where a distractor is a real word or an inflected form. Grade 1 is selected initially;
+parents can enable any combination of grades in settings.

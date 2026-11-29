@@ -2,12 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { currentQuestion, PracticeStore, workload, type Learner } from "./practice";
 import "./choice.css";
 
-function Speaker() {
-  return <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
-  </svg>;
-}
-
 type Page = "home" | "study" | "settings";
 
 export function ChoiceApp({ store }: { store: PracticeStore }) {
@@ -16,10 +10,8 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
   const [page, setPage] = useState<Page>("home");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [audioState, setAudioState] = useState({ key: "", heard: false, failed: false });
   const [clock, setClock] = useState(Date.now);
   const lock = useRef(false);
-  const audio = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     void store.read().then(setLearner).catch(() => setError("Не удалось открыть прогресс. Попробуйте обновить страницу."));
     const refresh = () => setClock(Date.now());
@@ -47,30 +39,9 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
 
   const session = learner?.session;
   const question = learner && currentQuestion(learner);
-  const questionKey = session?.id + "/" + session?.cursor;
-  const recording = page === "study" ? question?.recording : undefined;
   const picked = session?.picked;
   const revealed = picked != null;
   const correct = revealed && picked === question?.answer;
-
-  function play(key: string) {
-    const player = audio.current;
-    if (!player) return;
-    player.currentTime = 0;
-    void player.play().then(() => setAudioState({ key, heard: true, failed: false })).catch((reason: unknown) => {
-      if (reason instanceof DOMException && reason.name === "AbortError") return;
-      setAudioState({ key, heard: false, failed: true });
-    });
-  }
-
-  useEffect(() => {
-    const player = audio.current;
-    if (!recording || !player) return;
-    player.src = recording;
-    setAudioState({ key: questionKey, heard: false, failed: false });
-    play(questionKey);
-    return () => { player.pause(); };
-  }, [recording, questionKey]);
 
   useEffect(() => {
     if (page !== "study" || !correct || !session || error) return;
@@ -102,7 +73,6 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
         {page === "home" ? "Для взрослого" : "К началу"}
       </button>}
     </header>
-    <audio ref={audio} preload="auto" />
     {error && <p role="alert" className="error">{error}</p>}
     {!learner || !today ? <p>{error ? "" : "Загрузка…"}</p>
     : page === "settings" ? <section className="sheet settings">
@@ -146,13 +116,15 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
       <div className="meter"><span>{session.cursor + 1} / {session.questions.length}</span>
         <progress value={session.cursor + 1} max={session.questions.length} aria-label="Ход занятия" /></div>
       <h1>{question.instruction}</h1>
-      {question.text && <p className="formula">{question.text}</p>}
-      {recording && <button className="listen" onClick={() => play(questionKey)}><Speaker />Послушать слово</button>}
-      {recording && audioState.key === questionKey && audioState.failed &&
-        <p role="status" className="muted">Нажми «Послушать слово», чтобы включить звук.</p>}
+      {question.context && <p className="word-context">{question.context}</p>}
+      {subject.id === "russian"
+        ? <p className="masked-word">{question.text.split(/(_)/).map((part, index) =>
+          part === "_" ? <span className="blank" key={index}><span aria-hidden="true">_</span><span className="sr-only"> пропуск </span></span> : part
+        )}</p>
+        : <p className="formula">{question.text}</p>}
       <div className="choices">{question.options.map((option) => <button key={option}
         className={(revealed && option === question.answer ? "right" : revealed && picked === option ? "wrong" : "")}
-        disabled={busy || revealed || (!!recording && (audioState.key !== questionKey || !audioState.heard))}
+        disabled={busy || revealed}
         onClick={() => void save(() => store.answer(session.id, session.cursor, option))}>{option}</button>)}</div>
       {revealed && <div className="feedback" role="status">
         <strong>{correct ? "Правильно!" : "Правильный ответ — " + question.answer}</strong>

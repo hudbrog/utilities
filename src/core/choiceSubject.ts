@@ -1,7 +1,7 @@
 export type ChoicePrompt = {
   instruction: string;
-  text?: string;
-  recording?: string;
+  text: string;
+  context?: string;
   answer: string;
   options: string[];
 };
