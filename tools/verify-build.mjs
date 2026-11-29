@@ -82,3 +82,24 @@ for (const [word, [pack, offset, length]] of Object.entries(audio.clips)) {
   }
 }
 console.log(`Verified ${vocabulary.size} English recordings in ${sizes.length} precached packs.`);
+
+for (const subject of ["russian", "multiplication"]) {
+  const base = "/utilities/" + subject + "/";
+  const folder = "dist/" + subject + "/";
+  const subjectManifest = JSON.parse(await readFile(folder + "manifest.webmanifest", "utf8"));
+  for (const field of ["id", "start_url", "scope"]) {
+    if (subjectManifest[field] !== base) throw new Error(subject + " has an incorrect " + field);
+  }
+  const shell = await readFile(folder + "index.html", "utf8");
+  const sw = await readFile(folder + "sw.js", "utf8");
+  for (const [, url] of shell.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const pathname = new URL(url, "https://example.org" + base).pathname;
+    if (!pathname.startsWith(base)) throw new Error("Unscoped subject asset: " + url);
+    const path = pathname.slice(base.length);
+    await access(folder + path);
+    if (!sw.includes(path)) throw new Error("Missing subject precache entry: " + path);
+  }
+  if (sw.includes("audio/en/") || sw.includes("curriculum-review.json")) throw new Error("English assets leaked into " + subject);
+  if (subject === "russian" && sw.includes(".mp3")) throw new Error("Unexpected Russian audio in precache");
+}
+console.log("Verified both subject installs and their offline assets.");

@@ -95,3 +95,35 @@ and clear them after review. Flags work offline and are included in backups.
 
 The generated assets are checked in. A normal build needs only the usual JS
 dependencies. To add or correct a recording, see [the generator](tools/pronunciation/README.md).
+
+## Russian spelling and multiplication
+
+Three independently installable PWAs share the review state transitions in
+`src/core/review.ts`, FSRS-6, the study calendar, and queue helpers. English
+keeps its existing URL, manifest identity, database and backup format.
+
+| App | Pages path | Content |
+| --- | --- | --- |
+| English | `/utilities/` | Existing Duolingo and workbook curricula |
+| Russian | `/utilities/russian/` | 263 two-letter spelling exercises for grades 1–4 from «Школа России» |
+| Multiplication | `/utilities/multiplication/` | 10 parent-selected blocks, one per first factor, with 100 independently scheduled ordered facts |
+
+Each subject has its own worker, icons and IndexedDB database. Parents choose
+which groups introduce new cards, the daily allowance and the session length.
+Previous cards remain eligible for review. A wrong answer returns later in the
+same session without changing its FSRS schedule a second time.
+
+Run `pnpm dev:russian` or `pnpm dev:multiplication` to develop one of the new
+apps. The normal build produces all three in a single Pages artifact.
+
+The Russian curriculum in `src/subjects/russian-words.json` supplies the mask,
+four letter pairs and the correct pair for each entry. The child sees the mask
+and chooses between four complete spellings. A brief context clarifies entries
+where a distractor is a real word or an inflected form. Grade 1 is selected initially;
+parents can enable any combination of grades in settings.
+
+Multiplication starts with no active blocks. Block 6 introduces `6 × 1` through
+`6 × 10`. The two orders of a fact have separate review schedules. Within each
+order, scheduled reviews alternate between choosing a product and choosing an
+expression. Reverse questions draw distractors from the current and selected
+blocks and exclude every other expression that yields the target product.

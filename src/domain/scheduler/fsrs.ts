@@ -1,4 +1,4 @@
-import type { FsrsRating } from "./model";
+import type { FsrsRating } from "../../core/review";
 
 // Adapted from ts-fsrs v5.4.1 (FSRS-6), MIT licensed.
 // https://github.com/open-spaced-repetition/ts-fsrs/tree/v5.4.1

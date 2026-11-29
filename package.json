@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.19.0",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --mode russian && vite build --mode multiplication",
     "build:verify": "node tools/verify-build.mjs",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
@@ -17,7 +17,9 @@
     "curriculum:prepare-approval": "node tools/curriculum-importer/prepare-approval.mjs",
     "curriculum:review-package": "node tools/curriculum-importer/build-review-package.mjs",
     "curriculum:validate": "node tools/curriculum-importer/validate-curriculum.mjs",
-    "curriculum:assemble": "node tools/curriculum-importer/assemble-curriculum.mjs"
+    "curriculum:assemble": "node tools/curriculum-importer/assemble-curriculum.mjs",
+    "dev:russian": "vite --mode russian --host 0.0.0.0",
+    "dev:multiplication": "vite --mode multiplication --host 0.0.0.0"
   },
   "dependencies": {
     "dexie": "4.4.4",
