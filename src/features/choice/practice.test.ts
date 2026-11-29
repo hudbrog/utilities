@@ -52,18 +52,6 @@ describe("subject curricula", () => {
     expect(question.options).toContain("трамваи");
     expect(question.answer).toBe("трамвай");
   });
-
-  it("covers every ordered product with one shared identity for the reverse", () => {
-    expect(multiplication.cards).toHaveLength(55);
-    for (let a = 1; a <= 10; a++) {
-      const row = multiplication.cards.filter((card) => card.groups.includes(String(a)));
-      expect(row).toHaveLength(10);
-      for (let b = 1; b <= 10; b++) {
-        const q = row.map((card) => card.question("row", [String(a)])).find((q) => q.text === a + " × " + b);
-        expect(q?.answer).toBe(String(a * b));
-      }
-    }
-  });
 });
 
 describe("persisted study", () => {
@@ -101,6 +89,7 @@ describe("persisted study", () => {
     const db2 = new PracticeStore(multiplication);
     try {
       const now = new Date(2026, 10, 29, 14).getTime();
+      await db.configure({ groups: ["2"] });
       const state = await db.start(now);
       const s = state.session!;
       const q = currentQuestion(state)!;

@@ -77,7 +77,7 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
     {!learner || !today ? <p>{error ? "" : "Загрузка…"}</p>
     : page === "settings" ? <section className="sheet settings">
       <h1>Настройки</h1>
-      <fieldset disabled={busy}><legend>Темы для новых заданий</legend>
+      <fieldset disabled={busy}><legend>{subject.id === "multiplication" ? "Блоки таблицы умножения" : "Темы для новых заданий"}</legend>
         <div className="topics">{subject.groups.map((group) => {
           const checked = learner.settings.groups.includes(group.id);
           return <label key={group.id}><input type="checkbox" checked={checked} onChange={() => void save(() =>
@@ -103,7 +103,9 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
         <div><strong>{today.available}</strong><span>новых доступно</span></div></div>
       {today.resumable || today.size > 0
         ? <button className="primary" disabled={busy} onClick={() => void save(() => store.start(), "study")}>{today.resumable ? "Продолжить занятие" : "Начать занятие"} <span aria-hidden="true">→</span></button>
-        : <p>{learner.settings.groups.length ? "На сегодня всё готово!" : "Выберите темы в разделе для взрослого."}</p>}
+        : subject.id === "multiplication" && !learner.settings.groups.length
+          ? <button className="primary" onClick={() => setPage("settings")}>Выбрать блоки для занятий</button>
+          : <p>{learner.settings.groups.length ? "На сегодня всё готово!" : "Выберите темы в разделе для взрослого."}</p>}
       {offline && <p className="offline">✓ Доступно без интернета</p>}
     </section>
     : !question || !session ? <section className="sheet">

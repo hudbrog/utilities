@@ -110,7 +110,8 @@ export class PracticeStore extends Dexie {
       const fresh = shuffleWith(unseen, createSeededRandom(id)).slice(
         0, Math.min(available, state.settings.sessionSize - reviews.length));
       const questions = interleave(reviews, fresh).map((card) => ({
-        ...card.question(id + card.id, state.settings.groups), cardId: card.id, retry: false,
+        ...card.question(id + card.id, state.settings.groups, state.progress[card.id]?.memory.reps ?? 0),
+        cardId: card.id, retry: false,
       }));
       if (questions.length) {
         state.session = { id, questions, cursor: 0, picked: null, correct: 0, mistakes: 0 };

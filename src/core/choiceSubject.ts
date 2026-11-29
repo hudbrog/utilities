@@ -9,7 +9,7 @@ export type ChoicePrompt = {
 export type ChoiceCard = {
   id: string;
   groups: string[];
-  question(seed: string, activeGroups: readonly string[]): ChoicePrompt;
+  question(seed: string, activeGroups: readonly string[], reviews?: number): ChoicePrompt;
 };
 
 export type ChoiceSubject = {
