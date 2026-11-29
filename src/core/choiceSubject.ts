@@ -1,0 +1,21 @@
+export type ChoicePrompt = {
+  instruction: string;
+  text?: string;
+  recording?: string;
+  answer: string;
+  options: string[];
+};
+
+export type ChoiceCard = {
+  id: string;
+  groups: string[];
+  question(seed: string, activeGroups: readonly string[]): ChoicePrompt;
+};
+
+export type ChoiceSubject = {
+  id: string;
+  title: string;
+  groups: { id: string; label: string }[];
+  cards: ChoiceCard[];
+  defaultGroups: string[];
+};

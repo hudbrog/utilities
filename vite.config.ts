@@ -1,31 +1,52 @@
+import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const appVersion = `${process.env.npm_package_version ?? "0.0.0"}+${process.env.GITHUB_SHA?.slice(0, 7) ?? "dev"}`;
 
-export default defineConfig({
-  base: "/utilities/",
-  define: {
-    __APP_VERSION__: JSON.stringify(appVersion),
-  },
-  plugins: [
-    react(),
-    VitePWA({
-      registerType: "prompt",
-      injectRegister: false,
-      manifest: false,
-      workbox: {
-        // Use the precache on the first open page as soon as the initial install completes.
-        clientsClaim: true,
-        cleanupOutdatedCaches: true,
-        globPatterns: ["**/*.{css,html,js,json,png,svg,webmanifest}", "audio/en/*.pack"],
-        dontCacheBustURLsMatching: /(?:^assets\/|[a-f\d]{16}\.pack$)/,
-        navigateFallback: "index.html",
+export default defineConfig(({ mode }) => {
+  const subject = mode === "russian" || mode === "multiplication" ? mode : "";
+  const base = subject ? `/utilities/${subject}/` : "/utilities/";
+  return {
+    root: subject || ".",
+    base,
+    build: { outDir: resolve("dist", subject), emptyOutDir: true },
+    define: { __APP_VERSION__: JSON.stringify(appVersion) },
+    plugins: [
+      react(),
+      {
+        name: "subject-public-assets",
+        apply: "serve",
+        configureServer(server) {
+          if (subject) return;
+          // In the combined dev server each subject still owns its public directory.
+          server.middlewares.use((request, _response, next) => {
+            request.url = request.url?.replace(
+              /^(\/utilities\/(?:russian|multiplication)\/)(?=audio\/|icons\/|manifest\.webmanifest)/,
+              "$1public/",
+            );
+            next();
+          });
+        },
       },
-    }),
-  ],
-  test: {
-    include: ["src/**/*.test.ts", "tools/**/*.test.mjs"],
-  },
+      VitePWA({
+        registerType: "prompt",
+        injectRegister: false,
+        manifest: false,
+        scope: base,
+        workbox: {
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
+          globPatterns: ["**/*.{css,html,js,json,png,svg,webmanifest}", ...(subject === "russian" ? ["audio/*.mp3"] : subject ? [] : ["audio/en/*.pack"])],
+          dontCacheBustURLsMatching: /(?:^assets\/|[a-f\d]{16}\.pack$)/,
+          navigateFallback: "index.html",
+          ...(subject ? { cacheId: "learning-" + subject } : {
+            globIgnores: ["russian/**", "multiplication/**"],
+            navigateFallbackDenylist: [/^\/utilities\/(?:russian|multiplication)(?:\/|$)/],
+          }),
+        },
+      }),
+    ],
+  };
 });

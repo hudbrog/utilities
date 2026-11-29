@@ -480,6 +480,11 @@ export function ParentApp({
             <button className="text-button diagnostics-link" onClick={() => void downloadApprovals()}>Скачать проверенные переводы</button>
             <button className="text-button diagnostics-link" onClick={openDiagnostics}>Диагностика устройства</button>
           </section>
+          <section className="parent-panel">
+            <h2>Другие тренажёры</h2>
+            <p><a href="/utilities/russian/">Словарные слова</a></p>
+            <p><a href="/utilities/multiplication/">Таблица умножения</a></p>
+          </section>
         </div>
       )}
       {word && <WordDetail word={word} close={() => setSelectedWord(null)} refresh={refresh} />}

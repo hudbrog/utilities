@@ -1,3 +1,4 @@
+import { interleave, separateAdjacentConcepts, insertRetry } from "../../core/queue";
 import type { ConceptDefinition, Direction } from "../curriculum/model";
 import type { ExerciseCapabilities, ExerciseType } from "../exercises/policy";
 import { selectExerciseType } from "../exercises/policy";
@@ -58,30 +59,6 @@ function introductionQuestion(
   };
 }
 
-function interleave<T>(left: readonly T[], right: readonly T[]): T[] {
-  const result: T[] = [];
-  const length = Math.max(left.length, right.length);
-  for (let index = 0; index < length; index += 1) {
-    if (left[index] !== undefined) result.push(left[index]);
-    if (right[index] !== undefined) result.push(right[index]);
-  }
-  return result;
-}
-
-function separateAdjacentConcepts(questions: readonly SessionQuestion[]): SessionQuestion[] {
-  const remaining = [...questions];
-  const result: SessionQuestion[] = [];
-  while (remaining.length > 0) {
-    const previousConceptId = result.at(-1)?.conceptId;
-    const differentIndex = previousConceptId === undefined
-      ? 0
-      : remaining.findIndex(({ conceptId }) => conceptId !== previousConceptId);
-    const nextIndex = differentIndex < 0 ? 0 : differentIndex;
-    result.push(remaining.splice(nextIndex, 1)[0]);
-  }
-  return result;
-}
-
 export function generateSession(input: SessionGenerationInput): SessionQuestion[] {
   const chunkSize = input.chunkSize ?? 15;
   const dailyQuota = input.dailyNewConceptQuota ?? 5;
@@ -123,12 +100,6 @@ export function insertRemediation(
   failedQuestion: SessionQuestion,
   seed: string,
 ): SessionQuestion[] {
-  if (failedQuestionIndex < 0 || failedQuestionIndex >= questions.length) {
-    throw new RangeError("Failed question index is outside the session");
-  }
-  const random = createSeededRandom(`${seed}:${failedQuestion.id}:${failedQuestionIndex}`);
-  const delay = 3 + Math.floor(random() * 3);
-  const insertionIndex = Math.min(questions.length, failedQuestionIndex + 1 + delay);
   const remediation: SessionQuestion = {
     ...failedQuestion,
     id: `remediation:${failedQuestion.id}:${failedQuestionIndex}`,
@@ -136,9 +107,7 @@ export function insertRemediation(
     sourceExerciseType: failedQuestion.sourceExerciseType ?? failedQuestion.exerciseType,
     kind: "remediation",
   };
-  const result = [...questions];
-  result.splice(insertionIndex, 0, remediation);
-  return result;
+  return insertRetry(questions, failedQuestionIndex, remediation, `${seed}:${failedQuestion.id}:${failedQuestionIndex}`);
 }
 
 export function shuffleEqualPriority<T>(values: readonly T[], seed: string): T[] {
