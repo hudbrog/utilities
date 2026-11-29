@@ -37,7 +37,10 @@ export default defineConfig(({ mode }) => {
         scope: base,
         workbox: {
           clientsClaim: true,
-          cleanupOutdatedCaches: true,
+          // Workbox legacy-cache cleanup matches scope substrings. The root
+          // scope also matches both child workers. Each worker still removes
+          // stale entries from its own current precache during activation.
+          cleanupOutdatedCaches: Boolean(subject),
           globPatterns: ["**/*.{css,html,js,json,png,svg,webmanifest}", ...(subject === "russian" ? ["audio/*.mp3"] : subject ? [] : ["audio/en/*.pack"])],
           dontCacheBustURLsMatching: /(?:^assets\/|[a-f\d]{16}\.pack$)/,
           navigateFallback: "index.html",
