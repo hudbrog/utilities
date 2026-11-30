@@ -1,3 +1,4 @@
+import { otherTrainerUrl } from "../../homeIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -482,8 +483,8 @@ export function ParentApp({
           </section>
           <section className="parent-panel">
             <h2>Другие тренажёры</h2>
-            <p><a href="/utilities/russian/">Словарные слова</a></p>
-            <p><a href="/utilities/multiplication/">Таблица умножения</a></p>
+            <p><a href={otherTrainerUrl("russian")}>Словарные слова</a></p>
+            <p><a href={otherTrainerUrl("multiplication")}>Таблица умножения</a></p>
           </section>
         </div>
       )}
