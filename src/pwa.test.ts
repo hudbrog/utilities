@@ -2,7 +2,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { checkForPwaUpdate } from "./pwaUpdate";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 function browserWith(registration: Partial<ServiceWorkerRegistration> | undefined, online = true) {
   const getRegistration = vi.fn(async () => registration as ServiceWorkerRegistration | undefined);
@@ -30,11 +33,45 @@ describe("manual PWA update checks", () => {
     expect(update).toHaveBeenCalledOnce();
   });
 
-  it("reports an installed waiting worker as available", async () => {
-    const waiting = {} as ServiceWorker;
-    const registration = { waiting, installing: null } as unknown as ServiceWorkerRegistration;
-    const update = vi.fn(async () => registration);
-    browserWith({ update, waiting, installing: null });
-    expect(await checkForPwaUpdate()).toBe("available");
+  it.each(["waiting", "installing"] as const)("detects a %s worker without another network check", async (key) => {
+    const update = vi.fn();
+    browserWith({ [key]: {} as ServiceWorker, update });
+    expect(await checkForPwaUpdate()).toBe(key === "waiting" ? "available" : "downloading");
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("returns control if the update check stalls and lets the parent retry", async () => {
+    vi.useFakeTimers();
+    const update = vi.fn().mockImplementationOnce(() => new Promise(() => {})).mockResolvedValue(undefined);
+    browserWith({ update });
+    const result = checkForPwaUpdate();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(await result).toBe("timeout");
+    expect(await checkForPwaUpdate()).toBe("current");
+  });
+
+  it("does not start a late network check after registration lookup times out", async () => {
+    vi.useFakeTimers();
+    const get = browserWith(undefined);
+    const update = vi.fn();
+    let finish!: (registration: ServiceWorkerRegistration) => void;
+    get.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+    const result = checkForPwaUpdate();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(await result).toBe("timeout");
+    finish({ update } as unknown as ServiceWorkerRegistration);
+    await Promise.resolve();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("reports the download if an installing worker appears during a pending check", async () => {
+    vi.useFakeTimers();
+    const registration = { installing: null as ServiceWorker | null, update: vi.fn(() => new Promise<ServiceWorkerRegistration>(() => {})) };
+    browserWith(registration);
+    const result = checkForPwaUpdate();
+    await vi.advanceTimersByTimeAsync(1);
+    registration.installing = {} as ServiceWorker;
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(await result).toBe("downloading");
   });
 });
