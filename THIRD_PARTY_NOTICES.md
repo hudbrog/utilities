@@ -34,3 +34,8 @@ The English clips were generated with [Kokoro-82M v1.0](https://huggingface.co/h
 voice `af_heart`, using [Misaki](https://github.com/hexgrad/misaki) for American
 English pronunciations and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)
 for offline synthesis. The app ships the resulting recordings.
+
+## Russian pronunciation audio
+
+The optional spelling hints use recordings synthesized with [Piper](https://github.com/OHF-Voice/piper1-gpl)
+and the [Russian Denis medium voice](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium).

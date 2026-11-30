@@ -130,7 +130,7 @@ export function LearnerApp({ openDiagnostics }: { openDiagnostics: () => void })
       await playEnglish(snapshot.concept.en, "prompt");
     } catch (error) {
       if (currentQuestionId.current === question.id && promptPlaybackId.current === playbackId) {
-        setPromptAudioError(messageFor(error) === "english-audio-needs-tap" ? "tap" : "failed");
+        setPromptAudioError(messageFor(error) === "recorded-audio-needs-tap" ? "tap" : "failed");
       }
     } finally {
       if (currentQuestionId.current === question.id && promptPlaybackId.current === playbackId) setPromptPlaying(false);

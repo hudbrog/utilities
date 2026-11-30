@@ -1,11 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { currentQuestion, PracticeStore, workload, type Learner } from "./practice";
 import { homeIconSubject, isIconSubject, setHomeIconSubject } from "../../homeIcon";
 import "./choice.css";
 
 type Page = "home" | "study" | "settings";
 
-export function ChoiceApp({ store }: { store: PracticeStore }) {
+interface ChoiceAppProps {
+  store: PracticeStore;
+  AudioHint?: ComponentType<{ word: string }>;
+}
+
+export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
   const subject = store.subject;
   const [learner, setLearner] = useState<Learner>();
   const [page, setPage] = useState<Page>("home");
@@ -151,6 +156,7 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
           part === "_" ? <span className="blank" key={index}><span aria-hidden="true">_</span><span className="sr-only"> пропуск </span></span> : part
         )}</p>
         : <p className="formula">{question.text}</p>}
+      {AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} />}
       <div className="choices">{question.options.map((option) => <button key={option}
         className={(revealed && option === question.answer ? "right" : revealed && picked === option ? "wrong" : "")}
         disabled={busy || revealed}

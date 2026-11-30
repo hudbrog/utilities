@@ -63,25 +63,31 @@ const audio = JSON.parse(await readFile("src/generated/englishAudio.json", "utf8
 const workbook = JSON.parse(await readFile("dist/academy-stars-1.json", "utf8"));
 const worker = await readFile("dist/sw.js", "utf8");
 const vocabulary = new Set([...reviewPackage.proposals, ...workbook.concepts].map(({ en }) => en.trim().toLowerCase()));
-for (const word of vocabulary) {
-  if (!Object.hasOwn(audio.clips, word)) throw new Error(`Missing English recording: ${word}`);
-}
-const sizes = await Promise.all(audio.packs.map(async (name) => {
-  const path = "audio/en/" + name;
-  const bytes = await readFile("dist/" + path);
-  const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
-  if (!name.endsWith("-" + hash + ".pack") || !worker.includes(path)) {
-    throw new Error("Invalid or unprecached pronunciation pack: " + path);
+async function verifyRecordings(audio, vocabulary, folder, prefix, sw) {
+  for (const word of vocabulary) {
+    if (!Object.hasOwn(audio.clips, word)) throw new Error("Missing recording: " + word);
   }
-  return bytes.length;
-}));
-for (const [word, [pack, offset, length]] of Object.entries(audio.clips)) {
-  if (!Number.isInteger(pack) || sizes[pack] == null || !Number.isInteger(offset) || offset < 0 ||
-      !Number.isInteger(length) || length <= 0 || offset + length > sizes[pack]) {
-    throw new Error("Invalid clip bounds: " + word);
+  const sizes = await Promise.all(audio.packs.map(async (name) => {
+    const path = prefix + name;
+    const bytes = await readFile(folder + path);
+    const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+    if (!name.endsWith("-" + hash + ".pack") || !sw.includes(path)) {
+      throw new Error("Invalid or unprecached pronunciation pack: " + folder + path);
+    }
+    return bytes.length;
+  }));
+  for (const [word, [pack, offset, length]] of Object.entries(audio.clips)) {
+    if (!Number.isInteger(pack) || sizes[pack] == null || !Number.isInteger(offset) || offset < 0 ||
+        !Number.isInteger(length) || length <= 0 || offset + length > sizes[pack]) {
+      throw new Error("Invalid clip bounds: " + word);
+    }
   }
+  console.log(`Verified ${vocabulary.size} recordings in ${sizes.length} precached packs under ${folder}${prefix}.`);
 }
-console.log(`Verified ${vocabulary.size} English recordings in ${sizes.length} precached packs.`);
+
+await verifyRecordings(audio, vocabulary, "dist/", "audio/en/", worker);
+const russianAudio = JSON.parse(await readFile("src/generated/russianAudio.json", "utf8"));
+const { words } = JSON.parse(await readFile("src/subjects/russian-words.json", "utf8"));
 
 for (const subject of ["russian", "multiplication"]) {
   const base = "/utilities/" + subject + "/";
@@ -100,6 +106,10 @@ for (const subject of ["russian", "multiplication"]) {
     if (!sw.includes(path)) throw new Error("Missing subject precache entry: " + path);
   }
   if (sw.includes("audio/en/") || sw.includes("curriculum-review.json")) throw new Error("English assets leaked into " + subject);
-  if (subject === "russian" && sw.includes(".mp3")) throw new Error("Unexpected Russian audio in precache");
+  if (subject === "russian") {
+    await verifyRecordings(russianAudio, new Set(words.map(({ word }) => word)), folder, "audio/", sw);
+  } else if (sw.includes("audio/")) {
+    throw new Error("Pronunciation packs leaked into multiplication");
+  }
 }
 console.log("Verified both subject installs and their offline assets.");
