@@ -2,6 +2,7 @@ export type ChoicePrompt = {
   instruction: string;
   text: string;
   context?: string;
+  spokenSentence?: string;
   answer: string;
   options: string[];
 };

@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { currentQuestion, PracticeStore, workload, type Learner } from "./practice";
 import { homeIconSubject, isIconSubject, setHomeIconSubject } from "../../homeIcon";
+import { usePwa } from "../../pwa";
+import { DiagnosticsApp } from "../diagnostics/DiagnosticsApp";
+import { ChoiceParent } from "./ChoiceParent";
+import type { ParentTab } from "../parent/ParentShell";
 import "./choice.css";
 
-type Page = "home" | "study" | "settings";
+type Page = "home" | "study" | "settings" | "diagnostics";
 
 interface ChoiceAppProps {
   store: PracticeStore;
-  AudioHint?: ComponentType<{ word: string }>;
+  offlineAssets?: readonly string[];
+  AudioHint?: ComponentType<{ word: string; sentence?: string }>;
 }
 
-export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
+export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
   const subject = store.subject;
+  const [tab, setTab] = useState<ParentTab>("settings");
+  const tools = usePwa(offlineAssets);
+  const offline = tools.pwa.offlineReady;
   const [learner, setLearner] = useState<Learner>();
   const [page, setPage] = useState<Page>("home");
   const [busy, setBusy] = useState(false);
@@ -57,21 +65,6 @@ export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
     return () => clearTimeout(timer);
   }, [page, correct, session, store, error]);
 
-  const [offline, setOffline] = useState(false);
-  useEffect(() => {
-    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
-    // A root English worker may already control this tab on its first visit.
-    // Only this subject's active registration has all of its offline material.
-    const url = new URL("sw.js", document.baseURI);
-    void navigator.serviceWorker.register(url).then((registration) => {
-      if (registration.active) setOffline(true);
-      const worker = registration.installing ?? registration.waiting;
-      worker?.addEventListener("statechange", () => {
-        if (worker.state === "activated") setOffline(true);
-      });
-    }).catch(() => { /* Online practice still works if storage is unavailable. */ });
-  }, []);
-
   function changeIcon(pin: boolean) {
     if (!isIconSubject(subject.id)) return;
     try {
@@ -88,6 +81,12 @@ export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
   }
 
   const today = learner && workload(subject, learner, clock);
+  if (page === "diagnostics") return <DiagnosticsApp title={subject.title} subject={subject.id}
+    tools={tools} closeDiagnostics={() => setPage("settings")} />;
+  if (page === "settings" && learner) return <ChoiceParent store={store} learner={learner} busy={busy} clock={clock}
+    tab={tab} setTab={setTab} close={() => setPage("home")} configure={(patch) => void save(() => store.configure(patch))}
+    onRestored={setLearner} pinned={pinned === subject.id} resetIcon={() => changeIcon(false)} tools={tools} error={error}
+    openDiagnostics={() => setPage("diagnostics")} />;
   return <main className={"practice theme-" + subject.id}>
     <header className="mast">
       <span className="mark" aria-hidden="true">{subject.id === "russian" ? "А́" : "×"}</span>
@@ -98,32 +97,6 @@ export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
     </header>
     {error && <p role="alert" className="error">{error}</p>}
     {!learner || !today ? <p>{error ? "" : "Загрузка…"}</p>
-    : page === "settings" ? <section className="sheet settings">
-      <h1>Настройки</h1>
-      <fieldset disabled={busy}><legend>{subject.id === "multiplication" ? "Блоки таблицы умножения" : "Темы для новых заданий"}</legend>
-        <div className="topics">{subject.groups.map((group) => {
-          const checked = learner.settings.groups.includes(group.id);
-          return <label key={group.id}><input type="checkbox" checked={checked} onChange={() => void save(() =>
-            store.configure({ groups: checked ? learner.settings.groups.filter((id) => id !== group.id) : [...learner.settings.groups, group.id] }))} />{group.label}</label>;
-        })}</div>
-      </fieldset>
-      <label className="setting">Новых заданий в день
-        <select disabled={busy} value={learner.settings.newPerDay} onChange={(e) => void save(() => store.configure({ newPerDay: Number(e.target.value) }))}>
-          {[0, 3, 5, 10, 15, 20, 50].map((n) => <option key={n}>{n}</option>)}
-        </select>
-      </label>
-      <label className="setting">Длина занятия
-        <select disabled={busy} value={learner.settings.sessionSize} onChange={(e) => void save(() => store.configure({ sessionSize: Number(e.target.value) }))}>
-          {[5, 10, 15, 20, 30, 50].map((n) => <option key={n}>{n}</option>)}
-        </select>
-      </label>
-      <p className="muted">Уже начатые задания вернутся в день повторения.</p>
-      {pinned === subject.id && <div className="icon-setting">
-        <p>С этой иконки открывается «{subject.title}».</p>
-        <button className="link" onClick={() => changeIcon(false)}>Вернуть запуск английского</button>
-      </div>}
-      <button className="primary" onClick={() => setPage("home")}>Готово</button>
-    </section>
     : page === "home" ? <section className="sheet">
       <h1>Занятие на сегодня</h1>
       <div className="counts"><div><strong>{today.due}</strong><span>на повторение</span></div>
@@ -131,7 +104,7 @@ export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
       {today.resumable || today.size > 0
         ? <button className="primary" disabled={busy} onClick={() => void save(() => store.start(), "study")}>{today.resumable ? "Продолжить занятие" : "Начать занятие"} <span aria-hidden="true">→</span></button>
         : subject.id === "multiplication" && !learner.settings.groups.length
-          ? <button className="primary" onClick={() => setPage("settings")}>Выбрать блоки для занятий</button>
+          ? <button className="primary" onClick={() => { setTab("course"); setPage("settings"); }}>Выбрать блоки для занятий</button>
           : <p>{learner.settings.groups.length ? "На сегодня всё готово!" : "Выберите темы в разделе для взрослого."}</p>}
       {offline && <p className="offline">✓ Доступно без интернета</p>}
       {fromEnglishIcon && pinned !== subject.id && <div className="icon-setting">
@@ -156,7 +129,7 @@ export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
           part === "_" ? <span className="blank" key={index}><span aria-hidden="true">_</span><span className="sr-only"> пропуск </span></span> : part
         )}</p>
         : <p className="formula">{question.text}</p>}
-      {AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} />}
+      {AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} sentence={question.spokenSentence} />}
       <div className="choices">{question.options.map((option) => <button key={option}
         className={(revealed && option === question.answer ? "right" : revealed && picked === option ? "wrong" : "")}
         disabled={busy || revealed}

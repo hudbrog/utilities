@@ -1,3 +1,4 @@
+import { currentTrainerId } from "../../homeIcon";
 import type { SpeechLocale } from "./recognition";
 import { findEnglishClip, playEnglishClip } from "./englishAudio";
 import { pickBestVoice } from "./voiceSelection";
@@ -5,7 +6,7 @@ import { pickBestVoice } from "./voiceSelection";
 const MIN_COMPLETION_TIMEOUT_MS = 2_500;
 const MAX_COMPLETION_TIMEOUT_MS = 10_000;
 const MAX_DIAGNOSTICS = 40;
-const DIAGNOSTICS_KEY = "english-srs-tts-diagnostics-v1";
+const DIAGNOSTICS_KEY = currentTrainerId() + "-srs-tts-diagnostics-v1";
 const TIMEOUT_RECOVERY_MS = 150;
 
 export type SpeechSource = "answer" | "prompt" | "replay" | "diagnostic";

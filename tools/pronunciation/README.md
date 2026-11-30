@@ -42,9 +42,11 @@ base=https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/denis/med
 curl -fL "$base/$model" -o ".curriculum/$model"
 curl -fL "$base/$model.json" -o ".curriculum/$model.json"
 python tools/pronunciation/russian.py ".curriculum/$model"
+python tools/pronunciation/russian.py --sentences ".curriculum/$model"
 pnpm build && pnpm build:verify
 ```
 
-The generator uses the full word as the lookup key. Adjust `SPOKEN` for
-context-specific readings, stress or dates. Commit the packs under
-`russian/public/audio/` together with `src/generated/russianAudio.json`.
+The two commands generate word and sentence packs independently. Each index uses
+the exact word or sentence as its lookup key. Adjust `SPOKEN` for stress or
+dates. Commit the packs under `russian/public/audio/` together with the
+corresponding index in `src/generated/`.

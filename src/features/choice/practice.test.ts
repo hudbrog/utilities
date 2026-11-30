@@ -6,6 +6,7 @@ import { newReviewState } from "../../core/review";
 import { russian } from "../../subjects/russian";
 import { multiplication } from "../../subjects/multiplication";
 import { currentQuestion, PracticeStore, workload } from "./practice";
+import { exportPracticeBackup, inspectPracticeBackup } from "./backup";
 
 describe("subject curricula", () => {
   it("produces four or five unique choices and exactly one correct answer", () => {
@@ -27,23 +28,38 @@ describe("subject curricula", () => {
     const cards = new Map(russian.cards.map((card) => [card.id, card]));
     expect(cards.size).toBe(curriculum.words.length);
     expect(russian.groups.map((group) => group.id)).toEqual(["1", "2", "3", "4"]);
-    for (const { word, grade, mask, options, answer } of curriculum.words) {
+    for (const { word, grade, mask, options, answer, context } of curriculum.words) {
       const card = cards.get(word)!;
       expect(card.groups).toEqual([String(grade)]);
       const q = card.question("seed", []);
-      const blanks = Array.from(mask).flatMap((char, i) => char === "_" ? [i] : []);
-      expect(blanks).toHaveLength(2);
+      const parts = mask.split("_");
+      expect(parts).toHaveLength(3);
       expect(options).toHaveLength(4);
-      expect(options.every((pair) => /^[а-яё]{2}$/iu.test(pair))).toBe(true);
+      expect(options.every((pair) => /^[а-яё-]{2}$/iu.test(pair))).toBe(true);
+      expect(options).toContain(answer);
       expect(q.text).toBe(mask);
       expect(q.answer).toBe(word);
-      expect(blanks.map((i) => word[i]).join("")).toBe(answer);
-      expect(q.options).toHaveLength(4);
-      expect(q.options.map((text) => blanks.map((i) => text[i]).join("")).sort()).toEqual([...options].sort());
-      for (const text of q.options) {
-        expect(Array.from(text, (c, i) => blanks.includes(i) ? "_" : c).join("")).toBe(mask);
+      const expected = options.map(([first, second]) =>
+        parts[0] + (first === "-" ? "" : first) + parts[1] + (second === "-" ? "" : second) + parts[2]);
+      expect([...q.options].sort()).toEqual(expected.sort());
+      expect(q.spokenSentence).toBe(context);
+      if (context) {
+        expect(q.context).toContain("…");
+        expect(q.context!.toLowerCase()).not.toContain(word.toLowerCase());
       }
     }
+  });
+
+  it("supports omissions in distractors and in the correct spelling", () => {
+    const question = (word: string) => russian.cards.find((card) => card.id === word)!.question("seed", []);
+    expect(question("пассажир")).toMatchObject({
+      text: "п_с_ажир", answer: "пассажир",
+      options: expect.arrayContaining(["пасажир", "пассажир", "посажир", "поссажир"]),
+    });
+    expect(question("пенал")).toMatchObject({
+      text: "п_нал_", answer: "пенал", context: "В портфеле лежит …",
+      options: expect.arrayContaining(["пенал", "пеналь", "пинал", "пиналь"]),
+    });
   });
 
   it("disambiguates two valid inflections without changing the supplied choices", () => {
@@ -116,5 +132,28 @@ describe("persisted study", () => {
       db2.close();
       await db.delete();
     }
+  });
+});
+
+describe("subject backups", () => {
+  it("restores a scored session atomically, validates the subject and rejects broken references", async () => {
+    const store = new PracticeStore(multiplication);
+    try {
+      await store.configure({ groups: ["6"] });
+      const { session } = await store.start();
+      await store.answer(session!.id, 0, session!.questions[0].answer);
+      const backup = await exportPracticeBackup(store);
+      const decoded = inspectPracticeBackup(JSON.parse(JSON.stringify(backup)), multiplication);
+      expect(() => inspectPracticeBackup(backup, russian)).toThrow("другому тренажёру");
+      const broken = structuredClone(backup);
+      broken.learner.progress = {};
+      expect(() => inspectPracticeBackup(broken, multiplication)).toThrow();
+      await store.advance(session!.id, 0);
+      const restored = await store.restore(decoded.learner);
+      expect(restored.progress).toEqual(backup.learner.progress);
+      expect(restored.session).toEqual({ ...backup.learner.session, id: expect.any(String) });
+      expect(restored.session!.id).not.toBe(session!.id);
+      expect(await store.advance(session!.id, 0)).toEqual(restored);
+    } finally { await store.delete(); }
   });
 });

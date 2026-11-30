@@ -1,5 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 
+import { currentTrainerId } from "../../homeIcon";
+
 export type GateStatus = "untested" | "passed" | "failed";
 
 export type GateResult = {
@@ -19,7 +21,7 @@ class Stage0Database extends Dexie {
   gateResults!: EntityTable<GateResult, "id">;
 
   constructor() {
-    super("english-srs-stage0");
+    super(currentTrainerId() + "-srs-stage0");
     this.version(1).stores({
       probes: "++id, createdAt",
       gateResults: "id, updatedAt",

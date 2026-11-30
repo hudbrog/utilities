@@ -90,6 +90,14 @@ export class PracticeStore extends Dexie {
     });
   }
 
+  async restore(learner: Learner) {
+    // Invalidate answers still queued by another tab for the pre-restore session.
+    const session = learner.session && { ...learner.session, id: crypto.randomUUID() };
+    const restored = { ...learner, session };
+    await this.learners.put(restored);
+    return restored;
+  }
+
   configure(settings: Partial<Settings>) {
     return this.change((state) => {
       if (settings.groups) state.settings.groups = [...new Set(settings.groups)].filter(
