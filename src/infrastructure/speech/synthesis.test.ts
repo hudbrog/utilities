@@ -144,8 +144,8 @@ describe("speech synthesis", () => {
   });
 
   it("reports an unavailable recording without silently switching voices", async () => {
-    vi.mocked(playEnglishClip).mockRejectedValueOnce(new Error("english-audio-pack-unavailable"));
-    await expect(speak("cat", "en-US")).rejects.toThrow("english-audio-pack-unavailable");
+    vi.mocked(playEnglishClip).mockRejectedValueOnce(new Error("recorded-audio-pack-unavailable"));
+    await expect(speak("cat", "en-US")).rejects.toThrow("recorded-audio-pack-unavailable");
     expect(synth.speak).not.toHaveBeenCalled();
   });
 

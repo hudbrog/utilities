@@ -27,3 +27,24 @@ Each pack contains independent 24 kHz mono MP3 clips. Its index stores the pack
 number, byte offset and length for each word. Existing packs supply unchanged clips
 on the next run. The stable buckets keep unrelated packs intact across updates.
 Commit `public/audio/en/` and `src/generated/englishAudio.json` together.
+
+## Russian spelling hints
+
+Run the following from the repository root with FFmpeg available. Keep the
+voice model and its adjacent configuration file in the same directory.
+
+```sh
+python3 -m venv .curriculum/piper-env
+. .curriculum/piper-env/bin/activate
+pip install 'piper-tts==1.8.0'
+model=ru_RU-denis-medium.onnx
+base=https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/denis/medium
+curl -fL "$base/$model" -o ".curriculum/$model"
+curl -fL "$base/$model.json" -o ".curriculum/$model.json"
+python tools/pronunciation/russian.py ".curriculum/$model"
+pnpm build && pnpm build:verify
+```
+
+The generator uses the full word as the lookup key. Adjust `SPOKEN` for
+context-specific readings, stress or dates. Commit the packs under
+`russian/public/audio/` together with `src/generated/russianAudio.json`.

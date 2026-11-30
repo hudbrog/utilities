@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
           // In the combined dev server each subject still owns its public directory.
           server.middlewares.use((request, _response, next) => {
             request.url = request.url?.replace(
-              /^(\/utilities\/(?:russian|multiplication)\/)(?=icons\/|manifest\.webmanifest)/,
+              /^(\/utilities\/(?:russian|multiplication)\/)(?=audio\/|icons\/|manifest\.webmanifest)/,
               "$1public/",
             );
             next();
@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
           // scope also matches both child workers. Each worker still removes
           // stale entries from its own current precache during activation.
           cleanupOutdatedCaches: Boolean(subject),
-          globPatterns: ["**/*.{css,html,js,json,png,svg,webmanifest}", ...(subject ? [] : ["audio/en/*.pack"])],
+          globPatterns: ["**/*.{css,html,js,json,png,svg,webmanifest}", ...(subject === "multiplication" ? [] : ["audio/**/*.pack"])],
           dontCacheBustURLsMatching: /(?:^assets\/|[a-f\d]{16}\.pack$)/,
           navigateFallback: "index.html",
           ...(subject ? { cacheId: "learning-" + subject } : {

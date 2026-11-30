@@ -118,7 +118,9 @@ apps. The normal build produces all three in a single Pages artifact.
 
 The Russian curriculum in `src/subjects/russian-words.json` supplies the mask,
 four letter pairs and the correct pair for each entry. The child sees the mask
-and chooses between four complete spellings. A brief context clarifies entries
+and chooses between four complete spellings. Tapping «Послушать слово» plays the
+whole word, including offline, and can be repeated without affecting the score.
+A brief context clarifies entries
 where a distractor is a real word or an inflected form. Grade 1 is selected initially;
 parents can enable any combination of grades in settings.
 
