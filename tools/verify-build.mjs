@@ -87,6 +87,7 @@ async function verifyRecordings(audio, vocabulary, folder, prefix, sw) {
 
 await verifyRecordings(audio, vocabulary, "dist/", "audio/en/", worker);
 const russianAudio = JSON.parse(await readFile("src/generated/russianAudio.json", "utf8"));
+const russianSentences = JSON.parse(await readFile("src/generated/russianSentences.json", "utf8"));
 const { words } = JSON.parse(await readFile("src/subjects/russian-words.json", "utf8"));
 
 for (const subject of ["russian", "multiplication"]) {
@@ -108,6 +109,7 @@ for (const subject of ["russian", "multiplication"]) {
   if (sw.includes("audio/en/") || sw.includes("curriculum-review.json")) throw new Error("English assets leaked into " + subject);
   if (subject === "russian") {
     await verifyRecordings(russianAudio, new Set(words.map(({ word }) => word)), folder, "audio/", sw);
+    await verifyRecordings(russianSentences, new Set(words.map(({ context }) => context).filter(Boolean)), folder, "audio/", sw);
   } else if (sw.includes("audio/")) {
     throw new Error("Pronunciation packs leaked into multiplication");
   }

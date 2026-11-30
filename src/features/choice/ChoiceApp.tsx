@@ -7,7 +7,7 @@ type Page = "home" | "study" | "settings";
 
 interface ChoiceAppProps {
   store: PracticeStore;
-  AudioHint?: ComponentType<{ word: string }>;
+  AudioHint?: ComponentType<{ word: string; sentence?: string }>;
 }
 
 export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
@@ -156,7 +156,7 @@ export function ChoiceApp({ store, AudioHint }: ChoiceAppProps) {
           part === "_" ? <span className="blank" key={index}><span aria-hidden="true">_</span><span className="sr-only"> пропуск </span></span> : part
         )}</p>
         : <p className="formula">{question.text}</p>}
-      {AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} />}
+      {AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} sentence={question.spokenSentence} />}
       <div className="choices">{question.options.map((option) => <button key={option}
         className={(revealed && option === question.answer ? "right" : revealed && picked === option ? "wrong" : "")}
         disabled={busy || revealed}

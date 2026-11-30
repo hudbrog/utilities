@@ -105,7 +105,7 @@ keeps its existing URL, manifest identity, database and backup format.
 | App | Pages path | Content |
 | --- | --- | --- |
 | English | `/utilities/` | Existing Duolingo and workbook curricula |
-| Russian | `/utilities/russian/` | 263 two-letter spelling exercises for grades 1–4 from «Школа России» |
+| Russian | `/utilities/russian/` | 263 two-slot spelling exercises for grades 1–4 from «Школа России» |
 | Multiplication | `/utilities/multiplication/` | 10 parent-selected blocks, one per first factor, with 100 independently scheduled ordered facts |
 
 Each subject has its own worker, icons and IndexedDB database. Parents choose
@@ -117,12 +117,13 @@ Run `pnpm dev:russian` or `pnpm dev:multiplication` to develop one of the new
 apps. The normal build produces all three in a single Pages artifact.
 
 The Russian curriculum in `src/subjects/russian-words.json` supplies the mask,
-four letter pairs and the correct pair for each entry. The child sees the mask
-and chooses between four complete spellings. Tapping «Послушать слово» plays the
-whole word, including offline, and can be repeated without affecting the score.
-A brief context clarifies entries
-where a distractor is a real word or an inflected form. Grade 1 is selected initially;
-parents can enable any combination of grades in settings.
+four pairs of slot values and the correct pair for each entry. A hyphen in
+either slot contributes zero letters, including when it occurs in the correct
+answer. The child chooses between four complete spellings. For entries with
+an example sentence, the target is hidden in the on-screen sentence and the
+audio button plays the full sentence. Other cards play the word. Both kinds
+of hints work offline and can be repeated without affecting the score.
+Grade 1 is selected initially. Parents can enable any combination of grades in settings.
 
 Multiplication starts with no active blocks. Block 6 introduces `6 × 1` through
 `6 × 10`. The two orders of a fact have separate review schedules. Within each

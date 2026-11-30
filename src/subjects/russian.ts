@@ -7,15 +7,11 @@ const contexts: Partial<Record<string, string>> = {
   "петух": "На заборе кукарекает …",
   "русский": "В школе мы учим … язык.",
   "до свидания": "Что говорят при прощании?",
-  "скоро": "Поезд приедет …",
   "стакан": "На столе стоит пустой …",
-  "яблоко": "На ветке висит одно спелое …",
   "около": "Мы встретились … школы.",
   "потом": "Сначала уроки, … прогулка.",
   "трамвай": "К остановке подъехал один …",
   "шоссе": "Машины едут по широкому …",
-  "Новый год": "Как называется праздник 1 января?",
-  "С Новым годом!": "Как поздравляют 1 января?",
   "С днём рождения!": "Как поздравляют именинника?",
 };
 
@@ -24,9 +20,18 @@ export const russian: ChoiceSubject = {
   title: "Словарные слова",
   defaultGroups: ["1"],
   groups: [1, 2, 3, 4].map((grade) => ({ id: String(grade), label: grade + " класс" })),
-  cards: curriculum.words.map(({ word, grade, mask, options, answer }) => {
-    const [before, between, after] = mask.split("_");
-    const fill = (pair: string) => before + pair[0] + between + pair[1] + after;
+  cards: curriculum.words.map(({ word, grade, mask, options, answer, context: sentence }) => {
+    function fill(pair: string) {
+      let slot = 0;
+      return mask.replaceAll("_", () => {
+        const letter = pair[slot++];
+        return letter === curriculum.emptySlot ? "" : letter;
+      });
+    }
+    // The target can be capitalized at the start of its example sentence.
+    const context = sentence
+      ? sentence.replace(new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "…").replaceAll("….", "…")
+      : contexts[word];
     return {
       id: word,
       groups: [String(grade)],
@@ -34,7 +39,8 @@ export const russian: ChoiceSubject = {
         return {
           instruction: "Выбери верное написание",
           text: mask,
-          context: contexts[word],
+          context,
+          spokenSentence: sentence,
           answer: fill(answer),
           options: shuffleWith(options.map(fill), createSeededRandom(seed)),
         };
