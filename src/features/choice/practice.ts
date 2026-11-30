@@ -9,7 +9,7 @@ const calendar = createLocalStudyCalendar();
 
 type Progress = { memory: ReviewState; introducedDay: string };
 export type PracticeQuestion = ChoicePrompt & { cardId: string; retry: boolean };
-type Session = {
+export type PracticeSession = {
   id: string;
   questions: PracticeQuestion[];
   cursor: number;
@@ -22,7 +22,7 @@ export type Learner = {
   id: "learner";
   progress: Record<string, Progress>;
   settings: Settings;
-  session: Session | null;
+  session: PracticeSession | null;
 };
 
 function initial(subject: ChoiceSubject): Learner {
@@ -72,7 +72,10 @@ function introduceCurrent(learner: Learner, now: number) {
 export class PracticeStore extends Dexie {
   private learners!: Table<Learner, string>;
 
-  constructor(readonly subject: ChoiceSubject) {
+  constructor(
+    readonly subject: ChoiceSubject,
+    private readonly refreshSession: (session: PracticeSession) => PracticeSession = (session) => session,
+  ) {
     super("learning-practice-" + subject.id);
     this.version(1).stores({ learners: "id" });
   }
@@ -92,7 +95,7 @@ export class PracticeStore extends Dexie {
 
   async restore(learner: Learner) {
     // Invalidate answers still queued by another tab for the pre-restore session.
-    const session = learner.session && { ...learner.session, id: crypto.randomUUID() };
+    const session = learner.session && { ...this.refreshSession(learner.session), id: crypto.randomUUID() };
     const restored = { ...learner, session };
     await this.learners.put(restored);
     return restored;
@@ -111,7 +114,10 @@ export class PracticeStore extends Dexie {
 
   start(now = Date.now()) {
     return this.change((state) => {
-      if (currentQuestion(state)) return;
+      if (state.session && currentQuestion(state)) {
+        state.session = this.refreshSession(state.session);
+        return;
+      }
       const { due, unseen, available } = candidates(this.subject, state, now);
       const id = crypto.randomUUID();
       const reviews = due.slice(0, state.settings.sessionSize);
