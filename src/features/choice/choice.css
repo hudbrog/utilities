@@ -44,6 +44,9 @@ progress { width: 0; flex: 1; height: 7px; accent-color: var(--accent); }
 .topics input { accent-color: var(--accent); }
 .setting { justify-content: space-between; margin: 10px 0; }
 .setting select { padding: 7px; border-radius: 6px; border: 1px solid #cfd3cb; background: white; }
+.icon-setting { display: grid; justify-items: start; gap: 6px; margin: 18px 0; }
+.icon-setting p { margin: 0; }
+.icon-setting button { min-height: 44px; padding: 0; }
 .error { color: #8a292b; }
 @media (max-width: 590px) {
   .theme-russian .choices { grid-template-columns: 1fr; }

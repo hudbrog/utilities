@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { currentQuestion, PracticeStore, workload, type Learner } from "./practice";
+import { homeIconSubject, isIconSubject, setHomeIconSubject } from "../../homeIcon";
 import "./choice.css";
 
 type Page = "home" | "study" | "settings";
@@ -9,6 +10,8 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
   const [learner, setLearner] = useState<Learner>();
   const [page, setPage] = useState<Page>("home");
   const [busy, setBusy] = useState(false);
+  const [pinned, setPinned] = useState(homeIconSubject);
+  const fromEnglishIcon = navigator.standalone === true && window.location.hash === "#from-english-icon";
   const [error, setError] = useState("");
   const [clock, setClock] = useState(Date.now);
   const lock = useRef(false);
@@ -64,6 +67,21 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
     }).catch(() => { /* Online practice still works if storage is unavailable. */ });
   }, []);
 
+  function changeIcon(pin: boolean) {
+    if (!isIconSubject(subject.id)) return;
+    try {
+      const id = pin ? subject.id : null;
+      setHomeIconSubject(id);
+      setPinned(id);
+      setError("");
+      if (fromEnglishIcon) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch {
+      setError("Не удалось сохранить выбор. Проверьте, разрешено ли хранение данных приложения.");
+    }
+  }
+
   const today = learner && workload(subject, learner, clock);
   return <main className={"practice theme-" + subject.id}>
     <header className="mast">
@@ -95,6 +113,10 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
         </select>
       </label>
       <p className="muted">Уже начатые задания вернутся в день повторения.</p>
+      {pinned === subject.id && <div className="icon-setting">
+        <p>С этой иконки открывается «{subject.title}».</p>
+        <button className="link" onClick={() => changeIcon(false)}>Вернуть запуск английского</button>
+      </div>}
       <button className="primary" onClick={() => setPage("home")}>Готово</button>
     </section>
     : page === "home" ? <section className="sheet">
@@ -107,6 +129,11 @@ export function ChoiceApp({ store }: { store: PracticeStore }) {
           ? <button className="primary" onClick={() => setPage("settings")}>Выбрать блоки для занятий</button>
           : <p>{learner.settings.groups.length ? "На сегодня всё готово!" : "Выберите темы в разделе для взрослого."}</p>}
       {offline && <p className="offline">✓ Доступно без интернета</p>}
+      {fromEnglishIcon && pinned !== subject.id && <div className="icon-setting">
+        <button className="link" disabled={!offline} onClick={() => changeIcon(true)}>Открывать с этой иконки</button>
+        {!offline && <small>Дождитесь загрузки для работы без интернета.</small>}
+      </div>}
+      {pinned === subject.id && <p className="muted" role="status">С этой иконки открывается «{subject.title}».</p>}
     </section>
     : !question || !session ? <section className="sheet">
       <h1>Готово!</h1>
