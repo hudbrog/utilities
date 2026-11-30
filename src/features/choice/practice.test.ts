@@ -6,6 +6,7 @@ import { newReviewState } from "../../core/review";
 import { russian } from "../../subjects/russian";
 import { multiplication } from "../../subjects/multiplication";
 import { currentQuestion, PracticeStore, workload } from "./practice";
+import { exportPracticeBackup, inspectPracticeBackup } from "./backup";
 
 describe("subject curricula", () => {
   it("produces four or five unique choices and exactly one correct answer", () => {
@@ -131,5 +132,28 @@ describe("persisted study", () => {
       db2.close();
       await db.delete();
     }
+  });
+});
+
+describe("subject backups", () => {
+  it("restores a scored session atomically, validates the subject and rejects broken references", async () => {
+    const store = new PracticeStore(multiplication);
+    try {
+      await store.configure({ groups: ["6"] });
+      const { session } = await store.start();
+      await store.answer(session!.id, 0, session!.questions[0].answer);
+      const backup = await exportPracticeBackup(store);
+      const decoded = inspectPracticeBackup(JSON.parse(JSON.stringify(backup)), multiplication);
+      expect(() => inspectPracticeBackup(backup, russian)).toThrow("другому тренажёру");
+      const broken = structuredClone(backup);
+      broken.learner.progress = {};
+      expect(() => inspectPracticeBackup(broken, multiplication)).toThrow();
+      await store.advance(session!.id, 0);
+      const restored = await store.restore(decoded.learner);
+      expect(restored.progress).toEqual(backup.learner.progress);
+      expect(restored.session).toEqual({ ...backup.learner.session, id: expect.any(String) });
+      expect(restored.session!.id).not.toBe(session!.id);
+      expect(await store.advance(session!.id, 0)).toEqual(restored);
+    } finally { await store.delete(); }
   });
 });

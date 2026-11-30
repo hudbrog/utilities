@@ -108,7 +108,11 @@ keeps its existing URL, manifest identity, database and backup format.
 | Russian | `/utilities/russian/` | 263 two-slot spelling exercises for grades 1–4 from «Школа России» |
 | Multiplication | `/utilities/multiplication/` | 10 parent-selected blocks, one per first factor, with 100 independently scheduled ordered facts |
 
-Each subject has its own worker, icons and IndexedDB database. Parents choose
+Each subject has its own worker, icons and IndexedDB database. All three
+parent areas provide workload and progress, course selection, settings, device
+diagnostics, backups, and manual updates for the current install. Microphone
+access is tested on demand. A practice backup restores only to its own subject
+and includes the current session. English keeps its existing backup format. Parents choose
 which groups introduce new cards, the daily allowance and the session length.
 Previous cards remain eligible for review. A wrong answer returns later in the
 same session without changing its FSRS schedule a second time.

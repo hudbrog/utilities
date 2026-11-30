@@ -1,6 +1,7 @@
+@import "../../styles.css" layer(shared);
 :root { font-family: "Nunito", ui-rounded, system-ui, sans-serif; color: #242c2c; background: #f6f5ed; }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; background: #f6f5ed; }
 button, input, select { font: inherit; }
 button, select { cursor: pointer; }
 button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -14,7 +15,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .link { border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .mast-link { margin-left: auto; padding: 12px 0 12px 8px; font-size: .85rem; }
 .sheet { background: #fffef9; border: 1px solid #deded4; border-radius: 24px; padding: clamp(22px, 7vw, 43px); box-shadow: 0 8px 24px #34332609; }
-h1 { font-size: clamp(1.8rem, 6vw, 2.55rem); line-height: 1.11; letter-spacing: -.045em; margin: 0 0 24px; }
+.practice h1 { font-size: clamp(1.8rem, 6vw, 2.55rem); line-height: 1.11; letter-spacing: -.045em; margin: 0 0 24px; }
 .counts { display: flex; gap: 36px; margin: 0 0 36px; }
 .counts strong, .counts span { display: block; }
 .counts strong { font-size: 2.6rem; color: var(--accent); }
@@ -55,3 +56,8 @@ progress { width: 0; flex: 1; height: 7px; accent-color: var(--accent); }
   .theme-russian .choices { grid-template-columns: 1fr; }
   .theme-russian .choices button { min-height: 48px; padding: 10px; }
 }
+
+.practice-progress { margin: 0; }
+.practice-progress > div { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.practice-progress dt { font-weight: 650; }
+.practice-progress dd { margin: 0; color: var(--muted); }

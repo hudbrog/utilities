@@ -39,8 +39,11 @@ export function homeIconDestination(location: Location): string | null {
   return id ? subjectPaths[id] : null;
 }
 
-// Called only by the English entry point. A subject URL always takes priority
-// if a broad, older service worker delivered the English shell there.
+export function currentTrainerId(): IconSubject | "english" {
+  return subjectAtEntry(globalThis.location?.pathname ?? "") ?? "english";
+}
+
+// A subject URL takes priority even if an older root worker served the English shell.
 export function subjectAtEntry(path: string): IconSubject | undefined {
   return (Object.keys(subjectPaths) as IconSubject[]).find((id) => {
     const base = subjectPaths[id];

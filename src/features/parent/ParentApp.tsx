@@ -1,5 +1,7 @@
-import { otherTrainerUrl } from "../../homeIcon";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ParentShell, TrainerLinks, type ParentTab } from "./ParentShell";
+import { BackupPanel, downloadJson } from "./BackupPanel";
+import { DeviceSettings, type UpdateControls } from "./DeviceSettings";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   approveCleanReviewWords,
@@ -19,13 +21,9 @@ import {
   type ParentSnapshot,
   type ParentWordRow,
 } from "../../application/parentService";
-import type { PwaState, PwaUpdateCheckResult } from "../../pwaUpdate";
 import { cancelSpeech, speak } from "../../infrastructure/speech/synthesis";
 import { WordAudioButton } from "../WordAudioButton";
 import { CurriculumImport } from "./CurriculumImport";
-
-type Tab = "today" | "course" | "words" | "settings";
-type UpdateCheckState = "idle" | "checking" | PwaUpdateCheckResult | "error";
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -157,19 +155,18 @@ function WordDetail({ word, close, refresh }: { word: ParentWordRow; close: () =
 }
 
 export function ParentApp({
+  initialTab = "today",
   close,
   openDiagnostics,
   pwa,
   checkForUpdate,
   applyUpdate,
-}: {
+}: UpdateControls & {
+  initialTab?: ParentTab;
   close: () => void;
   openDiagnostics: () => void;
-  pwa: PwaState;
-  checkForUpdate: () => Promise<PwaUpdateCheckResult>;
-  applyUpdate: ((reloadPage?: boolean) => Promise<void>) | null;
 }) {
-  const [tab, setTab] = useState<Tab>("today");
+  const [tab, setTab] = useState<ParentTab>(initialTab);
   const [snapshot, setSnapshot] = useState<ParentSnapshot | null>(null);
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [selectedReviewUnit, setSelectedReviewUnit] = useState<string | null>(null);
@@ -178,10 +175,6 @@ export function ParentApp({
   const [editingReviewWord, setEditingReviewWord] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [updateCheck, setUpdateCheck] = useState<UpdateCheckState>("idle");
-  const [updateError, setUpdateError] = useState<string | null>(null);
-  const restoreInput = useRef<HTMLInputElement>(null);
-
   const refresh = async () => {
     try {
       setSnapshot(await loadParentSnapshot());
@@ -216,55 +209,9 @@ export function ParentApp({
     await saveSettings(settings);
   };
 
-  const checkUpdate = async () => {
-    setUpdateCheck("checking");
-    setUpdateError(null);
-    try {
-      setUpdateCheck(await checkForUpdate());
-    } catch (cause) {
-      setUpdateCheck("error");
-      setUpdateError(errorMessage(cause));
-    }
-  };
-
-  const updateAvailable = pwa.needRefresh || updateCheck === "available";
-  const updateStatus = updateAvailable
-    ? "Доступна новая версия. Установите её, чтобы перезапустить приложение."
-    : updateCheck === "current"
-      ? "Установлена актуальная версия."
-      : updateCheck === "offline"
-        ? "Для проверки обновлений нужна сеть."
-        : updateCheck === "unsupported"
-          ? "Этот браузер не поддерживает Service Worker."
-          : updateCheck === "unregistered"
-            ? "Service Worker ещё не зарегистрирован. Повторите проверку через несколько секунд."
-            : updateCheck === "checking"
-              ? "Проверяем опубликованную версию…"
-              : pwa.error
-                ? `Service Worker: ${pwa.error}`
-                : "Автоматическая проверка выполняется при запуске приложения.";
-
-  const downloadBackup = async () => {
-    const backup = await exportLearnerBackup(__APP_VERSION__);
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `english-srs-backup-${backup.exportedAt.slice(0, 10)}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-    setMessage("Резервная копия сохранена.");
-  };
-
   const downloadApprovals = async () => {
     const approvals = await exportCurriculumApprovals();
-    const blob = new Blob([JSON.stringify(approvals, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "translations.approved.json";
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadJson(approvals, "translations.approved.json");
     setMessage("Проверенные переводы сохранены.");
   };
 
@@ -279,36 +226,10 @@ export function ParentApp({
     }
   };
 
-  const restore = async (file?: File) => {
-    if (!file) return;
-    try {
-      const parsed: unknown = JSON.parse(await file.text());
-      const backup = inspectLearnerBackup(parsed);
-      if (!window.confirm(`Восстановить копию от ${new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeStyle: "short" }).format(new Date(backup.exportedAt))}? Текущий прогресс будет заменён.`)) return;
-      await downloadBackup();
-      await importLearnerBackup(backup);
-      await refresh();
-      setMessage("Данные восстановлены.");
-    } catch (cause) {
-      setError(`Не удалось восстановить: ${errorMessage(cause)}`);
-    } finally {
-      if (restoreInput.current) restoreInput.current.value = "";
-    }
-  };
-
   if (!snapshot) return <main className="parent-shell"><div className="parent-loading">{error ?? "Загружаем данные…"}</div></main>;
 
   return (
-    <main className="parent-shell">
-      <header className="parent-header">
-        <div><p className="parent-eyebrow">English Learning SRS</p><h1>Для взрослого</h1></div>
-        <button className="button button--secondary" onClick={close}>Вернуться к занятиям</button>
-      </header>
-      <nav className="parent-tabs" aria-label="Разделы">
-        {([['today', 'Сегодня'], ['course', 'Курс'], ['words', 'Слова'], ['settings', 'Настройки']] as const).map(([id, label]) => (
-          <button key={id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>{label}</button>
-        ))}
-      </nav>
+    <ParentShell title="English Learning SRS" tab={tab} setTab={setTab} close={close}>
       {error && <aside className="notice notice--error">{error}</aside>}
       {message && <aside className="notice">{message}</aside>}
 
@@ -459,33 +380,12 @@ export function ParentApp({
             </label>
             <label className="parent-check"><input type="checkbox" checked={snapshot.settings.suppressNewOnBacklog} onChange={(event) => void updateSettings({ suppressNewOnBacklog: event.target.checked })} /> Приостанавливать новые слова автоматически</label>
           </section>
-          <section className="parent-panel">
-            <p className="parent-eyebrow">Приложение</p><h2>Обновления</h2>
-            <p className="parent-muted" role="status">{pwa.offlineReady ? "Готово без интернета, включая английское аудио" : "Готовим приложение и английское аудио"}</p>
-            <p className="parent-muted">Текущая версия: v{__APP_VERSION__}</p>
-            <p className="parent-muted" aria-live="polite">{updateError ? `Не удалось проверить: ${updateError}` : updateStatus}</p>
-            <div className="backup-actions">
-              {updateAvailable
-                ? <button className="button button--primary" disabled={!applyUpdate} onClick={() => void applyUpdate?.(true)}>Установить обновление</button>
-                : <button className="button button--secondary" disabled={updateCheck === "checking"} onClick={() => void checkUpdate()}>{updateCheck === "checking" ? "Проверяем…" : "Проверить обновления"}</button>}
-            </div>
-          </section>
-          <section className="parent-panel">
-            <p className="parent-eyebrow">Данные</p><h2>Резервная копия</h2>
-            <p className="parent-muted">Храните копию вне приложения: облачной синхронизации нет.</p>
-            <div className="backup-actions">
-              <button className="button button--primary" onClick={() => void downloadBackup()}>Скачать копию</button>
-              <button className="button button--secondary" onClick={() => restoreInput.current?.click()}>Восстановить</button>
-              <input ref={restoreInput} hidden type="file" accept="application/json,.json" onChange={(event) => void restore(event.target.files?.[0])} />
-            </div>
+          <DeviceSettings pwa={pwa} applyUpdate={applyUpdate} checkForUpdate={checkForUpdate} openDiagnostics={openDiagnostics} />
+          <BackupPanel prefix="english-srs" read={() => exportLearnerBackup(__APP_VERSION__)} inspect={inspectLearnerBackup}
+            restore={async (backup) => { await importLearnerBackup(backup); await refresh(); }}>
             <button className="text-button diagnostics-link" onClick={() => void downloadApprovals()}>Скачать проверенные переводы</button>
-            <button className="text-button diagnostics-link" onClick={openDiagnostics}>Диагностика устройства</button>
-          </section>
-          <section className="parent-panel">
-            <h2>Другие тренажёры</h2>
-            <p><a href={otherTrainerUrl("russian")}>Словарные слова</a></p>
-            <p><a href={otherTrainerUrl("multiplication")}>Таблица умножения</a></p>
-          </section>
+          </BackupPanel>
+          <TrainerLinks subject="english" />
         </div>
       )}
       {word && <WordDetail word={word} close={() => setSelectedWord(null)} refresh={refresh} />}
@@ -493,7 +393,7 @@ export function ParentApp({
         await mutateReview(() => reviewConcept(reviewWord.proposal.conceptId, "edited", values), "Перевод сохранён.");
         setEditingReviewWord(null);
       }} />}
-    </main>
+    </ParentShell>
   );
 }
 
