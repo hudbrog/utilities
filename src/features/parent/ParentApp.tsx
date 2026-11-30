@@ -227,21 +227,18 @@ export function ParentApp({
   };
 
   const updateAvailable = pwa.needRefresh || updateCheck === "available";
+  const updateMessages: Partial<Record<UpdateCheckState, string>> = {
+    current: "Установлена актуальная версия.",
+    downloading: "Загружаются файлы новой версии. Кнопка установки появится, когда они будут готовы.",
+    timeout: "Браузер не ответил за 20 секунд. Закройте вкладки тренажёра, откройте его снова и повторите проверку.",
+    offline: "Для проверки обновлений нужна сеть.",
+    unsupported: "Этот браузер не поддерживает Service Worker.",
+    unregistered: "Service Worker ещё не зарегистрирован. Повторите проверку через несколько секунд.",
+    checking: "Проверяем опубликованную версию…",
+  };
   const updateStatus = updateAvailable
     ? "Доступна новая версия. Установите её, чтобы перезапустить приложение."
-    : updateCheck === "current"
-      ? "Установлена актуальная версия."
-      : updateCheck === "offline"
-        ? "Для проверки обновлений нужна сеть."
-        : updateCheck === "unsupported"
-          ? "Этот браузер не поддерживает Service Worker."
-          : updateCheck === "unregistered"
-            ? "Service Worker ещё не зарегистрирован. Повторите проверку через несколько секунд."
-            : updateCheck === "checking"
-              ? "Проверяем опубликованную версию…"
-              : pwa.error
-                ? `Service Worker: ${pwa.error}`
-                : "Автоматическая проверка выполняется при запуске приложения.";
+    : updateMessages[updateCheck] ?? pwa.error ?? "Автоматическая проверка выполняется при запуске приложения.";
 
   const downloadBackup = async () => {
     const backup = await exportLearnerBackup(__APP_VERSION__);
