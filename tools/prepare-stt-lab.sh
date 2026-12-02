@@ -51,20 +51,19 @@ for name in ort-wasm-simd-threaded.mjs ort-wasm-simd-threaded.wasm; do
   copy_asset "$tmp/ort/dist/$name" "$out/vendor/$name"
 done
 copy_asset "$tmp/vosk/dist/vosk.js" "$out/vendor/vosk.js"
-# npm archives normally include the package's license. Preserve that exact notice.
-copy_license() {
-  local src="$1" dest="$2" fallback="$3" license
-  license="$(find "$src" -maxdepth 1 -type f -iname 'license*' -print -quit)"
-  if [ -n "$license" ]; then
-    cp "$license" "$dest"
-  else
-    download "$fallback" "$dest"
-  fi
-}
-copy_license "$tmp/ort" "$out/vendor/LICENSE-onnxruntime" "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/LICENSE"
-copy_license "$tmp/vosk" "$out/vendor/LICENSE-vosk-browser" "https://raw.githubusercontent.com/ccoreilly/vosk-browser/master/LICENSE"
-copy_license "$tmp/vad" "$out/vendor/LICENSE-vad" "https://raw.githubusercontent.com/ricky0123/vad/master/LICENSE"
-download "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE" "$out/vendor/LICENSE-silero"
+# License texts and upstream Vosk notices are checked into the repo, not fetched
+# from mutable or unavailable raw.githubusercontent.com URLs at build time.
+copy_asset "$root/experiments/stt-lab/THIRD_PARTY_LICENSES.txt" "$out/THIRD_PARTY_LICENSES.txt"
+# Also preserve all license/notice files actually supplied with each pinned package,
+# including ONNX Runtime's third-party notices when present.
+for package in vad ort vosk; do
+  while IFS= read -r -d '' notice; do
+    relative="$(realpath --relative-to="$tmp/$package" "$notice")"
+    dest="$out/vendor/licenses/$package/$relative"
+    mkdir -p "$(dirname "$dest")"
+    cp "$notice" "$dest"
+  done < <(find "$tmp/$package" -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' -o -iname 'thirdpartynotices*' -o -iname 'third-party-notices*' \) -print0)
+done
 for name in vosk-model-small-en-us-0.15 vosk-model-small-ru-0.22; do
   download "https://alphacephei.com/vosk/models/$name.zip" "$tmp/$name.zip"
   unzip -q "$tmp/$name.zip" -d "$tmp"
