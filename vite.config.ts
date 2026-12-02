@@ -45,8 +45,8 @@ export default defineConfig(({ mode }) => {
           dontCacheBustURLsMatching: /(?:^assets\/|[a-f\d]{16}\.pack$)/,
           navigateFallback: "index.html",
           ...(subject ? { cacheId: "learning-" + subject } : {
-            globIgnores: ["russian/**", "multiplication/**"],
-            navigateFallbackDenylist: [/^\/utilities\/(?:russian|multiplication)(?:\/|$)/],
+            globIgnores: ["russian/**", "multiplication/**", "stt-lab/**"],
+            navigateFallbackDenylist: [/^\/utilities\/(?:russian|multiplication|stt-lab)(?:\/|$)/],
           }),
         },
       }),
