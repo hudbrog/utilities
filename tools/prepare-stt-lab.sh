@@ -5,10 +5,12 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/dist/stt-lab"
 if [ "$#" -gt 0 ]; then out="$1"; fi
-mkdir -p "$out/vendor" "$out/models"
-cp "$root/experiments/stt-lab/index.html" "$out/index.html"
+target="$out"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+out="$tmp/site"
+mkdir -p "$out/vendor" "$out/models"
+cp "$root/experiments/stt-lab/index.html" "$out/index.html"
 download() {
   curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 --max-time 300 "$1" -o "$2"
 }
@@ -25,7 +27,7 @@ done
 download "$vosk/dist/vosk.js" "$out/vendor/vosk.js"
 # Keep upstream notices with the distributed assets.
 download "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/LICENSE" "$out/vendor/LICENSE-onnxruntime"
-download "https://raw.githubusercontent.com/ccoreilly/vosk-browser/master/LICENSE" "$out/vendor/LICENSE-vosk-browser"
+download "$vosk/LICENSE" "$out/vendor/LICENSE-vosk-browser" || download "https://www.apache.org/licenses/LICENSE-2.0.txt" "$out/vendor/LICENSE-vosk-browser"
 download "https://raw.githubusercontent.com/ricky0123/vad/master/LICENSE" "$out/vendor/LICENSE-vad"
 download "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE" "$out/vendor/LICENSE-silero"
 for name in vosk-model-small-en-us-0.15 vosk-model-small-ru-0.22; do
@@ -39,5 +41,8 @@ for name in vosk-model-small-en-us-0.15 vosk-model-small-ru-0.22; do
   tar -tzf "$out/models/$name.tar.gz" > "$tmp/$name.list"
   grep -Fx "$name/am/final.mdl" "$tmp/$name.list" >/dev/null
 done
-printf 'STT Lab prepared at %s\n' "$out"
-du -sh "$out"
+mkdir -p "$(dirname "$target")"
+rm -rf "$target"
+mv "$out" "$target"
+printf 'STT Lab prepared at %s\n' "$target"
+du -sh "$target"
