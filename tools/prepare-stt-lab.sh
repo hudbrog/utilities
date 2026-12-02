@@ -41,8 +41,7 @@ for name in vosk-model-small-en-us-0.15 vosk-model-small-ru-0.22; do
   tar -tzf "$out/models/$name.tar.gz" > "$tmp/$name.list"
   grep -Fx "$name/am/final.mdl" "$tmp/$name.list" >/dev/null
 done
-mkdir -p "$(dirname "$target")"
-rm -rf "$target"
-mv "$out" "$target"
+mkdir -p "$target"
+cp -a "$out/." "$target/"
 printf 'STT Lab prepared at %s\n' "$target"
 du -sh "$target"
