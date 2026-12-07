@@ -42,7 +42,7 @@ copy_asset() {
 pack "@ricky0123/vad-web@0.0.31" "$tmp/vad"
 pack "onnxruntime-web@1.22.0" "$tmp/ort"
 pack "vosk-browser@0.0.8" "$tmp/vosk"
-for name in bundle.min.js vad.worklet.bundle.min.js silero_vad_v5.onnx; do
+for name in bundle.min.js vad.worklet.bundle.min.js; do
   copy_asset "$tmp/vad/dist/$name" "$out/vendor/$name"
 done
 copy_asset "$tmp/ort/dist/ort.wasm.min.js" "$out/vendor/ort.wasm.min.js"
@@ -51,6 +51,17 @@ for name in ort-wasm-simd-threaded.mjs ort-wasm-simd-threaded.wasm; do
   copy_asset "$tmp/ort/dist/$name" "$out/vendor/$name"
 done
 copy_asset "$tmp/vosk/dist/vosk.js" "$out/vendor/vosk.js"
+# Use the exact upstream Silero 6.2.1 weights tested by the native benchmark,
+# not whichever v6 revision the browser package happens to bundle.
+download "https://raw.githubusercontent.com/snakers4/silero-vad/v6.2.1/src/silero_vad/data/silero_vad.onnx" "$out/vendor/silero_vad_v6.onnx" || {
+  printf 'Trying the pinned PyPI wheel for Silero 6.2.1\n'
+  python3 -m pip download --no-deps --only-binary=:all: --dest "$tmp" silero-vad==6.2.1
+  wheel="$(find "$tmp" -maxdepth 1 -name 'silero_vad-6.2.1-*.whl' -print -quit)"
+  test -n "$wheel"
+  unzip -p "$wheel" silero_vad/data/silero_vad.onnx > "$out/vendor/silero_vad_v6.onnx"
+}
+test "$(wc -c < "$out/vendor/silero_vad_v6.onnx")" -gt 2000000
+sha256sum "$out/vendor/silero_vad_v6.onnx"
 # License texts and upstream Vosk notices are checked into the repo, not fetched
 # from mutable or unavailable raw.githubusercontent.com URLs at build time.
 copy_asset "$root/experiments/stt-lab/THIRD_PARTY_LICENSES.txt" "$out/THIRD_PARTY_LICENSES.txt"
@@ -64,13 +75,16 @@ for package in vad ort vosk; do
     cp "$notice" "$dest"
   done < <(find "$tmp/$package" -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' -o -iname 'thirdpartynotices*' -o -iname 'third-party-notices*' \) -print0)
 done
-for name in vosk-model-small-en-us-0.15 vosk-model-small-ru-0.22; do
+for name in vosk-model-en-us-0.22-lgraph; do
   download "https://alphacephei.com/vosk/models/$name.zip" "$tmp/$name.zip"
   unzip -q "$tmp/$name.zip" -d "$tmp"
-  test -s "$tmp/$name/am/final.mdl"
-  test -s "$tmp/$name/conf/model.conf"
-  test -s "$tmp/$name/graph/HCLr.fst"
-  test -s "$tmp/$name/graph/Gr.fst"
+  for required in am/final.mdl conf/model.conf graph/HCLr.fst graph/Gr.fst; do
+    if [ ! -s "$tmp/$name/$required" ]; then
+      printf 'Missing required Vosk model file: %s/%s\n' "$name" "$required" >&2
+      find "$tmp/$name" -maxdepth 3 -type f -print >&2
+      exit 1
+    fi
+  done
   tar -C "$tmp" -czf "$out/models/$name.tar.gz" "$name"
   tar -tzf "$out/models/$name.tar.gz" > "$tmp/$name.list"
   grep -Fx "$name/am/final.mdl" "$tmp/$name.list" >/dev/null
