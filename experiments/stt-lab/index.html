@@ -3,76 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STT Lab — English learning</title>
+<title>STT Lab — lgraph + Silero v6</title>
 <style>
-:root{color-scheme:light dark;--bg:#f5f7fa;--panel:#fff;--ink:#172235;--muted:#64748b;--line:#d9e1eb;--accent:#2454b7;--ok:#167344;--bad:#b42318}
-@media(prefers-color-scheme:dark){:root{--bg:#101722;--panel:#192332;--ink:#e8edf4;--muted:#a8b6c9;--line:#39485e;--accent:#80acff;--ok:#6bd49d;--bad:#ff9b91}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 14px 60px}h1{margin:0;font-size:29px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}label{display:block;font-size:13px;color:var(--muted);font-weight:600}input,select,textarea,button{font:inherit;color:inherit}input:not([type=checkbox]),select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-width:0}button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;min-height:44px}button.primary{background:#2454b7;color:white;border-color:#2454b7}button:disabled{opacity:.45;cursor:default}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.muted,small{color:var(--muted)}small{display:block;font-size:12px}.word{font-size:42px;font-weight:750;text-align:center;margin:6px 0 12px;overflow-wrap:anywhere}.tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);display:inline-block}.status{padding:10px;border-radius:9px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}.bad{color:var(--bad)}.ok{color:var(--ok)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:460px}td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{color:var(--muted);font-weight:600}audio{width:100%;margin:10px 0}canvas{width:100%;height:72px;background:var(--bg);border-radius:8px}meter{width:100%;height:16px}details summary{cursor:pointer;font-weight:650}textarea{min-height:105px;resize:vertical}input[type=checkbox]{accent-color:#2454b7}a{color:var(--accent)}.spaced{margin-top:12px}.warning{border-left:3px solid #b7791f;padding-left:10px}.grow{flex:1}.hidden{display:none}
+:root{color-scheme:light dark;--bg:#f3f6fa;--panel:#fff;--ink:#172235;--muted:#64748b;--line:#d9e1eb;--ok:#147544;--bad:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#101722;--panel:#192332;--ink:#e8edf4;--muted:#a8b6c9;--line:#39485e;--ok:#6bd49d;--bad:#ff9b91}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:520px;margin:auto;padding:24px 16px max(28px,env(safe-area-inset-bottom));text-align:center}h1{font-size:24px;margin:0}p{margin:8px 0}.muted,small{color:var(--muted)}small{display:block;font-size:12px}section{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 16px;margin:18px 0}.word{font-size:clamp(44px,12vw,68px);font-weight:750;line-height:1.2;margin:15px 0 24px;overflow-wrap:anywhere}button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-height:48px;padding:10px 16px;font-weight:650}button{cursor:pointer}button:disabled,select:disabled{opacity:.45;cursor:default}.primary{background:#2454b7;border-color:#2454b7;color:white;min-height:64px;width:100%;font-size:20px}.row{display:flex;align-items:center;gap:8px}.row>*{flex:1;min-width:0}.result{font-size:38px;font-weight:750;overflow-wrap:anywhere;min-height:58px;line-height:1.2}.status{min-height:48px;white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:var(--ok)}.bad{color:var(--bad)}#details{margin-top:14px;text-align:left}summary{cursor:pointer;color:var(--muted);font-size:13px}code{font-size:12px;overflow-wrap:anywhere}audio{width:100%;margin-top:12px}[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<div class="row"><h1>STT Lab</h1><span class="tag">experimental · v0.1</span></div>
-<p class="muted">Отдельная лаборатория распознавания речи. Не использует и не изменяет данные тренажёра.</p>
+<h1>STT Lab <small>English · v0.2</small></h1>
+<p class="muted">Vosk EN 0.22 lgraph + Silero v6.2.1</p>
 <section>
-<h2>1. Подготовка</h2>
-<div class="grid">
-<label>Язык<select id="lang"><option value="en-US">English</option><option value="ru-RU">Русский</option></select></label>
-<label>Условия<select id="condition"><option value="quiet">Тишина</option><option value="noise">Бытовой шум</option><option value="voices">Чужие голоса / ТВ</option><option value="silence">Без ответа</option><option value="other">Другие</option></select></label>
+<small>Произнеси слово</small>
+<div id="word" class="word">I</div>
+<button id="record" class="primary">Загрузить модель (~130 МБ)</button>
+<p id="status" class="status muted" role="status" aria-live="polite">Подготовка требуется только один раз за открытие страницы.</p>
+<div class="row">
+<button id="previous" aria-label="Предыдущее слово">←</button>
+<select id="choose" aria-label="Выбрать слово"></select>
+<button id="next">Дальше →</button>
 </div>
-<div class="row spaced"><button id="load" class="primary">Загрузить Vosk</button><span id="modelStatus" class="muted" role="status">Модель не загружена (~40–45 МБ).</span></div>
-<small>Silero загружается при первой записи. Vosk работает в Web Worker. Для экономии памяти при смене языка предыдущая модель выгружается.</small>
 </section>
 <section>
-<h2>2. Запись</h2>
-<div class="grid">
-<label>Ожидаемое слово<input id="expected" value="he" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-<label>Фактически произнесено (метка)<input id="actual" placeholder="Заполнить перед сохранением" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<small>Распознано</small>
+<div id="result" class="result" aria-live="polite">—</div>
+<p id="verdict" class="muted"></p>
+<div id="metrics" class="muted" hidden>
+<p>Confidence Vosk: <strong id="confidence">—</strong></p>
+<p>Декодирование: <strong id="decodeMs">—</strong></p>
+<p>После речи (оценка): <strong id="latency">—</strong></p>
+<small>Последняя речевая детекция → показ результата; не измерение физического конца слова. Confidence не является гарантией правильности.</small>
 </div>
-<div class="word" id="word">he</div>
-<div class="row"><button id="next">Следующее тестовое слово</button><button id="same">Ответ совпадает с заданием</button><button id="silence">Ответа не было</button></div>
-<details class="spaced" open>
-<summary>Параметры записи и VAD</summary>
-<div class="grid spaced">
-<label>Конец речи, мс<input id="endMs" type="number" min="150" max="2000" step="50" value="350"></label>
-<label>Мин. речь, мс<input id="minMs" type="number" min="32" max="1000" step="10" value="100"></label>
-<label>Pre-roll, мс<input id="padMs" type="number" min="0" max="1000" step="25" value="250"></label>
-<label>Порог начала<input id="positive" type="number" min=".1" max=".95" step=".05" value=".35"></label>
-<label>Порог окончания<input id="negative" type="number" min=".05" max=".9" step=".05" value=".25"></label>
-<label>Лимит записи, с<input id="maxSec" type="number" min="2" max="10" step="1" value="6"></label>
-</div>
-<div class="row spaced"><label><input id="autoEnd" type="checkbox" checked> Auto-stop по Silero</label><label><input id="ns" type="checkbox" checked> Noise suppression</label><label><input id="ec" type="checkbox" checked> Echo cancellation</label><label><input id="agc" type="checkbox" checked> Auto gain</label></div>
+<audio id="playback" controls preload="none" hidden></audio>
+</section>
+<details id="details">
+<summary>Технические параметры</summary>
+<p><small>Один фиксированный словарь на все карточки: 50 позиций + [unk]. Ожидаемое слово распознавателю не передаётся. Silero: пороги 0,50/0,25, минимум речи 64 мс, пауза 200 мс, pre-roll 250 мс. На 32-мс кадрах сигнал окончания наступает не раньше 224 мс тишины. Микрофон открывается на одну попытку; запрашиваются стандартные NS/AEC/AGC. Без дополнительного фильтра. Запись и распознавание локальные, без сохранения истории или отправки аудио.</small></p>
+<p><code id="dictionary"></code></p>
 </details>
-<div class="row spaced"><button id="record" class="primary">● Записать</button><button id="stop" disabled>■ Завершить</button><button id="cancel" disabled>Отмена</button></div>
-<p id="captureStatus" class="status" role="status">Готово. Нажмите «Записать» и дождитесь сигнала «Говорите».</p>
-<label>Вероятность речи (Silero)<meter id="speechProb" min="0" max="1" value="0"></meter></label>
-<canvas id="wave" width="800" height="100" aria-label="Осциллограмма текущей записи"></canvas>
-<audio id="audio" controls preload="none"></audio>
-<div class="row"><button id="wav" disabled>Скачать WAV</button><label>Или открыть аудиофайл<input id="file" type="file" accept="audio/*,.wav,.m4a"></label></div>
-<small id="sampleInfo">Нет записи.</small>
-</section>
-<section>
-<h2>3. Сравнение распознавателей</h2>
-<details open><summary>Словарь Vosk с ограничениями</summary>
-<p class="muted">Один список на строках или через запятую. Одинаков для всех заданий. [unk] добавляется автоматически. Ожидаемый ответ не подсказывается движку.</p>
-<textarea id="grammar" spellcheck="false" autocapitalize="off" aria-label="Словарь"></textarea>
-<small>Наличие [unk] не гарантирует отказ от неверного слова. Сравнивайте с фактически произнесённой меткой.</small>
-</details>
-<div class="row spaced"><button id="compare" class="primary" disabled>Сравнить Vosk: свободный / словарь</button><button id="baseline">Отдельный тест Web Speech</button></div>
-<p class="muted">Оба режима Vosk получают один и тот же PCM 16 кГц. Web Speech требует отдельного произнесения и не включается в парное сравнение. Браузер сам определяет, будет ли его STT локальным.</p>
-<div id="runStatus" class="status" role="status">Загрузите модель и запишите слово.</div>
-<div class="tablewrap"><table><thead><tr><th>Движок</th><th>Текст</th><th>Confidence*</th><th>Декодирование</th><th>Метка</th></tr></thead><tbody id="results"><tr><td colspan="5">Пока нет результатов.</td></tr></tbody></table></div>
-<small>* Минимальная confidence по словам, если доступна. Это не калиброванная вероятность. Время декодирования включает создание recognizer, но не загрузку модели.</small>
-<div class="row spaced"><button id="save" disabled>Сохранить тест в журнал</button></div>
-</section>
-<section>
-<h2>4. Журнал эксперимента</h2>
-<p id="stats" class="muted">Пока нет сохранённых тестов.</p>
-<div class="tablewrap"><table><thead><tr><th>Условия / метка</th><th>Ожидалось</th><th>Движок</th><th>Результат</th><th>Время</th></tr></thead><tbody id="history"></tbody></table></div>
-<div class="row spaced"><button id="export" disabled>Экспорт JSON</button><label><input id="includeAudio" type="checkbox"> Включить WAV в JSON</label><button id="clear">Очистить</button></div>
-<small>Журнал находится только в памяти текущей вкладки. Экспортируйте до закрытия страницы. По умолчанию JSON не содержит голосовых записей; аудио включается только по вашему выбору. Страница не отправляет записи на сервер. При отдельном Web Speech тесте обработка зависит от браузера.</small>
-</section>
-<p class="muted">Модели и библиотеки: <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>, <a href="https://github.com/ricky0123/vad">vad-web</a>, <a href="https://github.com/ccoreilly/vosk-browser">vosk-browser</a>, <a href="https://alphacephei.com/vosk/models">Vosk models</a>.</p>
+<small>Независимая тестовая страница. Данные SRS не используются.</small>
 </main>
 <script src="./vendor/ort.wasm.min.js"></script>
 <script src="./vendor/bundle.min.js"></script>
@@ -80,340 +50,221 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const rate=16000;
-const words={
- "en-US":"a an the i you he she it we they is am are in on at to of no yes me my up go do be can cat cap cut hat hot dog dig duck tea tree three two too sea see six sit fish milk water bread bird red bed pen ten then this that these those her here his ear hear hair bear boy toy ball bell car card cup cow now house mouse mouth open close good food book look big pig small school apple orange banana sister brother mother father daughter teacher friend please thank you".split(" "),
- "ru-RU":"я ты он она оно мы вы они да нет не на в во у к и из за по до от кот кошка кит код год рот нос нож дом дым там том сок суп сыр рис чай хлеб вода молоко рыба птица шар шапка брат сестра мама папа дочь сын день тень ночь утро школа книга ручка стол стул яблоко банан собака машина друг".split(" ")
-};
-const presets={"en-US":["he","she","it","a","an","in","on","at","to","no","yes","we","you","is","am","are","cat","cap","tea","three","fish","six","water","daughter","school","thank you"],"ru-RU":["я","он","она","мы","да","нет","в","на","кот","кит","дом","дым","нос","нож","чай","сок","сыр","дочь","рыба","вода","молоко","школа"]};
-const modelNames={"en-US":"vosk-model-small-en-us-0.15","ru-RU":"vosk-model-small-ru-0.22"};
-let model=null, modelLang=null, active=null, baselineSession=null, sample=null, results=[], journal=[], busy=false, url=null, promptIndex=0;
-const grammars={};
-const text=v=>String(v??"");
-const normalize=v=>text(v).normalize("NFC").toLowerCase().replace(/ё/g,"е").replace(/[.,!?;:«»"“”]/g,"").trim().replace(/\s+/g," ");
-const errText=e=>e?.message||String(e);
-const ms=n=>Number.isFinite(n)?Math.round(n)+" мс":"—";
-const setting=(id,min,max)=>{const val=Number($(id).value);if(!Number.isFinite(val)||val<min||val>max)throw new Error("Недопустимое значение: "+id);return val;};
-const setStatus=(id,msg,bad=false)=>{$(id).textContent=msg;$(id).classList.toggle("bad",bad);};
-function snapshot(){
- const positive=setting("positive",.1,.95),negative=setting("negative",.05,.9);
- if(negative>=positive)throw new Error("Порог окончания должен быть меньше порога начала.");
- return {lang:$("lang").value,condition:$("condition").value,expected:normalize($("expected").value),
-  endMs:setting("endMs",150,2000),minMs:setting("minMs",32,1000),padMs:setting("padMs",0,1000),
-  positive,negative,maxSec:setting("maxSec",2,10),autoEnd:$("autoEnd").checked,
-  ns:$("ns").checked,ec:$("ec").checked,agc:$("agc").checked};
+const rate=16000, frameMs=32, positive=.5, negative=.25, minFrames=2, silenceMs=200, padSamples=4000;
+const grammar=Object.freeze("i a he she it eat in on at an we you no go cat cap tea tree water daughter three cut these that am is are to two too the ear here hear see sea hat dog milk bread book school apple banana sister brother mother father fish bird".split(" ").concat("[unk]"));
+const cards=Object.freeze("i a he she it eat in on at an we you no go cat cap tea tree water daughter three cut these that am is are to the ear here see hat dog milk bread book school apple banana sister brother mother father fish bird".split(" "));
+const normalize=s=>String(s??"").normalize("NFC").toLowerCase().replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ");
+const formatMs=n=>Number.isFinite(n)?Math.round(n)+" мс":"—";
+const err=e=>e?.message||String(e);
+let model=null, detector=null, context=null, run=null, phase="cold", current=0, audioUrl=null, initialized=false;
+const vendor=new URL("./vendor/",location.href).href;
+function status(message,bad=false){$("status").textContent=message;$("status").classList.toggle("bad",bad);}
+function render(){
+ const locked=!["cold","ready"].includes(phase);
+ $("record").disabled=!["cold","ready","listening"].includes(phase);
+ $("record").textContent=({cold:"Загрузить модель (~130 МБ)",loading:"Загрузка…",ready:"🎙 Говорить",starting:"Подготовка микрофона…",listening:"Отмена",decoding:"Распознаю…",stopping:"Завершение…"})[phase];
+ $("next").disabled=locked;$("previous").disabled=locked;$("choose").disabled=locked;
 }
-function grammarList(){return [...new Set($("grammar").value.split(/[\n,;]+/).map(normalize).filter(x=>x&&x!=="[unk]")),"[unk]"];}
-function updateButtons(){
- const locked=busy||!!active||!!baselineSession;
- for(const id of ["lang","condition","expected","next","load","record","baseline","file","grammar","endMs","minMs","padMs","positive","negative","maxSec","autoEnd","ns","ec","agc"])$(id).disabled=locked;
- $("stop").disabled=!active||active.phase!=="listening";
- $("cancel").disabled=!active&&!baselineSession;
- $("compare").disabled=locked||!sample||!model||modelLang!==sample.meta.lang;
- $("wav").disabled=!sample||locked;
- $("save").disabled=locked||!sample||!results.length||sample.saved;
- $("export").disabled=locked||!journal.length;
- $("clear").disabled=locked;
+function clearResult(){
+ $("result").textContent="—";$("result").className="result";$("verdict").textContent="";
+ $("metrics").hidden=true;
+ if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;}
+ $("playback").pause();$("playback").removeAttribute("src");$("playback").hidden=true;
 }
-function resetSample(){
- sample=null;results=[];
- if(url){URL.revokeObjectURL(url);url=null;}
- $("audio").removeAttribute("src");$("audio").load();
- $("sampleInfo").textContent="Нет записи.";draw(null);renderResults();updateButtons();
+function selectCard(index){
+ current=(index+cards.length)%cards.length;$("word").textContent=cards[current]==="i"?"I":cards[current];
+ $("choose").value=String(current);clearResult();
 }
-function newPrompt(){
- const p=presets[$("lang").value];$("expected").value=p[promptIndex%p.length];$("actual").value="";$("word").textContent=$("expected").value;resetSample();
-}
-function setLang(){
- if(model){model.terminate();model=null;modelLang=null;}
- $("grammar").value=grammars[$("lang").value]||[...new Set(words[$("lang").value].concat(presets[$("lang").value]))].join("\n");
- promptIndex=0;newPrompt();setStatus("modelStatus","Модель не загружена (~40–45 МБ).");
-}
-$("lang").addEventListener("change",setLang);
-$("grammar").addEventListener("input",()=>{grammars[$("lang").value]=$("grammar").value;});
-$("next").onclick=()=>{promptIndex++;newPrompt();};
-$("expected").addEventListener("input",()=>{$("word").textContent=$("expected").value||"—";if(sample)resetSample();});
-$("same").onclick=()=>{$("actual").value=$("expected").value;renderResults();};
-$("silence").onclick=()=>{$("actual").value="[silence]";renderResults();};
-$("actual").oninput=renderResults;
-function timeoutPromise(p,ms,label){
- let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label)),ms);})]).finally(()=>clearTimeout(timer));
-}
-$("load").onclick=async()=>{
- if(model&&modelLang===$("lang").value)return;
- busy=true;updateButtons();const language=$("lang").value;let pendingModel;
- setStatus("modelStatus","Загрузка / распаковка модели…");
- try{
-  if(!window.Vosk?.Model)throw new Error("vosk.js не загрузился. Проверьте файлы vendor.");
-  const path=new URL("./models/"+modelNames[language]+".tar.gz",location.href).href;
-  const t=performance.now();
-  pendingModel=new Vosk.Model(path,-1);
-  await timeoutPromise(new Promise((resolve,reject)=>{
-   pendingModel.on("load",m=>m.result?resolve():reject(new Error("Vosk: модель не загружена")));
-   pendingModel.on("error",m=>reject(new Error(m.error||"Vosk: ошибка загрузки")));
-  }),180000,"Таймаут загрузки Vosk");
-  model=pendingModel;modelLang=language;
-  setStatus("modelStatus","Готово · "+language+" · "+((performance.now()-t)/1000).toFixed(1)+" с");
- }catch(e){pendingModel?.terminate();setStatus("modelStatus",errText(e),true);}
- finally{busy=false;updateButtons();}
-};
 function concat(frames){
- const length=frames.reduce((sum,f)=>sum+f.length,0),out=new Float32Array(length);let offset=0;
- for(const f of frames){out.set(f,offset);offset+=f.length;}return out;
+ const result=new Float32Array(frames.reduce((sum,f)=>sum+f.length,0));let pos=0;
+ for(const f of frames){result.set(f,pos);pos+=f.length;}return result;
 }
-function wav(audio){
- const out=new ArrayBuffer(44+audio.length*2),v=new DataView(out);
- const s=(pos,str)=>{for(let i=0;i<str.length;i++)v.setUint8(pos+i,str.charCodeAt(i));};
- s(0,"RIFF");v.setUint32(4,out.byteLength-8,true);s(8,"WAVE");s(12,"fmt ");v.setUint32(16,16,true);
- v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
- v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,"data");v.setUint32(40,audio.length*2,true);
- for(let i=0;i<audio.length;i++)v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,audio[i]))*32767),true);
- return new Blob([out],{type:"audio/wav"});
+// A fresh gate per answer; the network itself is loaded once. Keep the
+// endpoint policy explicit instead of relying on vad-web's floor(ms / 32).
+class AnswerGate {
+ constructor(){this.pre=[];this.frames=[];this.speech=false;this.voiced=0;this.quiet=0;this.elapsed=0;this.sinceStart=0;}
+ feed(prob,pcm){
+  const frame=new Float32Array(pcm);this.elapsed+=frameMs;
+  if(!this.speech){
+   if(prob>=positive){
+    const pad=concat(this.pre);this.frames=[pad.slice(Math.max(0,pad.length-padSamples)),frame];
+    this.speech=true;this.voiced=1;this.quiet=0;this.sinceStart=frameMs;
+    return {state:"speech"};
+   }
+   this.pre.push(frame);while(this.pre.length>Math.ceil(padSamples/512))this.pre.shift();
+   return {state:this.elapsed>=6000?"timeout":"waiting"};
+  }
+  this.frames.push(frame);this.sinceStart+=frameMs;
+  if(prob>=positive)this.voiced++;
+  this.quiet=prob<negative?this.quiet+frameMs:0;
+  if(this.quiet>=silenceMs){
+   if(this.voiced>=minFrames)return {state:"end",audio:concat(this.frames)};
+   this.pre=this.frames.slice(-Math.ceil(padSamples/512));
+   this.frames=[];this.speech=false;this.voiced=0;this.quiet=0;this.sinceStart=0;
+   return {state:this.elapsed>=6000?"timeout":"misfire"};
+  }
+  if(this.sinceStart>=3000||this.elapsed>=9000)return {state:"timeout"};
+  return {state:"speech"};
+ }
 }
-function download(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);}
-function draw(audio){
- const canvas=$("wave"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);ctx.strokeStyle="#8b9bb0";ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
- if(!audio?.length)return;
- ctx.strokeStyle="#3885d5";ctx.beginPath();
- const stride=Math.max(1,Math.ceil(audio.length/w));
- for(let i=0;i<w;i++){let lo=0,hi=0;for(let j=i*stride;j<Math.min(audio.length,(i+1)*stride);j++){lo=Math.min(lo,audio[j]);hi=Math.max(hi,audio[j]);}ctx.moveTo(i,h/2-lo*h/2);ctx.lineTo(i,h/2-hi*h/2);}
- ctx.stroke();
+function timeout(promise,delay,message){
+ let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),delay);})]).finally(()=>clearTimeout(timer));
 }
-function showSample(audio,meta){
- if(!audio.length){setStatus("captureStatus","Нет аудиокадров — проверьте доступ к микрофону.",true);return;}
- sample={audio,meta,saved:false};results=[];
- if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(wav(audio));$("audio").src=url;draw(audio);
- $("sampleInfo").textContent=(audio.length/rate).toFixed(2)+" с · PCM 16 кГц · "+meta.reason+
-  " · оценка задержки VAD: "+ms(meta.endpointMs)+" · речь обнаружена: "+(meta.detected?"да":"нет / неизвестно");
- renderResults();updateButtons();
+function stopTracks(stream){stream?.getTracks().forEach(t=>t.stop());}
+async function getStream(){
+ const target=run;
+ if(!target||target.cancelled)throw new Error("Запись отменена");
+ const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,noiseSuppression:true,echoCancellation:true,autoGainControl:true}});
+ if(run!==target||target.cancelled||document.hidden){stopTracks(stream);throw new Error("Запись отменена");}
+ target.stream=stream;return stream;
 }
-function dispose(run){
- clearTimeout(run.timer);clearTimeout(run.speechTimer);
- run.stream?.getTracks().forEach(t=>t.stop());
- try{Promise.resolve(run.vad?.pause()).catch(()=>{});}catch{}
- try{Promise.resolve(run.vad?.destroy?.()).catch(()=>{});}catch{}
- if(run.context&&run.context.state!=="closed")run.context.close().catch(()=>{});
-}
-function finish(run,reason,segment){
- if(active!==run)return;
- active=null;dispose(run);$("speechProb").value=0;
- if(reason==="cancel"){setStatus("captureStatus","Запись отменена.");updateButtons();return;}
- const now=performance.now();
- const audio=segment?.length?segment:concat(run.frames);
- const meta={...run.config,reason,detected:!!run.realSpeech,source:"microphone",
-  captureMs:run.startedAt?now-run.startedAt:null,
-  endpointMs:reason==="vad"&&run.lastPositive!=null?now-run.lastPositive:null,
-  vadMisfires:run.misfires,actualConstraints:run.constraints||null};
- setStatus("captureStatus","Запись завершена: "+reason+". Можно прослушать и сравнить.");
- showSample(audio,meta);updateButtons();
-}
-$("record").onclick=async()=>{
- if(!navigator.mediaDevices?.getUserMedia){setStatus("captureStatus","Микрофон недоступен. Откройте HTTPS или localhost.",true);return;}
- let config;
- try{config=snapshot();if(!window.vad?.MicVAD||!window.ort)throw new Error("Silero / ONNX Runtime не загружен. Проверьте vendor.");}catch(e){setStatus("captureStatus",errText(e),true);return;}
- resetSample();
- const run={config,phase:"preparing",frames:[],lastPositive:null,realSpeech:false,misfires:0};
- active=run;updateButtons();setStatus("captureStatus","Подготовка микрофона и Silero…");
+async function load(){
+ phase="loading";render();let pending=null;
  try{
+  if(!window.Vosk?.Model||!window.vad?.MicVAD||!window.ort)throw new Error("Не загрузились библиотеки STT. Обновите страницу.");
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error("Микрофон требует HTTPS.");
+  status("Загружаю Vosk lgraph. Первый запуск может быть долгим…");
+  const began=performance.now();
+  pending=new Vosk.Model(new URL("./models/vosk-model-en-us-0.22-lgraph.tar.gz",location.href).href,-1);
+  await timeout(new Promise((resolve,reject)=>{
+   pending.on("load",m=>m.result?resolve():reject(new Error("Модель Vosk не загружена")));
+   pending.on("error",m=>reject(new Error(m.error||"Ошибка загрузки Vosk")));
+  }),240000,"Таймаут загрузки Vosk");
+  model=pending;
+  status("Загружаю Silero v6.2.1…");
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  run.context=new AudioCtx();
-  await run.context.resume();
-  if(active!==run){dispose(run);return;}
-  run.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,noiseSuppression:config.ns,echoCancellation:config.ec,autoGainControl:config.agc},video:false});
-  if(active!==run){dispose(run);return;}
-  run.constraints=run.stream.getAudioTracks()[0]?.getSettings?.();
-  ort.env.wasm.numThreads=1;
-  const vendor=new URL("./vendor/",location.href).href;
-  run.vad=await vad.MicVAD.new({
-   model:"v5",startOnLoad:false,audioContext:run.context,getStream:async()=>run.stream,
-   baseAssetPath:vendor,onnxWASMBasePath:vendor,
-   positiveSpeechThreshold:config.positive,negativeSpeechThreshold:config.negative,
-   redemptionMs:config.endMs,minSpeechMs:config.minMs,preSpeechPadMs:config.padMs,
-   submitUserSpeechOnPause:false,
-   onFrameProcessed:(p,frame)=>{
-    if(active!==run||run.phase!=="listening")return;
-    if(frame?.length)run.frames.push(new Float32Array(frame));
-    $("speechProb").value=p.isSpeech;
-    if(p.isSpeech>=config.positive)run.lastPositive=performance.now();
-   },
-   onSpeechStart:()=>{
-    if(active!==run)return;
-    setStatus("captureStatus","Речь обнаружена…");
-   },
-   onSpeechRealStart:()=>{
-    if(active!==run)return;run.realSpeech=true;
-    if(config.autoEnd&&!run.speechTimer)run.speechTimer=setTimeout(()=>finish(run,"speech-limit"),3000);
-   },
-   onVADMisfire:()=>{
-    if(active!==run)return;run.misfires++;setStatus("captureStatus","Слишком короткая речь / шум. Говорите…");
-   },
-   onSpeechEnd:audio=>{if(active===run&&config.autoEnd)finish(run,"vad",audio);}
+  context=new AudioCtx();
+  detector=await vad.MicVAD.new({
+   model:"v6",startOnLoad:false,audioContext:context,getStream,resumeStream:getStream,
+   pauseStream:async stream=>stopTracks(stream),baseAssetPath:vendor,onnxWASMBasePath:vendor,
+   ortConfig:runtime=>{runtime.env.wasm.numThreads=1;runtime.env.logLevel="error";},
+   positiveSpeechThreshold:positive,negativeSpeechThreshold:negative,redemptionMs:224,minSpeechMs:64,preSpeechPadMs:256,
+   submitUserSpeechOnPause:false,onFrameProcessed:onFrame
   });
-  if(active!==run){dispose(run);return;}
-  run.phase="listening";run.startedAt=performance.now();
-  await run.vad.start();
-  if(active!==run){dispose(run);return;}
-  run.timer=setTimeout(()=>finish(run,"timeout"),config.maxSec*1000);
-  setStatus("captureStatus","Говорите");updateButtons();
+  phase="ready";status("Готово · загрузка "+formatMs(performance.now()-began)+". Нажмите «Говорить».");
  }catch(e){
-  if(active===run){active=null;setStatus("captureStatus","Ошибка записи: "+errText(e),true);}
-  dispose(run);updateButtons();
+  pending?.terminate();model=null;detector=null;
+  if(context&&context.state!=="closed")await context.close().catch(()=>{});context=null;phase="cold";
+  status("Ошибка подготовки: "+err(e),true);
  }
-};
-$("stop").onclick=()=>{if(active)finish(active,"manual");};
-$("cancel").onclick=()=>{if(active)finish(active,"cancel");if(baselineSession)baselineSession.cancel();};
-$("wav").onclick=()=>{if(sample)download(wav(sample.audio),"stt-"+Date.now()+".wav");};
-$("file").onchange=async()=>{
- const file=$("file").files?.[0];if(!file)return;
- busy=true;updateButtons();let ctx;
+ render();
+}
+async function start(){
+ if(phase!=="ready"||!model?.ready||!detector)return;
+ clearResult();phase="starting";render();status("Подключаю микрофон…");
+ const target={gate:new AnswerGate(),stream:null,timer:null,cancelled:false,lastVoice:null,firstFrame:null};
+ run=target;
  try{
-  const meta=snapshot();if(file.size>30*1024*1024)throw new Error("Файл больше 30 МБ.");
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const decoded=await ctx.decodeAudioData(await file.arrayBuffer());
-  if(decoded.duration>10||decoded.duration===0)throw new Error("Допустимо аудио до 10 секунд.");
-  const offline=new OfflineAudioContext(1,Math.ceil(decoded.duration*rate),rate);
-  const src=offline.createBufferSource();src.buffer=decoded;src.connect(offline.destination);src.start();
-  const rendered=await offline.startRendering();resetSample();
-  showSample(new Float32Array(rendered.getChannelData(0)),{...meta,reason:"file",source:"file",endpointMs:null,detected:null});
-  setStatus("captureStatus","Файл открыт. VAD не запускался; используется весь клип.");
- }catch(e){setStatus("captureStatus",errText(e),true);}
- finally{if(ctx)ctx.close().catch(()=>{});$("file").value="";busy=false;updateButtons();}
-};
-function matchStatus(result,actual){
- if(result.error)return "Ошибка движка";
- if(!actual)return "Без метки";
- const recognized=normalize(result.text);
- if(actual==="[silence]")return !recognized||recognized==="[unk]"?"Отказ — верно":"Ложное срабатывание";
- return recognized===actual?"Совпало":(!recognized||recognized==="[unk]"?"Не распознано":"Не совпало");
-}
-function cell(tr,value,cls){const td=document.createElement("td");td.textContent=text(value);if(cls)td.className=cls;tr.appendChild(td);}
-function renderResults(){
- const tbody=$("results");tbody.replaceChildren();
- if(!results.length){const tr=tbody.insertRow(),td=tr.insertCell();td.colSpan=5;td.textContent="Пока нет результатов.";return;}
- for(const r of results){
-  const tr=tbody.insertRow(),status=matchStatus(r,normalize($("actual").value));
-  cell(tr,r.engine);cell(tr,r.error||r.text||"∅",r.error?"bad":"");
-  cell(tr,Number.isFinite(r.conf)?r.conf.toFixed(2):"—");cell(tr,ms(r.decodeMs));
-  cell(tr,status,status==="Совпало"||status==="Отказ — верно"?"ok":status==="Не совпало"||status==="Ложное срабатывание"?"bad":"");
+  // Resume directly inside the user gesture, before awaiting permission.
+  await context.resume();
+  await detector.start();
+  initialized=true;
+  if(run!==target||target.cancelled||document.hidden){await complete(target,"cancel");return;}
+  if(!detector.listening)throw new Error(detector.errored||"Не удалось начать запись");
+  phase="listening";status("Говори!");render();
+  target.timer=setTimeout(()=>{void complete(target,"timeout");},9500);
+ }catch(e){
+  stopTracks(target.stream);clearTimeout(target.timer);
+  if(run===target)run=null;
+  // A failed initialization is not reusable in vad-web.
+  try{if(initialized)await detector.destroy();}catch{}
+  if(context&&context.state!=="closed")await context.close().catch(()=>{});
+  model?.terminate();model=null;detector=null;context=null;initialized=false;
+  phase="cold";status("Ошибка микрофона: "+err(e)+". Попробуйте снова.",true);render();
  }
 }
-function decode(audio,grammar,engine){
- const started=performance.now();
- return new Promise(resolve=>{
-  let rec,timer,phase="audio",done=false;const parts=[],conf=[];
-  const finish=(error)=>{
-   if(done)return;done=true;clearTimeout(timer);
-   try{rec?.remove();}catch{}
-   resolve({engine,text:parts.join(" ").trim(),conf:conf.length?Math.min(...conf):null,decodeMs:performance.now()-started,error:error||null});
-  };
-  const collect=m=>{
-   if(m.result?.text)parts.push(m.result.text);
-   for(const w of m.result?.result||[])if(Number.isFinite(w.conf))conf.push(w.conf);
-  };
-  const finalize=()=>{phase="final";try{rec.retrieveFinalResult();}catch(e){finish(errText(e));}};
+function onFrame(probabilities,frame){
+ const target=run;if(!target||target.cancelled||phase!=="listening")return;
+ const now=performance.now(),prob=probabilities.isSpeech;
+ if(target.firstFrame===null)target.firstFrame=now;
+ if(prob>=negative)target.lastVoice=now;
+ const event=target.gate.feed(prob,frame);
+ if(event.state==="speech"&&target.gate.voiced>=minFrames)status("Слышу…");
+ if(event.state==="misfire"){target.lastVoice=null;status("Говори!");}
+ if(event.state==="end")void complete(target,"end",event.audio,now);
+ if(event.state==="timeout")void complete(target,"timeout");
+}
+function decode(pcm){
+ const began=performance.now();
+ return new Promise((resolve,reject)=>{
+  let recognizer,timer,stage="audio",finished=false;const parts=[],confidence=[];
+  function done(error){
+   if(finished)return;finished=true;clearTimeout(timer);
+   try{recognizer?.remove();}catch{}
+   if(error)reject(new Error(error));
+   else resolve({text:parts.join(" ").trim(),confidence:confidence.length?Math.min(...confidence):null,decodeMs:performance.now()-began});
+  }
+  function finalize(){if(stage!=="audio"||finished)return;stage="final";try{recognizer.retrieveFinalResult();}catch(e){done(err(e));}}
   try{
-   rec=new model.KaldiRecognizer(rate,grammar?JSON.stringify(grammar):undefined);
-   rec.on("error",m=>finish(m.error||"Vosk worker error"));
-   rec.on("result",m=>{if(done)return;collect(m);if(phase==="final")finish();else finalize();});
-   rec.on("partialresult",()=>{if(!done&&phase==="audio")finalize();});
-   timer=setTimeout(()=>finish("Таймаут Vosk"),20000);
-   rec.setWords(true);rec.acceptWaveformFloat(audio,rate);
-  }catch(e){finish(errText(e));}
+   recognizer=new model.KaldiRecognizer(rate,JSON.stringify(grammar));recognizer.setWords(true);
+   recognizer.on("error",m=>done(m.error||"Ошибка Vosk"));
+   recognizer.on("partialresult",()=>finalize());
+   recognizer.on("result",m=>{
+    if(finished)return;
+    if(m.result?.text)parts.push(m.result.text);
+    for(const w of m.result?.result||[])if(Number.isFinite(w.conf))confidence.push(w.conf);
+    if(stage==="final")done();else finalize();
+   });
+   timer=setTimeout(()=>done("Таймаут декодирования Vosk"),20000);
+   recognizer.acceptWaveformFloat(pcm,rate);
+  }catch(e){done(err(e));}
  });
 }
-$("compare").onclick=async()=>{
- if(!sample||!model||modelLang!==sample.meta.lang)return;
- const grammar=grammarList();
- if(grammar.length<6){setStatus("runStatus","Добавьте хотя бы 5 разных слов, чтобы сравнение не подсказывало ответ.",true);return;}
- busy=true;results=[];renderResults();updateButtons();
- try{
-  const pcm=sample.audio;setStatus("runStatus","Vosk: свободный словарь…");
-  results.push(await decode(pcm,null,"Vosk / free"));renderResults();
-  setStatus("runStatus","Vosk: ограниченный словарь…");
-  results.push(await decode(pcm,grammar,"Vosk / grammar"));renderResults();
-  sample.grammar=grammar;sample.saved=false;
-  setStatus("runStatus","Готово. Укажите фактически произнесённое слово и сохраните тест.");
- }catch(e){setStatus("runStatus",errText(e),true);}
- finally{busy=false;updateButtons();}
-};
-function addJournal(entry){
- if(journal.length>=300){setStatus("runStatus","Лимит 300 тестов. Экспортируйте и очистите журнал.",true);return false;}
- journal.push(entry);renderHistory();updateButtons();return true;
+function waveBlob(pcm){
+ const data=new ArrayBuffer(44+pcm.length*2),v=new DataView(data);
+ const str=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i));};
+ str(0,"RIFF");v.setUint32(4,data.byteLength-8,true);str(8,"WAVE");str(12,"fmt ");
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);
+ v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,pcm.length*2,true);
+ for(let i=0;i<pcm.length;i++)v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,pcm[i]))*32767),true);
+ return new Blob([data],{type:"audio/wav"});
 }
-$("save").onclick=()=>{
- if(!sample||!results.length||sample.saved)return;
- const actual=normalize($("actual").value);
- if(!actual){setStatus("runStatus","Укажите фактический ответ или нажмите «Ответа не было».",true);return;}
- const entry={id:Date.now()+"-"+journal.length,at:new Date().toISOString(),meta:sample.meta,expected:sample.meta.expected,actual,
-  durationSec:sample.audio.length/rate,grammar:sample.grammar||[],results:results.map(x=>({...x})),audio:sample.audio};
- if(addJournal(entry)){sample.saved=true;setStatus("runStatus","Тест сохранён в журнал.");updateButtons();}
-};
-$("baseline").onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){setStatus("runStatus","Web Speech недоступен в этом браузере.",true);return;}
- let meta;try{meta=snapshot();}catch(e){setStatus("runStatus",errText(e),true);return;}
- const actual=normalize($("actual").value);
- if(!actual){setStatus("runStatus","Перед отдельным тестом укажите, что будете произносить, или отметьте отсутствие ответа.",true);return;}
- const rec=new SR();rec.lang=meta.lang;rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=5;
- const start=performance.now();let speechEnd=null,timer,done=false;
- const finish=(result,cancelled=false)=>{
-  if(done)return;done=true;clearTimeout(timer);baselineSession=null;
-  if(!cancelled){
-   result.engine="Web Speech / live";result.decodeMs=null;result.totalMs=performance.now()-start;
-   result.speechEndToResultMs=speechEnd===null?null:performance.now()-speechEnd;
-   addJournal({id:Date.now()+"-"+journal.length,at:new Date().toISOString(),meta:{...meta,source:"web-speech",reason:"separate utterance"},expected:meta.expected,actual,results:[result]});
-   setStatus("runStatus","Web Speech: "+(result.error||result.text||"∅")+" · от старта "+ms(result.totalMs)+" · от события speechend "+ms(result.speechEndToResultMs),!!result.error);
-  }else setStatus("runStatus","Web Speech: отменено.");
-  try{rec.abort();}catch{}updateButtons();
- };
- baselineSession={cancel:()=>finish({},true)};
- rec.onspeechend=()=>{speechEnd=performance.now();};
- rec.onresult=e=>{
-  const alternatives=Array.from(e.results[e.resultIndex]||[]).map(a=>({text:a.transcript,confidence:a.confidence}));
-  finish({text:alternatives[0]?.text||"",conf:alternatives[0]?.confidence??null,alternatives});
- };
- rec.onerror=e=>finish({text:"",error:e.error||"recognition error"});
- rec.onend=()=>finish({text:"",error:"ended without result"});
- timer=setTimeout(()=>finish({text:"",error:"timeout"}),10000);
- updateButtons();setStatus("runStatus","Web Speech: говорите после активации микрофона.");
- try{rec.start();}catch(e){finish({text:"",error:errText(e)});}
-};
-function renderHistory(){
- const tbody=$("history");tbody.replaceChildren();const counts={};
- for(const e of journal){
-  for(const r of e.results){
-   const tr=tbody.insertRow();cell(tr,e.meta.condition+" / "+e.actual);cell(tr,e.expected||"—");cell(tr,r.engine);cell(tr,r.error||r.text||"∅");cell(tr,ms(r.decodeMs??r.totalMs));
-   const c=counts[r.engine]||{n:0,match:0,neg:0,falseAccept:0,errors:0};
-   counts[r.engine]=c;c.n++;
-   if(r.error){c.errors++;continue;}
-   if(matchStatus(r,e.actual)==="Совпало"||matchStatus(r,e.actual)==="Отказ — верно")c.match++;
-   if(e.expected&&e.actual!==e.expected){c.neg++;if(normalize(r.text)===e.expected)c.falseAccept++;}
-  }
+async function complete(target,reason,pcm,endpoint){
+ if(run!==target||target.finishing)return;
+ target.finishing=true;clearTimeout(target.timer);phase=reason==="end"?"decoding":"stopping";render();
+ stopTracks(target.stream);
+ try{
+  await detector.pause();
+  if(reason!=="end"||target.cancelled){status(reason==="timeout"?"Не расслышала. Попробуй ещё раз.":"Запись отменена.");return;}
+  status("Распознаю…");
+  const result=await decode(pcm);
+  if(target.cancelled)return;
+  const heard=normalize(result.text),expected=cards[current],match=heard===expected;
+  $("result").textContent=result.text||"∅";$("result").className="result"+(match?" ok":heard?" bad":"");
+  $("verdict").textContent=match?"Совпало":!heard||heard.includes("[unk]")?"Не расслышала":"Не совпало";
+  $("confidence").textContent=Number.isFinite(result.confidence)?result.confidence.toFixed(2):"—";
+  $("decodeMs").textContent=formatMs(result.decodeMs);
+  $("latency").textContent=target.lastVoice===null?"—":formatMs(performance.now()-target.lastVoice);
+  $("metrics").hidden=false;
+  audioUrl=URL.createObjectURL(waveBlob(pcm));$("playback").src=audioUrl;$("playback").hidden=false;
+  status("Готово. Можно повторить или выбрать следующее слово.");
+ }catch(e){
+  status("Ошибка: "+err(e)+". Перезагрузите страницу, если повторится.",true);
+ }finally{
+  if(run===target)run=null;
+  phase="ready";render();
  }
- $("stats").textContent=journal.length?Object.entries(counts).map(([name,c])=>name+": совпало "+c.match+"/"+(c.n-c.errors)+", ложный зачёт "+c.falseAccept+"/"+c.neg+", ошибок движка "+c.errors).join(" · "):"Пока нет сохранённых тестов.";
 }
-$("export").onclick=async()=>{
- busy=true;updateButtons();
- try{
-  const entries=[];
-  for(const e of journal){
-   const {audio,...rest}=e;
-   if(audio&&$("includeAudio").checked){
-    const bytes=new Uint8Array(await wav(audio).arrayBuffer());let binary="";
-    for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
-    rest.wavBase64=btoa(binary);
-   }
-   entries.push(rest);
-  }
-  download(new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),entries},null,2)],{type:"application/json"}),"stt-lab-"+Date.now()+".json");
- }catch(e){setStatus("runStatus","Экспорт: "+errText(e),true);}
- finally{busy=false;updateButtons();}
+$("record").onclick=()=>{
+ if(phase==="cold")void load();
+ else if(phase==="ready")void start();
+ else if(phase==="listening"&&run){run.cancelled=true;void complete(run,"cancel");}
 };
-$("clear").onclick=()=>{if(confirm("Очистить локальный журнал?")){journal=[];renderHistory();updateButtons();}};
-window.addEventListener("pagehide",()=>{if(active)finish(active,"cancel");if(baselineSession)baselineSession.cancel();model?.terminate();model=null;modelLang=null;});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&active)finish(active,"cancel");if(document.hidden&&baselineSession)baselineSession.cancel();});
-setLang();renderHistory();updateButtons();
+$("next").onclick=()=>selectCard(current+1);
+$("previous").onclick=()=>selectCard(current-1);
+$("choose").onchange=()=>selectCard(Number($("choose").value));
+for(let i=0;i<cards.length;i++){const option=document.createElement("option");option.value=String(i);option.textContent=cards[i]==="i"?"I":cards[i];$("choose").appendChild(option);}
+$("dictionary").textContent=grammar.join(", ");
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden||!run)return;
+ run.cancelled=true;stopTracks(run.stream);
+ if(phase==="listening")void complete(run,"cancel");
+});
+window.addEventListener("pagehide",()=>{
+ if(run){run.cancelled=true;stopTracks(run.stream);clearTimeout(run.timer);}
+ if(audioUrl)URL.revokeObjectURL(audioUrl);
+});
+selectCard(0);render();
 </script>
 </body>
 </html>
