@@ -3,6 +3,8 @@
 # No runtime CDN dependencies and no changes to package.json or its lockfile.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
+# Fail PR builds on standalone logic regressions before large downloads.
+node "$root/tools/test-stt-lab.mjs"
 out="$root/dist/stt-lab"
 if [ "$#" -gt 0 ]; then out="$1"; fi
 target="$out"
