@@ -23,6 +23,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .primary { border: 0; border-radius: 13px; font-weight: 680; min-height: 48px; padding: 12px 20px; }
 .primary { color: white; background: var(--accent); }
 .primary span { margin-left: 12px; }
+.theme-multiplication .sheet > .primary { width: min(100%, 22rem); }
+.endless-start { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; color: var(--accent); background: var(--tint); }
+.endless-start span, .endless-meter span { margin: 0; color: var(--accent); font-size: 1.65rem; line-height: .9; font-weight: 700; }
 .offline { font-size: .83rem; margin: 18px 0 0; }
 .meter { color: #56615e; font-variant-numeric: tabular-nums; margin-bottom: 28px; }
 progress { width: 0; flex: 1; height: 7px; accent-color: var(--accent); }
