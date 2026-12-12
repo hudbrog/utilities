@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ComponentType, type ReactNode } from "react";
+import type { ChoicePrompt, ChoiceSubject } from "../../core/choiceSubject";
 import { currentQuestion, PracticeStore, workload, type Learner } from "./practice";
+import { endlessRound } from "./endless";
 import { homeIconSubject, isIconSubject, setHomeIconSubject } from "../../homeIcon";
 import { usePwa } from "../../pwa";
 import { DiagnosticsApp } from "../diagnostics/DiagnosticsApp";
@@ -7,7 +9,7 @@ import { ChoiceParent } from "./ChoiceParent";
 import type { ParentTab } from "../parent/ParentShell";
 import "./choice.css";
 
-type Page = "home" | "study" | "settings" | "diagnostics";
+type Page = "home" | "study" | "endless" | "settings" | "diagnostics";
 
 interface ChoiceAppProps {
   store: PracticeStore;
@@ -55,15 +57,6 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
 
   const session = learner?.session;
   const question = learner && currentQuestion(learner);
-  const picked = session?.picked;
-  const revealed = picked != null;
-  const correct = revealed && picked === question?.answer;
-
-  useEffect(() => {
-    if (page !== "study" || !correct || !session || error) return;
-    const timer = window.setTimeout(() => void save(() => store.advance(session.id, session.cursor)), 600);
-    return () => clearTimeout(timer);
-  }, [page, correct, session, store, error]);
 
   function changeIcon(pin: boolean) {
     if (!isIconSubject(subject.id)) return;
@@ -81,6 +74,10 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
   }
 
   const today = learner && workload(subject, learner, clock);
+  const endlessButton = subject.id === "multiplication" && learner && learner.settings.groups.length > 0 &&
+    <button className="primary endless-start" disabled={busy} onClick={() => { setError(""); setPage("endless"); }}>
+      <span aria-hidden="true">∞</span> Бесконечный режим
+    </button>;
   if (page === "diagnostics") return <DiagnosticsApp title={subject.title} subject={subject.id}
     tools={tools} closeDiagnostics={() => setPage("settings")} />;
   if (page === "settings" && learner) return <ChoiceParent store={store} learner={learner} busy={busy} clock={clock}
@@ -106,6 +103,7 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
         : subject.id === "multiplication" && !learner.settings.groups.length
           ? <button className="primary" onClick={() => { setTab("course"); setPage("settings"); }}>Выбрать блоки для занятий</button>
           : <p>{learner.settings.groups.length ? "На сегодня всё готово!" : "Выберите темы в разделе для взрослого."}</p>}
+      {endlessButton}
       {offline && <p className="offline">✓ Доступно без интернета</p>}
       {fromEnglishIcon && pinned !== subject.id && <div className="icon-setting">
         <button className="link" disabled={!offline} onClick={() => changeIcon(true)}>Открывать с этой иконки</button>
@@ -113,31 +111,76 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
       </div>}
       {pinned === subject.id && <p className="muted" role="status">С этой иконки открывается «{subject.title}».</p>}
     </section>
+    : page === "endless" ? <EndlessPractice subject={subject} groups={learner.settings.groups} />
     : !question || !session ? <section className="sheet">
       <h1>Готово!</h1>
       <div className="counts"><div><strong>{session?.correct ?? 0}</strong><span>сразу правильно</span></div>
         <div><strong>{session?.mistakes ?? 0}</strong><span>повторили</span></div></div>
       <button className="primary" onClick={() => setPage("home")}>К началу</button>
+      {endlessButton}
     </section>
-    : <section className="sheet quiz">
+    : <ChoiceQuiz question={question} picked={session.picked} busy={busy} error={error}
+      russian={subject.id === "russian"}
+      hint={AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} sentence={question.spokenSentence} />}
+      onAnswer={(option) => void save(() => store.answer(session.id, session.cursor, option))}
+      onNext={() => void save(() => store.advance(session.id, session.cursor))}>
       <div className="meter"><span>{session.cursor + 1} / {session.questions.length}</span>
         <progress value={session.cursor + 1} max={session.questions.length} aria-label="Ход занятия" /></div>
-      <h1>{question.instruction}</h1>
-      {question.context && <p className="word-context">{question.context}</p>}
-      {subject.id === "russian"
-        ? <p className="masked-word">{question.text.split(/(_)/).map((part, index) =>
-          part === "_" ? <span className="blank" key={index}><span aria-hidden="true">_</span><span className="sr-only"> пропуск </span></span> : part
-        )}</p>
-        : <p className="formula">{question.text}</p>}
-      {AudioHint && <AudioHint key={session.id + ":" + session.cursor} word={question.answer} sentence={question.spokenSentence} />}
-      <div className="choices">{question.options.map((option) => <button key={option}
-        className={(revealed && option === question.answer ? "right" : revealed && picked === option ? "wrong" : "")}
-        disabled={busy || revealed}
-        onClick={() => void save(() => store.answer(session.id, session.cursor, option))}>{option}</button>)}</div>
-      {revealed && <div className="feedback" role="status">
-        <strong>{correct ? "Правильно!" : "Правильный ответ — " + question.answer}</strong>
-        {(!correct || error) && <button className="primary" disabled={busy} onClick={() => void save(() => store.advance(session.id, session.cursor))}>Дальше →</button>}
-      </div>}
-    </section>}
+    </ChoiceQuiz>}
   </main>;
+}
+
+function EndlessPractice({ subject, groups }: { subject: ChoiceSubject; groups: string[] }) {
+  const [questions, setQuestions] = useState(() => endlessRound(subject, groups, crypto.randomUUID(), 0));
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const cursor = index % questions.length;
+  const question = questions[cursor];
+
+  function next() {
+    if (cursor === questions.length - 1) {
+      const round = (index + 1) / questions.length;
+      setQuestions(endlessRound(subject, groups, crypto.randomUUID(), round, question.cardId));
+    }
+    setIndex(index + 1);
+    setPicked(null);
+  }
+
+  return <ChoiceQuiz question={question} picked={picked} onAnswer={setPicked} onNext={next}>
+    <div className="meter endless-meter"><span aria-hidden="true">∞</span> Задание {index + 1}</div>
+  </ChoiceQuiz>;
+}
+
+function ChoiceQuiz({ question, picked, busy, error, russian, hint, onAnswer, onNext, children }: {
+  question: ChoicePrompt; picked: string | null; busy?: boolean; error?: string; russian?: boolean;
+  hint?: ReactNode; onAnswer: (option: string) => void; onNext: () => void; children: ReactNode;
+}) {
+  const revealed = picked !== null;
+  const correct = picked === question.answer;
+  const advance = useEffectEvent(onNext);
+  useEffect(() => {
+    if (!correct || error) return;
+    const timer = window.setTimeout(() => advance(), 600);
+    return () => clearTimeout(timer);
+  }, [correct, error, question]);
+
+  return <section className="sheet quiz">
+    {children}
+    <h1>{question.instruction}</h1>
+    {question.context && <p className="word-context">{question.context}</p>}
+    {russian
+      ? <p className="masked-word">{question.text.split(/(_)/).map((part, index) =>
+        part === "_" ? <span className="blank" key={index}><span aria-hidden="true">_</span><span className="sr-only"> пропуск </span></span> : part
+      )}</p>
+      : <p className="formula">{question.text}</p>}
+    {hint}
+    <div className="choices">{question.options.map((option) => <button key={option}
+      className={(revealed && option === question.answer ? "right" : revealed && picked === option ? "wrong" : "")}
+      disabled={busy || revealed}
+      onClick={() => onAnswer(option)}>{option}</button>)}</div>
+    {revealed && <div className="feedback" role="status">
+      <strong>{correct ? "Правильно!" : "Правильный ответ — " + question.answer}</strong>
+      {(!correct || error) && <button className="primary" disabled={busy} onClick={onNext}>Дальше →</button>}
+    </div>}
+  </section>;
 }

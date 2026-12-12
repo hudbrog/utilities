@@ -134,3 +134,9 @@ Multiplication starts with no active blocks. Block 6 introduces `6 × 1` through
 order, scheduled reviews alternate between choosing a product and choosing an
 expression. Reverse questions draw distractors from the current and selected
 blocks and exclude every other expression that yields the target product.
+
+With at least one block selected, **Бесконечный режим** is available on the
+multiplication home and completion screens, even after the daily allowance runs
+out. Each round shuffles all facts in the selected blocks and switches each
+fact's question format. **К началу** ends the practice. This mode runs in
+memory and leaves the daily session, allowance and review schedule untouched.
