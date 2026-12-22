@@ -29,7 +29,7 @@ export function BackupPanel<T extends { exportedAt: string }>({ prefix, read, in
       if (file) {
         const copy = inspect(JSON.parse(await file.text()));
         const date = new Date(copy.exportedAt).toLocaleString("ru-RU");
-        if (!window.confirm("Восстановить копию от " + date + "? Текущий прогресс будет заменён.")) return;
+        if (!window.confirm("Восстановить копию от " + date + "? Текущий прогресс будет заменён. Если подключён сервер, его потребуется подключить заново.")) return;
         await download();
         await restore(copy);
         setMessage("Данные восстановлены.");

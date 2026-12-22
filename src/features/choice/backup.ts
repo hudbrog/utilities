@@ -1,3 +1,4 @@
+import { selectionSchema, eventSchema } from "../../sync/protocol";
 import { z } from "zod";
 import type { ChoiceSubject } from "../../core/choiceSubject";
 import type { Learner, PracticeStore } from "./practice";
@@ -18,7 +19,7 @@ const question = z.object({
 }).refine((q) => q.options.includes(q.answer) && new Set(q.options).size === q.options.length);
 const learner = z.object({
   id: z.literal("learner"),
-  settings: z.object({ groups: z.array(z.string()), newPerDay: count.max(50), sessionSize: count.min(1).max(100) }),
+  settings: z.object({ selection: selectionSchema.optional(), groups: z.array(z.string()), newPerDay: count.max(50), sessionSize: count.min(1).max(100) }),
   progress: z.record(z.string(), z.object({ introducedDay: z.iso.date(), memory })),
   session: z.object({
     id: z.string().min(1), questions: z.array(question), cursor: count, picked: z.string().nullable(),
@@ -26,11 +27,17 @@ const learner = z.object({
   }).nullable(),
 });
 const format = "learning-practice-backup";
-const schema = z.object({ format: z.literal(format), version: z.literal(1), subject: z.string(),
-  exportedAt: z.iso.datetime(), learner });
+const base = z.object({ format: z.literal(format), subject: z.string(), exportedAt: z.iso.datetime(), learner });
+const schema = z.discriminatedUnion("version", [
+  base.extend({ version: z.literal(1) }),
+  base.extend({ version: z.literal(2), attempts: z.array(eventSchema) }),
+]);
 
 export async function exportPracticeBackup(store: PracticeStore) {
-  return { format, version: 1 as const, subject: store.subject.id, exportedAt: new Date().toISOString(), learner: await store.read() };
+  return store.transaction("r", store.tables, async () => ({
+    format, version: 2 as const, subject: store.subject.id, exportedAt: new Date().toISOString(),
+    learner: await store.read(), attempts: await store.attempts.toArray(),
+  }));
 }
 
 export function inspectPracticeBackup(value: unknown, subject: ChoiceSubject) {
@@ -48,5 +55,7 @@ export function inspectPracticeBackup(value: unknown, subject: ChoiceSubject) {
         (current && !Object.hasOwn(state.progress, current.cardId)) || (s.picked !== null && !current?.options.includes(s.picked))))) {
     throw new Error("В копии повреждены данные занятия.");
   }
-  return backup;
+  const attempts = backup.version === 2 ? backup.attempts : [];
+  if (new Set(attempts.map(a => a.id)).size !== attempts.length) throw Error("Повторяющиеся ответы в копии.");
+  return { ...backup, version: 2 as const, attempts };
 }

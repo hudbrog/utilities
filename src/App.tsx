@@ -1,3 +1,4 @@
+import { englishSync } from "./sync/english";
 import { useEffect, useState } from "react";
 import { LearnerApp } from "./features/study/LearnerApp";
 import { ParentApp } from "./features/parent/ParentApp";
@@ -7,6 +8,7 @@ import { usePwa } from "./pwa";
 
 export default function App() {
   const [route, setRoute] = useState(window.location.hash.slice(1) || "study");
+  useEffect(englishSync.watch,[]);
   const tools = usePwa(englishPacks);
 
   useEffect(() => {

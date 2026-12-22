@@ -1,4 +1,5 @@
 import "fake-indexeddb/auto";
+import Dexie from "dexie";
 import { describe, expect, it } from "vitest";
 import curriculum from "../../subjects/russian-words.json";
 import { createRussianStore } from "../../subjects/russianStore";
@@ -73,8 +74,9 @@ describe("subject curricula", () => {
 describe("persisted study", () => {
   it("upgrades an interrupted Russian dictation session to the new curriculum", async () => {
     const now = Date.now();
-    const preview = new PracticeStore(russian);
-    const oldState = await preview.read();
+    const preview = new Dexie("learning-practice-russian");
+    preview.version(1).stores({ learners: "id" });
+    const oldState = { id: "learner" };
     const memory = newReviewState(now);
     const progress = { memory, introducedDay: "2026-11-28" };
     await preview.table("learners").put({

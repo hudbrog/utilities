@@ -1,6 +1,7 @@
 import "fake-indexeddb/auto";
+import Dexie from "dexie";
 import { describe, expect, it } from "vitest";
-import { currentQuestion, PracticeStore, workload } from "../features/choice/practice";
+import { currentQuestion, workload } from "../features/choice/practice";
 import { newReviewState } from "../core/review";
 import { multiplication } from "./multiplication";
 import { createMultiplicationStore } from "./multiplicationStore";
@@ -89,10 +90,10 @@ describe("multiplication blocks", () => {
   });
 
   it("resumes the preview's displayed orientation and migrates each shared record once", async () => {
-    const preview = new PracticeStore(multiplication);
+    const preview = new Dexie("learning-practice-multiplication");
+    preview.version(1).stores({ learners: "id" });
     const now = Date.now();
-    const state = await preview.read();
-    state.settings.groups = ["7"];
+    const state = { id: "learner", settings: { groups: ["7"], newPerDay: 5, sessionSize: 15 } };
     const progress = { memory: newReviewState(now), introducedDay: "2026-11-29" };
     const q = { cardId: "6x7", retry: false, text: "7 × 6", answer: "42",
       options: ["41", "42", "43", "48"], instruction: "Сколько получится?" };

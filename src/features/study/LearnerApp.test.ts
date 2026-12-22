@@ -153,7 +153,7 @@ test.each([false, true])("Не помню opens choices without scoring, with mi
   await act(async () => { await vi.advanceTimersByTimeAsync(500); correct.click(); });
   expect(scoreAnswer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
     current: expect.objectContaining({ exerciseType: "mc_text" }),
-  }), true, { completionMode: "multiple-choice" });
+  }), true, { completionMode: "multiple-choice", picked: "кот" });
 });
 
 test("microphone permission failures still offer multiple choice without scoring", async () => {
@@ -251,7 +251,7 @@ test("option speakers preview without choosing, and flags follow the clip even a
   const wrong = rows.map((row) => row.querySelector<HTMLButtonElement>(".choice")!).find((button) => button.textContent !== "cat")!;
   const chosen = wrong.textContent;
   await act(async () => wrong.click());
-  expect(scoreAnswer).toHaveBeenCalledExactlyOnceWith(expect.anything(), false, { completionMode: "multiple-choice" });
+  expect(scoreAnswer).toHaveBeenCalledExactlyOnceWith(expect.anything(), false, { completionMode: "multiple-choice", picked: chosen });
   expect(speak).toHaveBeenLastCalledWith(chosen, "en-US", expect.objectContaining({ source: "answer" }));
   expect(container.querySelector(".reveal__result strong")?.textContent).toBe("cat");
   const flag = () => container.querySelector<HTMLButtonElement>(".study-audio-tools button[title]")!;

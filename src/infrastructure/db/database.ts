@@ -1,3 +1,4 @@
+import { stores, type SyncTables } from "../../sync/storage";
 import Dexie, { type EntityTable } from "dexie";
 
 import type { DirectionState } from "../../domain/scheduler/model";
@@ -19,6 +20,8 @@ import type {
 } from "./model";
 
 export class EnglishSrsDatabase extends Dexie {
+  sync!: SyncTables["sync"];
+  queue!: SyncTables["queue"];
   appMeta!: EntityTable<AppMetaRecord, "key">;
   settings!: EntityTable<LearnerSettings, "id">;
   units!: EntityTable<InstalledUnit, "id">;
@@ -100,6 +103,7 @@ export class EnglishSrsDatabase extends Dexie {
     });
     this.version(4).stores({ importedCurricula: "id, importedAt" });
     this.version(5).stores({ pronunciationFlags: "key, flaggedAt" });
+    this.version(6).stores(stores);
   }
 }
 

@@ -1,3 +1,5 @@
+import { selectionSchema } from "../../sync/protocol";
+import { disconnect } from "../../sync/storage";
 import { z } from "zod";
 
 import { unitDefinitionSchema, conceptDefinitionSchema, curriculumBundleSchema } from "../../domain/curriculum/schema";
@@ -13,6 +15,7 @@ const settingsSchema = z.object({
   backlogThreshold: z.number().int().nonnegative(), suppressNewOnBacklog: z.boolean(),
   sessionQuestionLimit: z.number().int().min(2).max(100).default(15),
   listeningAudioRatio: z.number().min(0).max(1), englishLocale: z.enum(["en-US", "en-GB"]),
+  selection: selectionSchema.optional(),
   parentPinHash: z.string().optional(),
 });
 const installedUnitSchema = unitDefinitionSchema.extend({
@@ -48,6 +51,9 @@ const legacyAttemptSchema = z.object({
   sessionId: z.string().min(1), questionId: z.string().min(1),
 });
 const attemptSchema = legacyAttemptSchema.extend({
+  day: z.iso.date().optional(), kind: z.enum(["introduction","review","remediation"]).optional(),
+  picked: z.string().optional(), helped: z.boolean().optional(), prompt: z.string().optional(),
+  expected: z.string().optional(), revision: z.int().nonnegative().optional(), build: z.string().optional(),
   completionMode: z.enum(["multiple-choice", "speech"]), schedulerVersion: z.literal("fsrs-6").optional(),
   rating: z.enum(["again", "hard", "good"]).optional(),
   stabilityBefore: z.number().positive().nullable().optional(), difficultyBefore: z.number().min(1).max(10).nullable().optional(),
@@ -180,8 +186,9 @@ export async function restoreBackup(db: EnglishSrsDatabase, input: unknown): Pro
   const payload = backup.payload as MutableBackupPayload;
   await db.transaction(
     "rw",
-    [db.settings, db.units, db.concepts, db.conceptProgress, db.directionStates, db.attempts, db.answerOverrides, db.dailyLedgers, db.sessions, db.sessionQuestions, db.curriculumReviewDecisions, db.curriculumReviewUnits, db.importedCurricula, db.pronunciationFlags],
+    [db.sync, db.queue, db.settings, db.units, db.concepts, db.conceptProgress, db.directionStates, db.attempts, db.answerOverrides, db.dailyLedgers, db.sessions, db.sessionQuestions, db.curriculumReviewDecisions, db.curriculumReviewUnits, db.importedCurricula, db.pronunciationFlags],
     async () => {
+      await disconnect(db);
       if (payload.definitionsIncluded) {
         await db.concepts.clear();
         await db.units.clear();

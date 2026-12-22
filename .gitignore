@@ -3,3 +3,6 @@ dist/
 *.tsbuildinfo
 .DS_Store
 .curriculum/
+
+parent.sqlite*
+parent/.env
