@@ -4,12 +4,18 @@ import { IDBFactory, IDBKeyRange } from "fake-indexeddb";
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import assert from "node:assert/strict";
-import { createParentServer } from "./server.mjs";
+import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const password = randomUUID();
 const origin = "http://127.0.0.1:19878";
-const server = createParentServer({ database: ":memory:", password, publicOrigin: origin });
-await new Promise(done => server.listen(19878,"127.0.0.1",done));
+const cwd = new URL(".",import.meta.url);
+const tmp = mkdtempSync(join(tmpdir(),"learning-parent-"));
+const binary = join(tmp,process.platform === "win32" ? "parent.exe" : "parent");
+let server;
 const windows = [];
 const errors = [];
 async function load(path, indexedDB = new IDBFactory()) {
@@ -55,6 +61,24 @@ async function fill(w,selector,value) {
   await sleep(30);
 }
 try {
+  execFileSync("go",["build","-o",binary,"."],{cwd,stdio:"inherit"});
+  server = spawn(binary,[],{cwd,stdio:"inherit",env:{
+    ...process.env, PUBLIC_ORIGIN:origin, HOST:"127.0.0.1", PORT:"19878",
+    APP_ORIGIN:"", PARENT_PASSWORD:password, DATABASE:join(tmp,"test.sqlite"),
+  }});
+  await once(server,"spawn");
+  for (let i=0; i<100; i++) {
+    if (server.exitCode !== null) throw Error("The Go server exited before the test");
+    try {
+      const response = await fetch(origin);
+      assert.equal(response.status,200);
+      await response.text();
+      break;
+    } catch (e) {
+      if (i===99) throw e;
+      await sleep(50);
+    }
+  }
   const admin = await load("/");
   await fill(admin,"[name=password]",password);
   await click(admin,"Войти");
@@ -137,5 +161,10 @@ try {
   assert.deepEqual(errors,[]);
 } finally {
   for (const w of windows) w.close();
-  server.close();
+  if (server?.pid && server.exitCode === null && server.signalCode === null) {
+    const exited = once(server,"exit");
+    server.kill();
+    await exited;
+  }
+  rmSync(tmp,{recursive:true,force:true});
 }

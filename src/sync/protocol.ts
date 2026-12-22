@@ -1,4 +1,4 @@
-// Shared by the PWAs, the dashboard and the Node service. Only these fields cross the wire.
+// The PWAs and dashboard share these schemas. The Go service mirrors them in parent/protocol.go.
 import { z } from "zod";
 
 const id = z.string().min(1).max(1024);
