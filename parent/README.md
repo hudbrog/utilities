@@ -1,10 +1,10 @@
 # Parent dashboard
 
-The home service supports a single learner and one active installation per subject. Parents can use several browsers. The service runs on Node 24, uses the built-in SQLite driver and serves the React dashboard at `/`. It also serves the three independently installable PWAs under `/utilities/`. The existing Pages build contains only the learner apps. No server is contacted before pairing.
+The home service supports a single learner and one active installation per subject. Parents can use several browsers. The Go service uses SQLite and serves the compiled React dashboard at `/`. It also serves the three independently installable PWAs under `/utilities/`. The existing Pages build contains only the learner apps. No server is contacted before pairing.
 
 ## Try it locally
 
-Use Node 24 and the repository dependencies. From the repository root, run the following commands.
+For a native build, install Go 1.23 or newer with CGO enabled and a C compiler for the bundled SQLite driver. Node 24 and Corepack build the web assets and run the browser tests. The server itself runs as one Go process. From the repository root, run the following commands.
 
 ```sh
 corepack enable
@@ -14,14 +14,14 @@ pnpm parent:build
 export PUBLIC_ORIGIN=http://127.0.0.1:8787
 export PARENT_PASSWORD="$(openssl rand -hex 24)"
 printf '%s\n' "$PARENT_PASSWORD"
-pnpm parent:start
+go -C parent run .
 ```
 
-Open [the local dashboard](http://127.0.0.1:8787/) on that machine and enter the generated password. The default local database is `parent.sqlite`. Use the dashboard's device links for local test installations. The loopback URL works only on the same machine.
+Open [the local dashboard](http://127.0.0.1:8787/) on that machine and enter the generated password. The default local database is `parent.sqlite` in the repository root. For a compiled binary, run `go -C parent build -o ../learning-parent .` and launch `../learning-parent` from the `parent` directory so it finds `dist/` and `../dist/`. Use the dashboard's device links for local test installations. The loopback URL works only on the same machine.
 
 ## Install on a home server
 
-The supplied Compose file binds the Node port to loopback. Use a trusted HTTPS reverse proxy on the LAN. Keep the service off the public internet. The following example uses the optional bundled Caddy profile. It requires port 443 on the chosen LAN address.
+Docker Compose builds the Go binary and web assets in separate stages. The runtime image includes the binary and static files. You only need Docker with Compose on the host. Compose binds the HTTP port to loopback. Use a trusted HTTPS reverse proxy on the LAN. Keep the service off the public internet. The following example uses the optional bundled Caddy profile. It requires port 443 on the chosen LAN address.
 
 1. In local DNS, point `learning.home.arpa` at the home server's fixed private IPv4 address.
 2. From the repository root, create a private environment file on the server. Keep it out of Git.
@@ -77,24 +77,19 @@ SQLite stores subject state, answers, content labels, selected text, expected an
 
 Keep ordinary per-subject exports for restoring a phone. The server has no complete phone backup. Restoring a local backup clears pairing. A new pairing replays stable IDs, so old attempts already on the server are counted once. For phone replacement, finish sync and export on the old phone, restore and verify on the new one, revoke the old device and pair the new installation.
 
-For a consistent online server backup, run from the `parent` directory. Use the same Compose project and keep the backup on a separate protected disk.
+For a consistent online server backup, run from the `parent` directory. The backup command creates a temporary SQLite copy on the data volume and streams it to stdout. Allow enough space there for one extra copy. Use the same Compose project and keep the backup on a separate protected disk.
 
 ```sh
 umask 077
-docker compose exec -T parent node --input-type=module -e '
-  import { DatabaseSync } from "node:sqlite"
-  const db = new DatabaseSync(process.env.DATABASE)
-  db.prepare("VACUUM INTO ?").run("/data/export.sqlite")
-  db.close()
-'
-docker compose cp parent:/data/export.sqlite "./learning-$(date +%Y%m%d-%H%M%S).sqlite"
-docker compose exec -T parent rm /data/export.sqlite
+backup="./learning-$(date +%Y%m%d-%H%M%S).sqlite"
+docker compose exec -T parent learning-parent backup > "$backup.partial" &&
+  mv "$backup.partial" "$backup"
 ```
 
-Test the copy separately before relying on it. For server recovery, stop the service, preserve the original volume, and restore the copy as `/data/parent.sqlite` in a fresh volume writable by the container's node user. Avoid mixing a restored database with another database's WAL files. Verify reports and re-pair devices to resend local history and state after restoring an older server backup.
+Test the copy separately before relying on it. For server recovery, stop the service, preserve the original volume, and restore the copy as `/data/parent.sqlite` in a fresh volume writable by the container user (UID and GID 1000). Avoid mixing a restored database with another database's WAL files. Verify reports and re-pair devices to resend local history and state after restoring an older server backup.
 
 ## Verification
 
-From the repository root run `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm build:verify`, `pnpm parent:build` and `pnpm parent:smoke`. The smoke test runs the built bundles in jsdom against a temporary real HTTP server with in-memory SQLite. It simulates IndexedDB and connectivity loss. It does not exercise actual iOS storage, service workers or LAN permissions.
+From the repository root run `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm build:verify` for the PWAs. For the home server, follow with `go -C parent test ./...`, `pnpm parent:build` and `pnpm parent:smoke`. The browser smoke test compiles and starts the Go service with a temporary SQLite file and runs the built bundles in jsdom. It simulates IndexedDB and connectivity loss. It does not exercise actual iOS storage, service workers or LAN permissions.
 
 On the target phone check each installed icon. Pair, complete a lesson in airplane mode, close and reopen the app, reconnect and verify the answer count after two syncs. Publish a change in the middle of a lesson and verify the existing queue survives. Confirm the next fresh lesson uses the new revision. Verify that unpaired installs continue to work with the server stopped.

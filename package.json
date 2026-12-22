@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build && vite build --mode russian && vite build --mode multiplication",
-    "build:verify": "node tools/verify-build.mjs && pnpm parent:build && pnpm parent:smoke",
+    "build:verify": "node tools/verify-build.mjs",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run && pnpm parent:test",
+    "test": "vitest run",
     "curriculum:inspect": "node tools/curriculum-importer/inspect-duome.mjs",
     "curriculum:worklist": "node tools/curriculum-importer/build-worklist.mjs",
     "curriculum:generate": "node tools/curriculum-importer/run-llm-stage.mjs generate",
@@ -22,7 +22,7 @@
     "dev:multiplication": "vite --mode multiplication --host 0.0.0.0",
     "parent:build": "vite build --config parent/vite.config.ts",
     "parent:start": "go -C parent run .",
-    "parent:test": "gofmt -d parent && go -C parent test -v ./...",
+    "parent:test": "go -C parent test -v ./...",
     "parent:smoke": "node parent/flows.mjs"
   },
   "dependencies": {

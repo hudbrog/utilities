@@ -10,8 +10,10 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const password = randomUUID();
-const origin = "http://127.0.0.1:19878";
+const compose = process.argv.includes("--compose");
+const password = compose ? process.env.PARENT_PASSWORD : randomUUID();
+if (!password) throw Error("Set PARENT_PASSWORD for the test instance");
+const origin = compose ? "http://127.0.0.1:8787" : "http://127.0.0.1:19878";
 const cwd = new URL(".",import.meta.url);
 const tmp = mkdtempSync(join(tmpdir(),"learning-parent-"));
 const binary = join(tmp,process.platform === "win32" ? "parent.exe" : "parent");
@@ -61,14 +63,16 @@ async function fill(w,selector,value) {
   await sleep(30);
 }
 try {
-  execFileSync("go",["build","-o",binary,"."],{cwd,stdio:"inherit"});
-  server = spawn(binary,[],{cwd,stdio:"inherit",env:{
-    ...process.env, PUBLIC_ORIGIN:origin, HOST:"127.0.0.1", PORT:"19878",
-    APP_ORIGIN:"", PARENT_PASSWORD:password, DATABASE:join(tmp,"test.sqlite"),
-  }});
-  await once(server,"spawn");
+  if (!compose) {
+    execFileSync("go",["build","-o",binary,"."],{cwd,stdio:"inherit"});
+    server = spawn(binary,[],{cwd,stdio:"inherit",env:{
+      ...process.env, PUBLIC_ORIGIN:origin, HOST:"127.0.0.1", PORT:"19878",
+      APP_ORIGIN:"", PARENT_PASSWORD:password, DATABASE:join(tmp,"test.sqlite"),
+    }});
+    await once(server,"spawn");
+  }
   for (let i=0; i<100; i++) {
-    if (server.exitCode !== null) throw Error("The Go server exited before the test");
+    if (server && server.exitCode !== null) throw Error("The Go server exited before the test");
     try {
       const response = await fetch(origin);
       assert.equal(response.status,200);

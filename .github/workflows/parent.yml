@@ -1,0 +1,54 @@
+name: Test home server
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  parent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_FILE: parent/compose.yaml
+      COMPOSE_PROJECT_NAME: learning-ci
+      PUBLIC_ORIGIN: http://127.0.0.1:8787
+      APP_ORIGIN: ""
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up browser test runner
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Install browser test dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Generate a temporary test password
+        run: |
+          echo "PARENT_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Test Go service and build production image
+        run: |
+          docker compose --profile https config --quiet
+          docker compose up --build --detach parent
+      - name: Exercise all three trainers and the parent dashboard
+        run: node parent/flows.mjs --compose
+      - name: Verify online backup of the test volume
+        run: |
+          docker compose exec -T parent learning-parent backup > "$RUNNER_TEMP/history.sqlite"
+          python3 - "$RUNNER_TEMP/history.sqlite" <<'PY'
+          import sqlite3, sys
+          db = sqlite3.connect(sys.argv[1])
+          assert db.execute('PRAGMA integrity_check').fetchone() == ('ok',)
+          assert db.execute('SELECT count(DISTINCT subject) FROM answers').fetchone() == (3,)
+          PY
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs parent
+      - name: Remove temporary test instance
+        if: always()
+        run: docker compose down --volumes

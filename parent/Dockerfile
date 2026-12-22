@@ -4,14 +4,14 @@ COPY package.json pnpm-lock.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile
 COPY . .
 ARG GITHUB_SHA=local
-RUN pnpm build && node tools/verify-build.mjs && pnpm parent:build
+RUN pnpm build && pnpm build:verify && pnpm parent:build
 
 FROM golang:1.26-bookworm AS backend
 WORKDIR /src
 COPY parent/go.mod parent/go.sum ./
 RUN go mod download && go mod verify
 COPY parent/*.go ./
-RUN CGO_ENABLED=1 go test ./... && CGO_ENABLED=1 go build -trimpath -ldflags="-s -w" -o /learning-parent .
+RUN CGO_ENABLED=1 go test -v ./... && CGO_ENABLED=1 go build -trimpath -ldflags="-s -w" -o /learning-parent .
 
 FROM debian:bookworm-slim
 ENV HOST=0.0.0.0 PORT=8787 DATABASE=/data/parent.sqlite
