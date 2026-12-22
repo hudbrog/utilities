@@ -13,6 +13,7 @@ export type LearnerSettings = {
   sessionQuestionLimit: number;
   listeningAudioRatio: number;
   englishLocale: "en-US" | "en-GB";
+  selection?: import("../../sync/protocol").Selection;
   parentPinHash?: string;
 };
 
@@ -42,6 +43,14 @@ export type ConceptProgress = {
 };
 
 export type Attempt = {
+  day?: string;
+  kind?: "introduction" | "review" | "remediation";
+  picked?: string;
+  helped?: boolean;
+  prompt?: string;
+  expected?: string;
+  revision?: number;
+  build?: string;
   id: string;
   conceptId: string;
   direction: Direction;
@@ -123,6 +132,7 @@ export type PersistedSessionQuestion = {
   direction: Direction;
   exerciseType: ExerciseType;
   kind: "review" | "introduction" | "remediation";
+  helped?: boolean;
   sourceExerciseType?: ExerciseType;
   status: "pending" | "current" | "revealed" | "completed";
   revealedOutcome?: "correct" | "incorrect";

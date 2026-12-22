@@ -34,7 +34,7 @@ The previous math trainer is preserved at [`/utilities/legacy/math-trainer.html`
 
 ## Local development
 
-Requirements: Node.js 24 and Corepack.
+The PWAs use Node.js 24 and Corepack. The full test suite also needs Go 1.23 or newer and a C compiler for SQLite.
 
 With NVM installed (Linux, macOS, or WSL), select the project's Node version first:
 
@@ -140,3 +140,14 @@ multiplication home and completion screens, even after the daily allowance runs
 out. Each round shuffles all facts in the selected blocks and switches each
 fact's question format. **К началу** ends the practice. This mode runs in
 memory and leaves the daily session, allowance and review schedule untouched.
+
+## Optional home server
+
+See the [Go and SQLite parent dashboard guide](parent/README.md) for Docker Compose, HTTPS,
+pairing, migration and recovery. All three trainers start in standalone mode.
+They keep their schedules and lessons locally. A paired trainer can share
+reports only, or receive a versioned study plan between lessons.
+
+Russian and multiplication backups now include answer history (v2). Older
+backups still import. English retains backup v4 with optional answer metadata.
+Restoring a backup disconnects the installation to avoid publishing older progress.

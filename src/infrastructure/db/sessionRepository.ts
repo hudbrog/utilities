@@ -1,3 +1,4 @@
+import { build, enqueue } from "../../sync/storage";
 import Dexie from "dexie";
 
 import type { DirectionState } from "../../domain/scheduler/model";
@@ -167,7 +168,7 @@ export type CommitAnswerInput = {
 export async function commitAnswer(db: EnglishSrsDatabase, input: CommitAnswerInput): Promise<void> {
   await db.transaction(
     "rw",
-    [db.attempts, db.directionStates, db.dailyLedgers, db.sessionQuestions, db.sessions, db.concepts, db.units],
+    [db.sync, db.queue, db.attempts, db.directionStates, db.dailyLedgers, db.sessionQuestions, db.sessions, db.concepts, db.units],
     async () => {
       const question = await db.sessionQuestions.get(input.attempt.questionId);
       if (!question || question.status !== "current") throw new QuestionAlreadyAnsweredError(input.attempt.questionId);
@@ -178,7 +179,10 @@ export async function commitAnswer(db: EnglishSrsDatabase, input: CommitAnswerIn
       if (await db.attempts.where("questionId").equals(input.attempt.questionId).first()) {
         throw new QuestionAlreadyAnsweredError(input.attempt.questionId);
       }
-      await db.attempts.add(input.attempt);
+      const link = await db.sync.get("device");
+      await db.attempts.add({ ...input.attempt, day: input.dateKey, kind: question.kind,
+        helped: question.helped, revision: link?.applied, build });
+      await enqueue(db, input.attempt.id);
       if (input.directionStateAfter) {
         await db.directionStates.put(input.directionStateAfter);
       }

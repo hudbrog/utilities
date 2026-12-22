@@ -1,3 +1,5 @@
+import { SyncPanel, useBinding } from "../../sync/Panel";
+import { englishSync } from "../../sync/english";
 import { ParentShell, TrainerLinks, type ParentTab } from "./ParentShell";
 import { BackupPanel, downloadJson } from "./BackupPanel";
 import { DeviceSettings, type UpdateControls } from "./DeviceSettings";
@@ -99,6 +101,7 @@ function WordDetail({ word, close, refresh }: { word: ParentWordRow; close: () =
   const [acceptedEn, setAcceptedEn] = useState((word.override?.acceptedEn ?? word.concept.acceptedEn).join("\n"));
   const [acceptedRu, setAcceptedRu] = useState((word.override?.acceptedRu ?? word.concept.acceptedRu).join("\n"));
   const [busy, setBusy] = useState(false);
+  const managed = useBinding(englishSync)?.mode === "managed";
   const sttProblematic = Object.values(word.states).some((state) => state?.sttProblematic);
 
   const save = async () => {
@@ -138,7 +141,7 @@ function WordDetail({ word, close, refresh }: { word: ParentWordRow; close: () =
         <label className="field-label">Допустимые ответы на русском
           <textarea value={acceptedRu} onChange={(event) => setAcceptedRu(event.target.value)} placeholder="По одному варианту на строке" />
         </label>
-        <button className="button button--primary parent-save" disabled={busy} onClick={() => void save()}>Сохранить ответы</button>
+        <button className="button button--primary parent-save" disabled={busy || managed} onClick={() => void save()}>Сохранить ответы</button>
         <div className="attempt-list">
           <h3>Последние попытки</h3>
           {word.attempts.length === 0 ? <p>Попыток пока нет.</p> : word.attempts.map((attempt) => (
@@ -166,6 +169,8 @@ export function ParentApp({
   close: () => void;
   openDiagnostics: () => void;
 }) {
+  const binding = useBinding(englishSync);
+  const managed = binding?.mode === "managed";
   const [tab, setTab] = useState<ParentTab>(initialTab);
   const [snapshot, setSnapshot] = useState<ParentSnapshot | null>(null);
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
@@ -184,7 +189,7 @@ export function ParentApp({
     }
   };
 
-  useEffect(() => { void refresh(); }, []);
+  useEffect(() => { void refresh(); }, [binding?.applied]);
 
   useEffect(() => cancelSpeech, [tab]);
 
@@ -203,7 +208,7 @@ export function ParentApp({
   const reviewWord = reviewUnit?.words.find(({ proposal }) => proposal.conceptId === editingReviewWord);
 
   const updateSettings = async (patch: Partial<ParentSnapshot["settings"]>) => {
-    if (!snapshot) return;
+    if (!snapshot || managed) return;
     const settings = { ...snapshot.settings, ...patch };
     setSnapshot({ ...snapshot, settings });
     await saveSettings(settings);
@@ -230,6 +235,7 @@ export function ParentApp({
 
   return (
     <ParentShell title="English Learning SRS" tab={tab} setTab={setTab} close={close}>
+      {managed && <p className="parent-muted">План занятий управляется с домашнего сервера.</p>}
       {error && <aside className="notice notice--error">{error}</aside>}
       {message && <aside className="notice">{message}</aside>}
 
@@ -265,6 +271,7 @@ export function ParentApp({
           <CurriculumImport academyInstalled={snapshot.importedCurricula.some((source) => source.id === "academy-stars-1-workbook-2017")} onImported={async (id) => {
             await refresh(); setSelectedCourse(id); setSelectedReviewUnit(null); setMessage("Курс добавлен. Включите нужные блоки; остальные останутся на паузе.");
           }} />
+          <fieldset disabled={managed} className="managed-course">
           {selectedCourse !== "duolingo-ru-en" ? <>
             <h2>{snapshot.importedCurricula.find((source) => source.id === selectedCourse)?.title}</h2>
             <p className="parent-muted">Выберите блоки, которые Аня проходит сейчас. Основные и дополнительные слова включаются отдельно. Уже введённые слова продолжают повторяться по общему расписанию.</p>
@@ -336,6 +343,7 @@ export function ParentApp({
               })}</div>
             </>
           )}
+          </fieldset>
         </section>
       )}
 
@@ -369,17 +377,18 @@ export function ParentApp({
           <section className="parent-panel">
             <p className="parent-eyebrow">Темп</p><h2>Новые слова и очередь</h2>
             <label className="field-label">Новых слов в день
-              <input type="number" min="0" max="20" value={snapshot.settings.dailyNewConceptQuota} onChange={(event) => void updateSettings({ dailyNewConceptQuota: Number(event.target.value) })} />
+              <input disabled={managed} type="number" min="0" max="20" value={snapshot.settings.dailyNewConceptQuota} onChange={(event) => void updateSettings({ dailyNewConceptQuota: Number(event.target.value) })} />
             </label>
             <label className="field-label">Заданий за одно занятие
-              <input type="number" min="2" max="100" value={snapshot.settings.sessionQuestionLimit} onChange={(event) => void updateSettings({ sessionQuestionLimit: Number(event.target.value) })} />
+              <input disabled={managed} type="number" min="2" max="100" value={snapshot.settings.sessionQuestionLimit} onChange={(event) => void updateSettings({ sessionQuestionLimit: Number(event.target.value) })} />
               <small>Применится при создании следующего занятия.</small>
             </label>
             <label className="field-label">Остановить новые слова при очереди больше
-              <input type="number" min="0" max="500" value={snapshot.settings.backlogThreshold} onChange={(event) => void updateSettings({ backlogThreshold: Number(event.target.value) })} />
+              <input disabled={managed} type="number" min="0" max="500" value={snapshot.settings.backlogThreshold} onChange={(event) => void updateSettings({ backlogThreshold: Number(event.target.value) })} />
             </label>
-            <label className="parent-check"><input type="checkbox" checked={snapshot.settings.suppressNewOnBacklog} onChange={(event) => void updateSettings({ suppressNewOnBacklog: event.target.checked })} /> Приостанавливать новые слова автоматически</label>
+            <label className="parent-check"><input disabled={managed} type="checkbox" checked={snapshot.settings.suppressNewOnBacklog} onChange={(event) => void updateSettings({ suppressNewOnBacklog: event.target.checked })} /> Приостанавливать новые слова автоматически</label>
           </section>
+          <SyncPanel client={englishSync} hasSelection={!!snapshot.settings.selection} />
           <DeviceSettings pwa={pwa} applyUpdate={applyUpdate} checkForUpdate={checkForUpdate} openDiagnostics={openDiagnostics} />
           <BackupPanel prefix="english-srs" read={() => exportLearnerBackup(__APP_VERSION__)} inspect={inspectLearnerBackup}
             restore={async (backup) => { await importLearnerBackup(backup); await refresh(); }}>

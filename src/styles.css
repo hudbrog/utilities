@@ -1514,3 +1514,5 @@ footer a {
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .unit-card:has(.import-unit-words) { flex-wrap: wrap; }
 @media (max-width: 650px) { .import-row { grid-template-columns: 1fr; gap: .3rem; } }
+
+.managed-course { margin: 0; padding: 0; border: 0; min-width: 0; }

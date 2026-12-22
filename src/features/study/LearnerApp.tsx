@@ -235,6 +235,7 @@ export function LearnerApp({ openDiagnostics }: { openDiagnostics: () => void })
     setSelectedId(option.conceptId);
     try {
       await showScoredAnswer(await scoreAnswer(view.snapshot, option.correct, {
+        picked: option.text,
         completionMode: "multiple-choice",
         ...(sttAttempts.length ? { sttAttemptCount: sttAttempts.length, sttTranscripts: sttAttempts } : {}),
       }), englishChoice ? option.text : undefined);

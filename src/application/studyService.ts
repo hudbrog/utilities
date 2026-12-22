@@ -1,3 +1,5 @@
+import { englishSync } from "../sync/english";
+import { applyPending } from "../sync/client";
 import type { ConceptDefinition } from "../domain/curriculum/model";
 import { newConceptsAcrossSources } from "../domain/curriculum/newConcepts";
 import {
@@ -51,18 +53,21 @@ async function createNextSession(now: number): Promise<StudySession | null> {
   const states = (await db.directionStates.toArray()).map(normalizeDirectionState);
   const concepts = await db.concepts.toArray();
   const conceptById = new Map(concepts.map((concept) => [concept.id, concept]));
+  const rules = settings.selection;
   const dueReviews = states
     .filter((state) => state.nextDueAt !== null && state.nextDueAt <= now)
     .flatMap((state) => {
       const concept = conceptById.get(state.conceptId);
-      return concept && !concept.retired ? [{ state, concept }] : [];
+      return concept && !concept.retired && !rules?.suspend.includes(state.conceptId) ? [{ state, concept }] : [];
     });
   const introducingUnits = (await db.units.where("state").equals("introducing").toArray())
     .sort((left, right) => left.number - right.number);
   const progress = new Set((await db.conceptProgress.toArray()).filter((item) => item.introducedAt !== null).map((item) => item.conceptId));
   const newConcepts = newConceptsAcrossSources(
-    introducingUnits.filter((unit) => unit.available !== false),
-    concepts.filter((concept) => !concept.retired), progress, progress.size,
+    [...introducingUnits.filter(unit => unit.available !== false),
+      ...(rules?.include.length ? [{ number: 0, curriculumId: "parent-selection", conceptIds: rules.include }] : [])],
+    concepts.filter(c => !c.retired && !rules?.suspend.includes(c.id) && !rules?.exclude.includes(c.id)),
+    progress, progress.size,
   );
   const seed = `${dateKey}:${crypto.randomUUID()}`;
   const questions = generateSession({
@@ -89,6 +94,7 @@ export async function loadStudy(now = Date.now()): Promise<StudySnapshot> {
   await reconcileResumableSession(db, now);
   let resumable = await readResumableSession(db);
   if (!resumable) {
+    await applyPending(englishSync.adapter);
     const created = await createNextSession(now);
     if (!created) {
       const hasCurriculum = (await db.units.count()) > 0;
@@ -118,6 +124,7 @@ export async function loadStudy(now = Date.now()): Promise<StudySnapshot> {
 }
 
 export type ScoreMetadata = {
+  picked?: string;
   completionReason?: Attempt["completionReason"];
   sttAttemptCount?: number;
   sttTranscripts?: string[][];
@@ -140,8 +147,8 @@ export async function requestWordChoices(questionId: string): Promise<PersistedS
     if (!question || question.status !== "current") throw new Error("Вопрос уже отвечен");
     if (!question.exerciseType.startsWith("stt_")) return question;
     const exerciseType = question.exerciseType === "stt_audio" ? "mc_audio" : "mc_text";
-    await db.sessionQuestions.update(questionId, { exerciseType });
-    return { ...question, exerciseType };
+    await db.sessionQuestions.update(questionId, { exerciseType, helped: true });
+    return { ...question, exerciseType, helped: true };
   });
 }
 
@@ -180,6 +187,9 @@ export async function scoreAnswer(
     stateAfter = recordSttMcConfirmation(stateAfter, now);
   }
   const attempt: Attempt = {
+    picked: metadata.picked,
+    prompt: question.direction === "ru-en" ? snapshot.concept?.ru : snapshot.concept?.en,
+    expected: question.direction === "ru-en" ? snapshot.concept?.en : snapshot.concept?.ru,
     id: crypto.randomUUID(), conceptId: question.conceptId, direction: question.direction,
     exerciseType: question.exerciseType, occurredAt: now, outcome: correct ? "correct" : "incorrect",
     completionReason: metadata.completionReason ?? "answer",

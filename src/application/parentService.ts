@@ -96,11 +96,12 @@ export async function loadParentSnapshot(now = Date.now()): Promise<ParentSnapsh
     attempts: attemptsById.get(concept.id) ?? [],
     override: overrideById.get(concept.id),
   }));
-  const available = new Set(concepts.filter((concept) => !concept.retired).map((concept) => concept.id));
+  const rules = settings?.selection;
+  const available = new Set(concepts.filter((concept) => !concept.retired && !rules?.suspend.includes(concept.id)).map((concept) => concept.id));
   const dueCount = states.filter((state) => available.has(state.conceptId) && state.nextDueAt !== null && state.nextDueAt <= now).length;
-  const remainingInActiveUnits = new Set(units
-    .filter((unit) => unit.state === "introducing" && unit.available !== false)
-    .flatMap((unit) => unit.conceptIds.filter((id) => available.has(id) && progressById.get(id)?.introducedAt == null))).size;
+  const candidates = units.filter(u => u.state === "introducing" && u.available !== false).flatMap(u => u.conceptIds);
+  const remainingInActiveUnits = new Set([...candidates, ...(rules?.include ?? [])]
+    .filter(id => available.has(id) && !rules?.exclude.includes(id) && progressById.get(id)?.introducedAt == null)).size;
   const normalizedSettings = normalizeLearnerSettings(settings);
   const quotaRemaining = Math.max(0, normalizedSettings.dailyNewConceptQuota - (today?.quotaConsumed ?? 0));
   return {

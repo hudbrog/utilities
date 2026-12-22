@@ -1,0 +1,4 @@
+https://learning.home.arpa {
+    tls internal
+    reverse_proxy parent:8787
+}

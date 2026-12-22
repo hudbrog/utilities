@@ -1,0 +1,35 @@
+name: learning
+services:
+  parent:
+    build:
+      context: ..
+      dockerfile: parent/Dockerfile
+      args:
+        GITHUB_SHA: ${GITHUB_SHA:-local}
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://learning.home.arpa}
+      PARENT_PASSWORD: ${PARENT_PASSWORD:?Set PARENT_PASSWORD in parent/.env}
+      APP_ORIGIN: ${APP_ORIGIN-https://hudbrog.github.io}
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - learning-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  https:
+    profiles: [https]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [parent]
+    ports:
+      - "${LAN_IP:-127.0.0.1}:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  learning-data:
+  caddy-data:
+  caddy-config:

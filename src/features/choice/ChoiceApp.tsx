@@ -1,6 +1,10 @@
-import { useEffect, useEffectEvent, useRef, useState, type ComponentType, type ReactNode } from "react";
-import type { ChoicePrompt, ChoiceSubject } from "../../core/choiceSubject";
+import { choiceSync } from "../../sync/choice";
+import { applyPending } from "../../sync/client";
+import { useBinding } from "../../sync/Panel";
+import { useMemo, useEffect, useEffectEvent, useRef, useState, type ComponentType, type ReactNode } from "react";
+import type { ChoicePrompt } from "../../core/choiceSubject";
 import { currentQuestion, PracticeStore, workload, type Learner } from "./practice";
+import { selected, type Selection } from "../../sync/protocol";
 import { endlessRound } from "./endless";
 import { homeIconSubject, isIconSubject, setHomeIconSubject } from "../../homeIcon";
 import { usePwa } from "../../pwa";
@@ -19,6 +23,9 @@ interface ChoiceAppProps {
 
 export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
   const subject = store.subject;
+  const client = useMemo(() => choiceSync(store), [store]);
+  const binding = useBinding(client);
+  useEffect(client.watch,[client]);
   const [tab, setTab] = useState<ParentTab>("settings");
   const tools = usePwa(offlineAssets);
   const offline = tools.pwa.offlineReady;
@@ -36,7 +43,7 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
     const timer = window.setInterval(refresh, 60000);
     window.addEventListener("focus", refresh);
     return () => { clearInterval(timer); window.removeEventListener("focus", refresh); };
-  }, [store]);
+  }, [store, binding?.applied]);
 
   async function save(action: () => Promise<Learner>, nextPage?: Page) {
     if (lock.current) return;
@@ -74,13 +81,14 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
   }
 
   const today = learner && workload(subject, learner, clock);
-  const endlessButton = subject.id === "multiplication" && learner && learner.settings.groups.length > 0 &&
+  const endlessButton = subject.id === "multiplication" && learner && subject.cards.some(card =>
+    selected(card.id, card.groups.some(id => learner.settings.groups.includes(id)), learner.settings.selection)) &&
     <button className="primary endless-start" disabled={busy} onClick={() => { setError(""); setPage("endless"); }}>
       <span aria-hidden="true">∞</span> Бесконечный режим
     </button>;
   if (page === "diagnostics") return <DiagnosticsApp title={subject.title} subject={subject.id}
     tools={tools} closeDiagnostics={() => setPage("settings")} />;
-  if (page === "settings" && learner) return <ChoiceParent store={store} learner={learner} busy={busy} clock={clock}
+  if (page === "settings" && learner) return <ChoiceParent client={client} store={store} learner={learner} busy={busy} clock={clock}
     tab={tab} setTab={setTab} close={() => setPage("home")} configure={(patch) => void save(() => store.configure(patch))}
     onRestored={setLearner} pinned={pinned === subject.id} resetIcon={() => changeIcon(false)} tools={tools} error={error}
     openDiagnostics={() => setPage("diagnostics")} />;
@@ -99,7 +107,7 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
       <div className="counts"><div><strong>{today.due}</strong><span>на повторение</span></div>
         <div><strong>{today.available}</strong><span>новых доступно</span></div></div>
       {today.resumable || today.size > 0
-        ? <button className="primary" disabled={busy} onClick={() => void save(() => store.start(), "study")}>{today.resumable ? "Продолжить занятие" : "Начать занятие"} <span aria-hidden="true">→</span></button>
+        ? <button className="primary" disabled={busy} onClick={() => void save(async () => { await applyPending(client.adapter); return store.start(); }, "study")}>{today.resumable ? "Продолжить занятие" : "Начать занятие"} <span aria-hidden="true">→</span></button>
         : subject.id === "multiplication" && !learner.settings.groups.length
           ? <button className="primary" onClick={() => { setTab("course"); setPage("settings"); }}>Выбрать блоки для занятий</button>
           : <p>{learner.settings.groups.length ? "На сегодня всё готово!" : "Выберите темы в разделе для взрослого."}</p>}
@@ -111,7 +119,7 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
       </div>}
       {pinned === subject.id && <p className="muted" role="status">С этой иконки открывается «{subject.title}».</p>}
     </section>
-    : page === "endless" ? <EndlessPractice subject={subject} groups={learner.settings.groups} />
+    : page === "endless" ? <EndlessPractice store={store} groups={learner.settings.groups} selection={learner.settings.selection} />
     : !question || !session ? <section className="sheet">
       <h1>Готово!</h1>
       <div className="counts"><div><strong>{session?.correct ?? 0}</strong><span>сразу правильно</span></div>
@@ -130,8 +138,13 @@ export function ChoiceApp({ store, AudioHint, offlineAssets }: ChoiceAppProps) {
   </main>;
 }
 
-function EndlessPractice({ subject, groups }: { subject: ChoiceSubject; groups: string[] }) {
-  const [questions, setQuestions] = useState(() => endlessRound(subject, groups, crypto.randomUUID(), 0));
+function EndlessPractice(props: { store: PracticeStore; groups: string[]; selection?: Selection }) {
+  // A plan arriving mid-round takes effect on the next visit.
+  const [{ store, groups, selection }] = useState(props);
+  const subject = store.subject;
+  const [session] = useState(() => crypto.randomUUID());
+  const [error, setError] = useState("");
+  const [questions, setQuestions] = useState(() => endlessRound(subject, groups, crypto.randomUUID(), 0, undefined, selection));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const cursor = index % questions.length;
@@ -140,13 +153,17 @@ function EndlessPractice({ subject, groups }: { subject: ChoiceSubject; groups: 
   function next() {
     if (cursor === questions.length - 1) {
       const round = (index + 1) / questions.length;
-      setQuestions(endlessRound(subject, groups, crypto.randomUUID(), round, question.cardId));
+      setQuestions(endlessRound(subject, groups, crypto.randomUUID(), round, question.cardId, selection));
     }
     setIndex(index + 1);
     setPicked(null);
+    setError("");
   }
 
-  return <ChoiceQuiz question={question} picked={picked} onAnswer={setPicked} onNext={next}>
+  return <ChoiceQuiz question={question} picked={picked} error={error} onAnswer={(choice) => {
+    setPicked(choice);
+    void store.logEndless(session, index, question, choice).catch(() => setError("Не удалось записать ответ."));
+  }} onNext={next}>
     <div className="meter endless-meter"><span aria-hidden="true">∞</span> Задание {index + 1}</div>
   </ChoiceQuiz>;
 }
@@ -179,6 +196,7 @@ function ChoiceQuiz({ question, picked, busy, error, russian, hint, onAnswer, on
       disabled={busy || revealed}
       onClick={() => onAnswer(option)}>{option}</button>)}</div>
     {revealed && <div className="feedback" role="status">
+      {error && <p role="alert">{error}</p>}
       <strong>{correct ? "Правильно!" : "Правильный ответ — " + question.answer}</strong>
       {(!correct || error) && <button className="primary" disabled={busy} onClick={onNext}>Дальше →</button>}
     </div>}

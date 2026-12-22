@@ -6,6 +6,8 @@ import { VitePWA } from "vite-plugin-pwa";
 const appVersion = `${process.env.npm_package_version ?? "0.0.0"}+${process.env.GITHUB_SHA?.slice(0, 7) ?? "dev"}`;
 
 export default defineConfig(({ mode }) => {
+  const parent = process.env.VITE_PARENT_ORIGIN || "https://learning.home.arpa";
+  if (new URL(parent).origin !== parent || !parent.startsWith("https://")) throw Error("Expected an exact HTTPS parent origin");
   const subject = mode === "russian" || mode === "multiplication" ? mode : "";
   const base = subject ? `/utilities/${subject}/` : "/utilities/";
   return {
@@ -15,6 +17,12 @@ export default defineConfig(({ mode }) => {
     define: { __APP_VERSION__: JSON.stringify(appVersion) },
     plugins: [
       react(),
+      {
+        name: "parent-api-csp",
+        transformIndexHtml(html) {
+          return html.replace("connect-src 'self';", "connect-src 'self' " + parent + ";");
+        },
+      },
       {
         name: "subject-public-assets",
         apply: "serve",
