@@ -1,0 +1,4538 @@
+{
+  "schemaVersion": 1,
+  "curriculumId": "spotlight-2-sb-part-1",
+  "curriculumVersion": "2026-12-23.1",
+  "sourceFingerprint": "sha256:a219ef908b71e63398ac607a71ba84fb9df2c12b300c96baec0275a89ab230ad",
+  "units": [
+    {
+      "id": "sp2-p1-start",
+      "number": 0,
+      "titleRu": "Let’s Go! — Знакомство · с. 4–5",
+      "conceptIds": [
+        "sp2-p1-start-hello",
+        "sp2-p1-start-goodbye",
+        "sp2-p1-start-whats-your-name",
+        "sp2-p1-start-my-name-is",
+        "sp2-p1-start-how-are-you",
+        "sp2-p1-start-fine-thanks",
+        "sp2-p1-start-name",
+        "sp2-p1-start-i",
+        "sp2-p1-start-you",
+        "sp2-p1-start-my",
+        "sp2-p1-start-your",
+        "sp2-p1-start-and",
+        "sp2-p1-start-lets",
+        "sp2-p1-start-go",
+        "sp2-p1-start-me"
+      ]
+    },
+    {
+      "id": "sp2-p1-hello",
+      "number": 1,
+      "titleRu": "Hello! — В классе · с. 18–21",
+      "conceptIds": [
+        "sp2-p1-hello-friend",
+        "sp2-p1-hello-children",
+        "sp2-p1-hello-brother",
+        "sp2-p1-hello-sister",
+        "sp2-p1-hello-pen",
+        "sp2-p1-hello-pencil",
+        "sp2-p1-hello-book",
+        "sp2-p1-hello-workbook",
+        "sp2-p1-hello-stand-up",
+        "sp2-p1-hello-sit-down",
+        "sp2-p1-hello-open-your-books",
+        "sp2-p1-hello-close-your-books"
+      ]
+    },
+    {
+      "id": "sp2-p1-family",
+      "number": 2,
+      "titleRu": "My Family! — Семья и цвета · с. 22–25",
+      "conceptIds": [
+        "sp2-p1-family-family",
+        "sp2-p1-family-mummy",
+        "sp2-p1-family-daddy",
+        "sp2-p1-family-grandma",
+        "sp2-p1-family-grandpa",
+        "sp2-p1-family-meet",
+        "sp2-p1-family-colour",
+        "sp2-p1-family-red",
+        "sp2-p1-family-yellow",
+        "sp2-p1-family-green",
+        "sp2-p1-family-white",
+        "sp2-p1-family-blue",
+        "sp2-p1-family-what-colour-is-it",
+        "sp2-p1-family-favourite"
+      ]
+    },
+    {
+      "id": "sp2-p1-u01",
+      "number": 3,
+      "titleRu": "1. My Home! — Мой дом · с. 26–29",
+      "conceptIds": [
+        "sp2-p1-u01-tree-house",
+        "sp2-p1-u01-chair",
+        "sp2-p1-u01-table",
+        "sp2-p1-u01-radio",
+        "sp2-p1-u01-bed",
+        "sp2-p1-u01-home",
+        "sp2-p1-u01-house",
+        "sp2-p1-u01-whats-this",
+        "sp2-p1-u01-yes",
+        "sp2-p1-u01-in",
+        "sp2-p1-u01-our",
+        "sp2-p1-u01-it"
+      ]
+    },
+    {
+      "id": "sp2-p1-u02",
+      "number": 4,
+      "titleRu": "2. Where’s Chuckles? — Где Чаклз? · с. 30–33",
+      "conceptIds": [
+        "sp2-p1-u02-garden",
+        "sp2-p1-u02-kitchen",
+        "sp2-p1-u02-bedroom",
+        "sp2-p1-u02-bathroom",
+        "sp2-p1-u02-black",
+        "sp2-p1-u02-brown",
+        "sp2-p1-u02-where",
+        "sp2-p1-u02-he",
+        "sp2-p1-u02-she",
+        "sp2-p1-u02-they",
+        "sp2-p1-u02-no"
+      ]
+    },
+    {
+      "id": "sp2-p1-u03",
+      "number": 5,
+      "titleRu": "3. In the Bath! — Комнаты и мебель · с. 34–37",
+      "conceptIds": [
+        "sp2-p1-u03-living-room",
+        "sp2-p1-u03-bath",
+        "sp2-p1-u03-window",
+        "sp2-p1-u03-door",
+        "sp2-p1-u03-floor",
+        "sp2-p1-u03-wall",
+        "sp2-p1-u03-eye",
+        "sp2-p1-u03-on",
+        "sp2-p1-u03-make",
+        "sp2-p1-u03-room"
+      ]
+    },
+    {
+      "id": "sp2-p1-u04n",
+      "number": 6,
+      "titleRu": "4a. My Birthday! — Числа от 1 до 12 · с. 44–46",
+      "conceptIds": [
+        "sp2-p1-u04n-one",
+        "sp2-p1-u04n-two",
+        "sp2-p1-u04n-three",
+        "sp2-p1-u04n-four",
+        "sp2-p1-u04n-five",
+        "sp2-p1-u04n-six",
+        "sp2-p1-u04n-seven",
+        "sp2-p1-u04n-eight",
+        "sp2-p1-u04n-nine",
+        "sp2-p1-u04n-ten",
+        "sp2-p1-u04n-eleven",
+        "sp2-p1-u04n-twelve"
+      ]
+    },
+    {
+      "id": "sp2-p1-u04",
+      "number": 7,
+      "titleRu": "4. My Birthday! — День рождения · с. 44–47",
+      "conceptIds": [
+        "sp2-p1-u04-birthday",
+        "sp2-p1-u04-candle",
+        "sp2-p1-u04-party",
+        "sp2-p1-u04-happy",
+        "sp2-p1-u04-sad",
+        "sp2-p1-u04-happy-birthday",
+        "sp2-p1-u04-how-old-are-you",
+        "sp2-p1-u04-age",
+        "sp2-p1-u04-country",
+        "sp2-p1-u04-city",
+        "sp2-p1-u04-town",
+        "sp2-p1-u04-village",
+        "sp2-p1-u04-russia",
+        "sp2-p1-u04-i-live-in",
+        "sp2-p1-u04-im-from"
+      ]
+    },
+    {
+      "id": "sp2-p1-u05",
+      "number": 8,
+      "titleRu": "5. Yummy Chocolate! — Еда · с. 48–51",
+      "conceptIds": [
+        "sp2-p1-u05-burger",
+        "sp2-p1-u05-chips",
+        "sp2-p1-u05-apple",
+        "sp2-p1-u05-banana",
+        "sp2-p1-u05-sandwich",
+        "sp2-p1-u05-chocolate",
+        "sp2-p1-u05-biscuit",
+        "sp2-p1-u05-cake",
+        "sp2-p1-u05-yummy",
+        "sp2-p1-u05-food",
+        "sp2-p1-u05-whats-your-favourite-food"
+      ]
+    },
+    {
+      "id": "sp2-p1-u06",
+      "number": 9,
+      "titleRu": "6. My Favourite Food! — Любимая еда · с. 52–55",
+      "conceptIds": [
+        "sp2-p1-u06-ice-cream",
+        "sp2-p1-u06-pizza",
+        "sp2-p1-u06-milk",
+        "sp2-p1-u06-orange-juice",
+        "sp2-p1-u06-chocolate-cake",
+        "sp2-p1-u06-eat",
+        "sp2-p1-u06-like",
+        "sp2-p1-u06-i-like",
+        "sp2-p1-u06-i-dont-like",
+        "sp2-p1-u06-make-a-wish"
+      ]
+    },
+    {
+      "id": "sp2-p1-letters1",
+      "number": 100,
+      "titleRu": "Доп. · My Letters! A–Q — Слова к буквам · с. 6–9, 16",
+      "conceptIds": [
+        "sp2-p1-letters1-ant",
+        "sp2-p1-letters1-cat",
+        "sp2-p1-letters1-dog",
+        "sp2-p1-letters1-egg",
+        "sp2-p1-letters1-flag",
+        "sp2-p1-letters1-glass",
+        "sp2-p1-letters1-horse",
+        "sp2-p1-letters1-ink",
+        "sp2-p1-letters1-jug",
+        "sp2-p1-letters1-kangaroo",
+        "sp2-p1-letters1-lamp",
+        "sp2-p1-letters1-mouse",
+        "sp2-p1-letters1-nest",
+        "sp2-p1-letters1-orange",
+        "sp2-p1-letters1-pin",
+        "sp2-p1-letters1-queen"
+      ]
+    },
+    {
+      "id": "sp2-p1-letters2",
+      "number": 101,
+      "titleRu": "Доп. · My Letters! R–Z — Слова к буквам · с. 10–11, 16–17",
+      "conceptIds": [
+        "sp2-p1-letters2-rabbit",
+        "sp2-p1-letters2-snake",
+        "sp2-p1-letters2-tree",
+        "sp2-p1-letters2-umbrella",
+        "sp2-p1-letters2-vest",
+        "sp2-p1-letters2-box",
+        "sp2-p1-letters2-yacht",
+        "sp2-p1-letters2-zip",
+        "sp2-p1-letters2-alphabet",
+        "sp2-p1-letters2-letter"
+      ]
+    },
+    {
+      "id": "sp2-p1-sounds",
+      "number": 102,
+      "titleRu": "Доп. · Letter Blends! — Звуки sh, ch, th и ph · с. 12–15",
+      "conceptIds": [
+        "sp2-p1-sounds-sheep",
+        "sp2-p1-sounds-fish",
+        "sp2-p1-sounds-ship",
+        "sp2-p1-sounds-chick",
+        "sp2-p1-sounds-cheese",
+        "sp2-p1-sounds-thumb",
+        "sp2-p1-sounds-this",
+        "sp2-p1-sounds-the",
+        "sp2-p1-sounds-photo",
+        "sp2-p1-sounds-dolphin",
+        "sp2-p1-sounds-elephant"
+      ]
+    },
+    {
+      "id": "sp2-p1-familyplus",
+      "number": 103,
+      "titleRu": "Доп. · Starter — Фразы и действия · с. 4–5, 18–25",
+      "conceptIds": [
+        "sp2-p1-familyplus-today",
+        "sp2-p1-familyplus-everyone",
+        "sp2-p1-familyplus-school",
+        "sp2-p1-familyplus-at-school",
+        "sp2-p1-familyplus-now",
+        "sp2-p1-familyplus-open-your-eyes",
+        "sp2-p1-familyplus-close-your-eyes",
+        "sp2-p1-familyplus-his",
+        "sp2-p1-familyplus-her",
+        "sp2-p1-familyplus-tea",
+        "sp2-p1-familyplus-come-in",
+        "sp2-p1-familyplus-get-ready"
+      ]
+    },
+    {
+      "id": "sp2-p1-homeplus",
+      "number": 104,
+      "titleRu": "Доп. · 1–3. My Home! — В доме · с. 26–37",
+      "conceptIds": [
+        "sp2-p1-homeplus-look-at",
+        "sp2-p1-homeplus-see",
+        "sp2-p1-homeplus-lovely",
+        "sp2-p1-homeplus-nice",
+        "sp2-p1-homeplus-come-here",
+        "sp2-p1-homeplus-quick",
+        "sp2-p1-homeplus-clean",
+        "sp2-p1-homeplus-outside",
+        "sp2-p1-homeplus-chimney",
+        "sp2-p1-homeplus-smoke",
+        "sp2-p1-homeplus-hall",
+        "sp2-p1-homeplus-stairs",
+        "sp2-p1-homeplus-footprints",
+        "sp2-p1-homeplus-bubbles"
+      ]
+    },
+    {
+      "id": "sp2-p1-garden",
+      "number": 105,
+      "titleRu": "Доп. · Gardens — Сады в двух странах · с. 38, 64",
+      "conceptIds": [
+        "sp2-p1-garden-the-uk",
+        "sp2-p1-garden-people",
+        "sp2-p1-garden-their",
+        "sp2-p1-garden-them",
+        "sp2-p1-garden-bird-house",
+        "sp2-p1-garden-greenhouse",
+        "sp2-p1-garden-gnome",
+        "sp2-p1-garden-country-house",
+        "sp2-p1-garden-grow",
+        "sp2-p1-garden-fruit",
+        "sp2-p1-garden-vegetable",
+        "sp2-p1-garden-flower",
+        "sp2-p1-garden-love"
+      ]
+    },
+    {
+      "id": "sp2-p1-craft",
+      "number": 106,
+      "titleRu": "Доп. · Fun at School — Бумажный телефон · с. 39",
+      "conceptIds": [
+        "sp2-p1-craft-matchbox",
+        "sp2-p1-craft-paper-clip",
+        "sp2-p1-craft-toothpick",
+        "sp2-p1-craft-string",
+        "sp2-p1-craft-telephone",
+        "sp2-p1-craft-long"
+      ]
+    },
+    {
+      "id": "sp2-p1-story1",
+      "number": 107,
+      "titleRu": "Доп. · Two Mice — Две мышки и дом · с. 40–41, 62",
+      "conceptIds": [
+        "sp2-p1-story1-mice",
+        "sp2-p1-story1-the-country",
+        "sp2-p1-story1-town-mouse",
+        "sp2-p1-story1-country-mouse",
+        "sp2-p1-story1-small",
+        "sp2-p1-story1-bare",
+        "sp2-p1-story1-very",
+        "sp2-p1-story1-but",
+        "sp2-p1-story1-want",
+        "sp2-p1-story1-go-home",
+        "sp2-p1-story1-here",
+        "sp2-p1-story1-welcome"
+      ]
+    },
+    {
+      "id": "sp2-p1-birthdayplus",
+      "number": 108,
+      "titleRu": "Доп. · 4–6. Birthday Party — За столом · с. 44–55, 61",
+      "conceptIds": [
+        "sp2-p1-birthdayplus-surprise",
+        "sp2-p1-birthdayplus-give",
+        "sp2-p1-birthdayplus-please",
+        "sp2-p1-birthdayplus-thank-you",
+        "sp2-p1-birthdayplus-youre-welcome",
+        "sp2-p1-birthdayplus-too",
+        "sp2-p1-birthdayplus-more",
+        "sp2-p1-birthdayplus-how-many",
+        "sp2-p1-birthdayplus-candles",
+        "sp2-p1-birthdayplus-apples",
+        "sp2-p1-birthdayplus-eggs",
+        "sp2-p1-birthdayplus-burgers",
+        "sp2-p1-birthdayplus-bananas",
+        "sp2-p1-birthdayplus-sandwiches"
+      ]
+    },
+    {
+      "id": "sp2-p1-foodplus",
+      "number": 109,
+      "titleRu": "Доп. · Food Favourites — Блюда двух стран · с. 56, 64",
+      "conceptIds": [
+        "sp2-p1-foodplus-dish",
+        "sp2-p1-foodplus-popular",
+        "sp2-p1-foodplus-fish-and-chips",
+        "sp2-p1-foodplus-kebab",
+        "sp2-p1-foodplus-curry",
+        "sp2-p1-foodplus-pie",
+        "sp2-p1-foodplus-dumplings",
+        "sp2-p1-foodplus-chicken",
+        "sp2-p1-foodplus-russian",
+        "sp2-p1-foodplus-typical"
+      ]
+    },
+    {
+      "id": "sp2-p1-festive",
+      "number": 110,
+      "titleRu": "Доп. · New Year and Christmas — Новый год и Рождество · с. 57",
+      "conceptIds": [
+        "sp2-p1-festive-new-year",
+        "sp2-p1-festive-christmas",
+        "sp2-p1-festive-christmas-tree",
+        "sp2-p1-festive-father-christmas",
+        "sp2-p1-festive-present",
+        "sp2-p1-festive-snowman",
+        "sp2-p1-festive-decorations",
+        "sp2-p1-festive-candy-cane",
+        "sp2-p1-festive-bells",
+        "sp2-p1-festive-christmas-pudding",
+        "sp2-p1-festive-happy-new-year",
+        "sp2-p1-festive-merry-christmas"
+      ]
+    },
+    {
+      "id": "sp2-p1-story2",
+      "number": 111,
+      "titleRu": "Доп. · Two Mice — Угощение для мышек · с. 58–59, 63, 72",
+      "conceptIds": [
+        "sp2-p1-story2-meat",
+        "sp2-p1-story2-bread",
+        "sp2-p1-story2-honey",
+        "sp2-p1-story2-bee",
+        "sp2-p1-story2-bees",
+        "sp2-p1-story2-pretty",
+        "sp2-p1-story2-place",
+        "sp2-p1-story2-help",
+        "sp2-p1-story2-yuk",
+        "sp2-p1-story2-no-thank-you"
+      ]
+    },
+    {
+      "id": "sp2-p1-read1",
+      "number": 112,
+      "titleRu": "Доп. · First Steps 1–3 — Читаем короткие слова · с. 66",
+      "conceptIds": [
+        "sp2-p1-read1-fat",
+        "sp2-p1-read1-cap",
+        "sp2-p1-read1-man",
+        "sp2-p1-read1-lake",
+        "sp2-p1-read1-plane",
+        "sp2-p1-read1-plate",
+        "sp2-p1-read1-kitten",
+        "sp2-p1-read1-bike",
+        "sp2-p1-read1-kite",
+        "sp2-p1-read1-ice",
+        "sp2-p1-read1-zebra",
+        "sp2-p1-read1-desk",
+        "sp2-p1-read1-leg",
+        "sp2-p1-read1-dress",
+        "sp2-p1-read1-elf"
+      ]
+    },
+    {
+      "id": "sp2-p1-read2",
+      "number": 113,
+      "titleRu": "Доп. · First Steps 4–7 — Читаем гласные · с. 67–68",
+      "conceptIds": [
+        "sp2-p1-read2-sky",
+        "sp2-p1-read2-baby",
+        "sp2-p1-read2-bone",
+        "sp2-p1-read2-rose",
+        "sp2-p1-read2-ghost",
+        "sp2-p1-read2-rope",
+        "sp2-p1-read2-pupil",
+        "sp2-p1-read2-computer",
+        "sp2-p1-read2-nut",
+        "sp2-p1-read2-drum",
+        "sp2-p1-read2-cup",
+        "sp2-p1-read2-puppy",
+        "sp2-p1-read2-rubber",
+        "sp2-p1-read2-sweets",
+        "sp2-p1-read2-peas"
+      ]
+    },
+    {
+      "id": "sp2-p1-read3",
+      "number": 114,
+      "titleRu": "Доп. · First Steps 8–10 — Читаем сочетания букв · с. 69",
+      "conceptIds": [
+        "sp2-p1-read3-teeth",
+        "sp2-p1-read3-think",
+        "sp2-p1-read3-whale",
+        "sp2-p1-read3-shell",
+        "sp2-p1-read3-chin",
+        "sp2-p1-read3-cherry",
+        "sp2-p1-read3-beach",
+        "sp2-p1-read3-teacher",
+        "sp2-p1-read3-king",
+        "sp2-p1-read3-ring",
+        "sp2-p1-read3-strong",
+        "sp2-p1-read3-jungle",
+        "sp2-p1-read3-clock",
+        "sp2-p1-read3-duck"
+      ]
+    },
+    {
+      "id": "sp2-p1-read4",
+      "number": 115,
+      "titleRu": "Доп. · First Steps 11–12 — Читаем и рифмуем · с. 70",
+      "conceptIds": [
+        "sp2-p1-read4-grey",
+        "sp2-p1-read4-day",
+        "sp2-p1-read4-say",
+        "sp2-p1-read4-friday",
+        "sp2-p1-read4-toy",
+        "sp2-p1-read4-pear",
+        "sp2-p1-read4-square",
+        "sp2-p1-read4-bear",
+        "sp2-p1-read4-hare",
+        "sp2-p1-read4-share",
+        "sp2-p1-read4-tall",
+        "sp2-p1-read4-all"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sp2-p1-start-hello",
+      "unitId": "sp2-p1-start",
+      "order": 1,
+      "en": "hello",
+      "ru": "привет",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "здравствуй",
+        "здравствуйте"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-goodbye",
+      "unitId": "sp2-p1-start",
+      "order": 2,
+      "en": "goodbye",
+      "ru": "до свидания",
+      "acceptedEn": [
+        "good bye",
+        "bye"
+      ],
+      "acceptedRu": [
+        "пока",
+        "до встречи"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-whats-your-name",
+      "unitId": "sp2-p1-start",
+      "order": 3,
+      "en": "What's your name?",
+      "ru": "Как тебя зовут?",
+      "acceptedEn": [
+        "What is your name?"
+      ],
+      "acceptedRu": [
+        "Как вас зовут?"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-my-name-is",
+      "unitId": "sp2-p1-start",
+      "order": 4,
+      "en": "My name is",
+      "ru": "Меня зовут",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-how-are-you",
+      "unitId": "sp2-p1-start",
+      "order": 5,
+      "en": "How are you?",
+      "ru": "Как дела?",
+      "acceptedEn": [
+        "How are you doing?"
+      ],
+      "acceptedRu": [
+        "Как у тебя дела?",
+        "Как твои дела?",
+        "Как ты?"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-fine-thanks",
+      "unitId": "sp2-p1-start",
+      "order": 6,
+      "en": "Fine, thanks!",
+      "ru": "Хорошо, спасибо!",
+      "acceptedEn": [
+        "Fine, thank you",
+        "I'm fine, thanks",
+        "I'm fine, thank you"
+      ],
+      "acceptedRu": [
+        "Спасибо, хорошо",
+        "Всё хорошо, спасибо"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-name",
+      "unitId": "sp2-p1-start",
+      "order": 7,
+      "en": "name",
+      "ru": "имя",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-i",
+      "unitId": "sp2-p1-start",
+      "order": 8,
+      "en": "I",
+      "ru": "я",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-you",
+      "unitId": "sp2-p1-start",
+      "order": 9,
+      "en": "you",
+      "ru": "ты",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "вы"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-my",
+      "unitId": "sp2-p1-start",
+      "order": 10,
+      "en": "my",
+      "ru": "мой",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "моя",
+        "моё",
+        "мои"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-your",
+      "unitId": "sp2-p1-start",
+      "order": 11,
+      "en": "your",
+      "ru": "твой",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "твоя",
+        "твоё",
+        "твои",
+        "ваш",
+        "ваша",
+        "ваше",
+        "ваши"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-and",
+      "unitId": "sp2-p1-start",
+      "order": 12,
+      "en": "and",
+      "ru": "и",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-lets",
+      "unitId": "sp2-p1-start",
+      "order": 13,
+      "en": "let's",
+      "ru": "давай",
+      "acceptedEn": [
+        "let us"
+      ],
+      "acceptedRu": [
+        "давайте"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-go",
+      "unitId": "sp2-p1-start",
+      "order": 14,
+      "en": "go",
+      "ru": "идти",
+      "acceptedEn": [
+        "to go"
+      ],
+      "acceptedRu": [
+        "ходить",
+        "пойти"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-start-me",
+      "unitId": "sp2-p1-start",
+      "order": 15,
+      "en": "me",
+      "ru": "мне",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "меня"
+      ],
+      "semanticCategory": "lets-go"
+    },
+    {
+      "id": "sp2-p1-hello-friend",
+      "unitId": "sp2-p1-hello",
+      "order": 1,
+      "en": "friend",
+      "ru": "друг",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "подруга",
+        "приятель"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-children",
+      "unitId": "sp2-p1-hello",
+      "order": 2,
+      "en": "children",
+      "ru": "дети",
+      "acceptedEn": [
+        "kids"
+      ],
+      "acceptedRu": [
+        "ребята"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-brother",
+      "unitId": "sp2-p1-hello",
+      "order": 3,
+      "en": "brother",
+      "ru": "брат",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "братик"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-sister",
+      "unitId": "sp2-p1-hello",
+      "order": 4,
+      "en": "sister",
+      "ru": "сестра",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "сестрёнка"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-pen",
+      "unitId": "sp2-p1-hello",
+      "order": 5,
+      "en": "pen",
+      "ru": "ручка",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-pencil",
+      "unitId": "sp2-p1-hello",
+      "order": 6,
+      "en": "pencil",
+      "ru": "карандаш",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-book",
+      "unitId": "sp2-p1-hello",
+      "order": 7,
+      "en": "book",
+      "ru": "книга",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "книжка"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-workbook",
+      "unitId": "sp2-p1-hello",
+      "order": 8,
+      "en": "workbook",
+      "ru": "рабочая тетрадь",
+      "acceptedEn": [
+        "work book"
+      ],
+      "acceptedRu": [
+        "тетрадь"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-stand-up",
+      "unitId": "sp2-p1-hello",
+      "order": 9,
+      "en": "stand up",
+      "ru": "встань",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "встаньте",
+        "вставай",
+        "вставайте",
+        "встать"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-sit-down",
+      "unitId": "sp2-p1-hello",
+      "order": 10,
+      "en": "sit down",
+      "ru": "садись",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "садитесь",
+        "сядь",
+        "сядьте",
+        "сесть"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-open-your-books",
+      "unitId": "sp2-p1-hello",
+      "order": 11,
+      "en": "Open your books!",
+      "ru": "Откройте книги!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Откройте учебники",
+        "Открой книги",
+        "Открой учебники"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-hello-close-your-books",
+      "unitId": "sp2-p1-hello",
+      "order": 12,
+      "en": "Close your books!",
+      "ru": "Закройте книги!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Закройте учебники",
+        "Закрой книги",
+        "Закрой учебники"
+      ],
+      "semanticCategory": "hello"
+    },
+    {
+      "id": "sp2-p1-family-family",
+      "unitId": "sp2-p1-family",
+      "order": 1,
+      "en": "family",
+      "ru": "семья",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-mummy",
+      "unitId": "sp2-p1-family",
+      "order": 2,
+      "en": "mummy",
+      "ru": "мамочка",
+      "acceptedEn": [
+        "mommy"
+      ],
+      "acceptedRu": [
+        "мама",
+        "мамуля"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-daddy",
+      "unitId": "sp2-p1-family",
+      "order": 3,
+      "en": "daddy",
+      "ru": "папочка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "папа",
+        "папуля"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-grandma",
+      "unitId": "sp2-p1-family",
+      "order": 4,
+      "en": "grandma",
+      "ru": "бабушка",
+      "acceptedEn": [
+        "grandmother",
+        "granny"
+      ],
+      "acceptedRu": [
+        "бабуля"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-grandpa",
+      "unitId": "sp2-p1-family",
+      "order": 5,
+      "en": "grandpa",
+      "ru": "дедушка",
+      "acceptedEn": [
+        "grandfather",
+        "grandad",
+        "granddad"
+      ],
+      "acceptedRu": [
+        "дед",
+        "дедуля"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-meet",
+      "unitId": "sp2-p1-family",
+      "order": 6,
+      "en": "meet",
+      "ru": "знакомиться",
+      "acceptedEn": [
+        "to meet"
+      ],
+      "acceptedRu": [
+        "познакомиться",
+        "встретить",
+        "встречаться",
+        "встретиться"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-colour",
+      "unitId": "sp2-p1-family",
+      "order": 7,
+      "en": "colour",
+      "ru": "цвет",
+      "acceptedEn": [
+        "color"
+      ],
+      "acceptedRu": [],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-red",
+      "unitId": "sp2-p1-family",
+      "order": 8,
+      "en": "red",
+      "ru": "красный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "красная",
+        "красное",
+        "красные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-yellow",
+      "unitId": "sp2-p1-family",
+      "order": 9,
+      "en": "yellow",
+      "ru": "жёлтый",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "жёлтая",
+        "жёлтое",
+        "жёлтые"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-green",
+      "unitId": "sp2-p1-family",
+      "order": 10,
+      "en": "green",
+      "ru": "зелёный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "зелёная",
+        "зелёное",
+        "зелёные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-white",
+      "unitId": "sp2-p1-family",
+      "order": 11,
+      "en": "white",
+      "ru": "белый",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "белая",
+        "белое",
+        "белые"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-blue",
+      "unitId": "sp2-p1-family",
+      "order": 12,
+      "en": "blue",
+      "ru": "синий",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "голубой",
+        "голубая",
+        "голубое",
+        "голубые",
+        "синяя",
+        "синее",
+        "синие"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-what-colour-is-it",
+      "unitId": "sp2-p1-family",
+      "order": 13,
+      "en": "What colour is it?",
+      "ru": "Какого это цвета?",
+      "acceptedEn": [
+        "What color is it?"
+      ],
+      "acceptedRu": [
+        "Какой это цвет",
+        "Какого он цвета",
+        "Какого она цвета"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-family-favourite",
+      "unitId": "sp2-p1-family",
+      "order": 14,
+      "en": "favourite",
+      "ru": "любимый",
+      "acceptedEn": [
+        "favorite"
+      ],
+      "acceptedRu": [
+        "любимая",
+        "любимое",
+        "любимые"
+      ],
+      "semanticCategory": "my-family"
+    },
+    {
+      "id": "sp2-p1-u01-tree-house",
+      "unitId": "sp2-p1-u01",
+      "order": 1,
+      "en": "tree house",
+      "ru": "домик на дереве",
+      "acceptedEn": [
+        "treehouse"
+      ],
+      "acceptedRu": [
+        "дом на дереве"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-chair",
+      "unitId": "sp2-p1-u01",
+      "order": 2,
+      "en": "chair",
+      "ru": "стул",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "стульчик"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-table",
+      "unitId": "sp2-p1-u01",
+      "order": 3,
+      "en": "table",
+      "ru": "стол",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-radio",
+      "unitId": "sp2-p1-u01",
+      "order": 4,
+      "en": "radio",
+      "ru": "радио",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "радиоприёмник"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-bed",
+      "unitId": "sp2-p1-u01",
+      "order": 5,
+      "en": "bed",
+      "ru": "кровать",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кроватка",
+        "постель"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-home",
+      "unitId": "sp2-p1-u01",
+      "order": 6,
+      "en": "home",
+      "ru": "родной дом",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "дом",
+        "жилище"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-house",
+      "unitId": "sp2-p1-u01",
+      "order": 7,
+      "en": "house",
+      "ru": "дом",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "здание",
+        "домик"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-whats-this",
+      "unitId": "sp2-p1-u01",
+      "order": 8,
+      "en": "What's this?",
+      "ru": "Что это?",
+      "acceptedEn": [
+        "What is this?"
+      ],
+      "acceptedRu": [
+        "Что это такое"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-yes",
+      "unitId": "sp2-p1-u01",
+      "order": 9,
+      "en": "yes",
+      "ru": "да",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-in",
+      "unitId": "sp2-p1-u01",
+      "order": 10,
+      "en": "in",
+      "ru": "в",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "внутри",
+        "во"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-our",
+      "unitId": "sp2-p1-u01",
+      "order": 11,
+      "en": "our",
+      "ru": "наш",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "наша",
+        "наше",
+        "наши"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u01-it",
+      "unitId": "sp2-p1-u01",
+      "order": 12,
+      "en": "it",
+      "ru": "оно",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "это",
+        "он",
+        "она"
+      ],
+      "semanticCategory": "my-home"
+    },
+    {
+      "id": "sp2-p1-u02-garden",
+      "unitId": "sp2-p1-u02",
+      "order": 1,
+      "en": "garden",
+      "ru": "сад",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "садик"
+      ],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-kitchen",
+      "unitId": "sp2-p1-u02",
+      "order": 2,
+      "en": "kitchen",
+      "ru": "кухня",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-bedroom",
+      "unitId": "sp2-p1-u02",
+      "order": 3,
+      "en": "bedroom",
+      "ru": "спальня",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "спальная комната"
+      ],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-bathroom",
+      "unitId": "sp2-p1-u02",
+      "order": 4,
+      "en": "bathroom",
+      "ru": "ванная комната",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "ванная"
+      ],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-black",
+      "unitId": "sp2-p1-u02",
+      "order": 5,
+      "en": "black",
+      "ru": "чёрный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "чёрная",
+        "чёрное",
+        "чёрные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-brown",
+      "unitId": "sp2-p1-u02",
+      "order": 6,
+      "en": "brown",
+      "ru": "коричневый",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "коричневая",
+        "коричневое",
+        "коричневые"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-where",
+      "unitId": "sp2-p1-u02",
+      "order": 7,
+      "en": "where",
+      "ru": "где",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "куда"
+      ],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-he",
+      "unitId": "sp2-p1-u02",
+      "order": 8,
+      "en": "he",
+      "ru": "он",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-she",
+      "unitId": "sp2-p1-u02",
+      "order": 9,
+      "en": "she",
+      "ru": "она",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-they",
+      "unitId": "sp2-p1-u02",
+      "order": 10,
+      "en": "they",
+      "ru": "они",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u02-no",
+      "unitId": "sp2-p1-u02",
+      "order": 11,
+      "en": "no",
+      "ru": "нет",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "wheres-chuckles"
+    },
+    {
+      "id": "sp2-p1-u03-living-room",
+      "unitId": "sp2-p1-u03",
+      "order": 1,
+      "en": "living room",
+      "ru": "гостиная",
+      "acceptedEn": [
+        "sitting room"
+      ],
+      "acceptedRu": [
+        "гостиная комната"
+      ],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-bath",
+      "unitId": "sp2-p1-u03",
+      "order": 2,
+      "en": "bath",
+      "ru": "ванна",
+      "acceptedEn": [
+        "bathtub"
+      ],
+      "acceptedRu": [],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-window",
+      "unitId": "sp2-p1-u03",
+      "order": 3,
+      "en": "window",
+      "ru": "окно",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "окошко"
+      ],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-door",
+      "unitId": "sp2-p1-u03",
+      "order": 4,
+      "en": "door",
+      "ru": "дверь",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-floor",
+      "unitId": "sp2-p1-u03",
+      "order": 5,
+      "en": "floor",
+      "ru": "пол",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-wall",
+      "unitId": "sp2-p1-u03",
+      "order": 6,
+      "en": "wall",
+      "ru": "стена",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-eye",
+      "unitId": "sp2-p1-u03",
+      "order": 7,
+      "en": "eye",
+      "ru": "глаз",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "глазик"
+      ],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-on",
+      "unitId": "sp2-p1-u03",
+      "order": 8,
+      "en": "on",
+      "ru": "на",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-make",
+      "unitId": "sp2-p1-u03",
+      "order": 9,
+      "en": "make",
+      "ru": "делать",
+      "acceptedEn": [
+        "to make"
+      ],
+      "acceptedRu": [
+        "сделать",
+        "мастерить"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u03-room",
+      "unitId": "sp2-p1-u03",
+      "order": 10,
+      "en": "room",
+      "ru": "комната",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "in-the-bath"
+    },
+    {
+      "id": "sp2-p1-u04n-one",
+      "unitId": "sp2-p1-u04n",
+      "order": 1,
+      "en": "one",
+      "ru": "один",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "одна",
+        "одно",
+        "1"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-two",
+      "unitId": "sp2-p1-u04n",
+      "order": 2,
+      "en": "two",
+      "ru": "два",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "две",
+        "2"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-three",
+      "unitId": "sp2-p1-u04n",
+      "order": 3,
+      "en": "three",
+      "ru": "три",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "3"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-four",
+      "unitId": "sp2-p1-u04n",
+      "order": 4,
+      "en": "four",
+      "ru": "четыре",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "4"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-five",
+      "unitId": "sp2-p1-u04n",
+      "order": 5,
+      "en": "five",
+      "ru": "пять",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "5"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-six",
+      "unitId": "sp2-p1-u04n",
+      "order": 6,
+      "en": "six",
+      "ru": "шесть",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "6"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-seven",
+      "unitId": "sp2-p1-u04n",
+      "order": 7,
+      "en": "seven",
+      "ru": "семь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "7"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-eight",
+      "unitId": "sp2-p1-u04n",
+      "order": 8,
+      "en": "eight",
+      "ru": "восемь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "8"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-nine",
+      "unitId": "sp2-p1-u04n",
+      "order": 9,
+      "en": "nine",
+      "ru": "девять",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "9"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-ten",
+      "unitId": "sp2-p1-u04n",
+      "order": 10,
+      "en": "ten",
+      "ru": "десять",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "10"
+      ],
+      "partOfSpeech": "number",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-eleven",
+      "unitId": "sp2-p1-u04n",
+      "order": 11,
+      "en": "eleven",
+      "ru": "одиннадцать",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "11"
+      ],
+      "partOfSpeech": "numeral",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04n-twelve",
+      "unitId": "sp2-p1-u04n",
+      "order": 12,
+      "en": "twelve",
+      "ru": "двенадцать",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "12"
+      ],
+      "partOfSpeech": "numeral",
+      "semanticCategory": "numbers"
+    },
+    {
+      "id": "sp2-p1-u04-birthday",
+      "unitId": "sp2-p1-u04",
+      "order": 1,
+      "en": "birthday",
+      "ru": "день рождения",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-candle",
+      "unitId": "sp2-p1-u04",
+      "order": 2,
+      "en": "candle",
+      "ru": "свеча",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "свечка"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-party",
+      "unitId": "sp2-p1-u04",
+      "order": 3,
+      "en": "party",
+      "ru": "вечеринка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "праздник"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-happy",
+      "unitId": "sp2-p1-u04",
+      "order": 4,
+      "en": "happy",
+      "ru": "счастливый",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "радостный",
+        "весёлый",
+        "рад",
+        "рада",
+        "счастливая",
+        "счастливое",
+        "счастливые"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-sad",
+      "unitId": "sp2-p1-u04",
+      "order": 5,
+      "en": "sad",
+      "ru": "грустный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "печальный",
+        "грустно",
+        "грустная",
+        "грустное",
+        "грустные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-happy-birthday",
+      "unitId": "sp2-p1-u04",
+      "order": 6,
+      "en": "Happy birthday!",
+      "ru": "С днём рождения!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Поздравляю с днём рождения"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-how-old-are-you",
+      "unitId": "sp2-p1-u04",
+      "order": 7,
+      "en": "How old are you?",
+      "ru": "Сколько тебе лет?",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Сколько вам лет"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-age",
+      "unitId": "sp2-p1-u04",
+      "order": 8,
+      "en": "age",
+      "ru": "возраст",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-country",
+      "unitId": "sp2-p1-u04",
+      "order": 9,
+      "en": "country",
+      "ru": "страна",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "partOfSpeech": "noun",
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-city",
+      "unitId": "sp2-p1-u04",
+      "order": 10,
+      "en": "city",
+      "ru": "большой город",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "город",
+        "крупный город"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-town",
+      "unitId": "sp2-p1-u04",
+      "order": 11,
+      "en": "town",
+      "ru": "городок",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "город",
+        "небольшой город",
+        "маленький город"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-village",
+      "unitId": "sp2-p1-u04",
+      "order": 12,
+      "en": "village",
+      "ru": "деревня",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "село"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-russia",
+      "unitId": "sp2-p1-u04",
+      "order": 13,
+      "en": "Russia",
+      "ru": "Россия",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-i-live-in",
+      "unitId": "sp2-p1-u04",
+      "order": 14,
+      "en": "I live in",
+      "ru": "Я живу в",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u04-im-from",
+      "unitId": "sp2-p1-u04",
+      "order": 15,
+      "en": "I'm from",
+      "ru": "Я из",
+      "acceptedEn": [
+        "I am from"
+      ],
+      "acceptedRu": [
+        "Я родом из"
+      ],
+      "semanticCategory": "my-birthday"
+    },
+    {
+      "id": "sp2-p1-u05-burger",
+      "unitId": "sp2-p1-u05",
+      "order": 1,
+      "en": "burger",
+      "ru": "бургер",
+      "acceptedEn": [
+        "hamburger"
+      ],
+      "acceptedRu": [
+        "гамбургер"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-chips",
+      "unitId": "sp2-p1-u05",
+      "order": 2,
+      "en": "chips",
+      "ru": "картошка фри",
+      "acceptedEn": [
+        "French fries",
+        "fries"
+      ],
+      "acceptedRu": [
+        "картофель фри",
+        "жареная картошка",
+        "жареный картофель"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-apple",
+      "unitId": "sp2-p1-u05",
+      "order": 3,
+      "en": "apple",
+      "ru": "яблоко",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "яблочко"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-banana",
+      "unitId": "sp2-p1-u05",
+      "order": 4,
+      "en": "banana",
+      "ru": "банан",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-sandwich",
+      "unitId": "sp2-p1-u05",
+      "order": 5,
+      "en": "sandwich",
+      "ru": "бутерброд",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "сэндвич",
+        "сандвич"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-chocolate",
+      "unitId": "sp2-p1-u05",
+      "order": 6,
+      "en": "chocolate",
+      "ru": "шоколад",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "шоколадка"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-biscuit",
+      "unitId": "sp2-p1-u05",
+      "order": 7,
+      "en": "biscuit",
+      "ru": "печенье",
+      "acceptedEn": [
+        "cookie"
+      ],
+      "acceptedRu": [
+        "печенька"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-cake",
+      "unitId": "sp2-p1-u05",
+      "order": 8,
+      "en": "cake",
+      "ru": "торт",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пирожное",
+        "кекс"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-yummy",
+      "unitId": "sp2-p1-u05",
+      "order": 9,
+      "en": "yummy",
+      "ru": "вкусный",
+      "acceptedEn": [
+        "tasty",
+        "delicious"
+      ],
+      "acceptedRu": [
+        "вкусно",
+        "объедение",
+        "вкусная",
+        "вкусное",
+        "вкусные"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-food",
+      "unitId": "sp2-p1-u05",
+      "order": 10,
+      "en": "food",
+      "ru": "еда",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пища"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u05-whats-your-favourite-food",
+      "unitId": "sp2-p1-u05",
+      "order": 11,
+      "en": "What's your favourite food?",
+      "ru": "Какая у тебя любимая еда?",
+      "acceptedEn": [
+        "What is your favourite food",
+        "What's your favorite food",
+        "What is your favorite food"
+      ],
+      "acceptedRu": [
+        "Какая твоя любимая еда",
+        "Какую еду ты любишь больше всего",
+        "Какая у вас любимая еда"
+      ],
+      "semanticCategory": "yummy-chocolate"
+    },
+    {
+      "id": "sp2-p1-u06-ice-cream",
+      "unitId": "sp2-p1-u06",
+      "order": 1,
+      "en": "ice cream",
+      "ru": "мороженое",
+      "acceptedEn": [
+        "ice-cream"
+      ],
+      "acceptedRu": [],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-pizza",
+      "unitId": "sp2-p1-u06",
+      "order": 2,
+      "en": "pizza",
+      "ru": "пицца",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-milk",
+      "unitId": "sp2-p1-u06",
+      "order": 3,
+      "en": "milk",
+      "ru": "молоко",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-orange-juice",
+      "unitId": "sp2-p1-u06",
+      "order": 4,
+      "en": "orange juice",
+      "ru": "апельсиновый сок",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "сок из апельсинов"
+      ],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-chocolate-cake",
+      "unitId": "sp2-p1-u06",
+      "order": 5,
+      "en": "chocolate cake",
+      "ru": "шоколадный торт",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "шоколадное пирожное",
+        "шоколадный кекс"
+      ],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-eat",
+      "unitId": "sp2-p1-u06",
+      "order": 6,
+      "en": "eat",
+      "ru": "есть",
+      "acceptedEn": [
+        "to eat"
+      ],
+      "acceptedRu": [
+        "кушать",
+        "съесть"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-like",
+      "unitId": "sp2-p1-u06",
+      "order": 7,
+      "en": "like",
+      "ru": "нравиться",
+      "acceptedEn": [
+        "to like"
+      ],
+      "acceptedRu": [
+        "любить"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-i-like",
+      "unitId": "sp2-p1-u06",
+      "order": 8,
+      "en": "I like",
+      "ru": "Мне нравится",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Мне нравятся",
+        "Я люблю"
+      ],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-i-dont-like",
+      "unitId": "sp2-p1-u06",
+      "order": 9,
+      "en": "I don't like",
+      "ru": "Мне не нравится",
+      "acceptedEn": [
+        "I do not like"
+      ],
+      "acceptedRu": [
+        "Мне не нравятся",
+        "Я не люблю"
+      ],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-u06-make-a-wish",
+      "unitId": "sp2-p1-u06",
+      "order": 10,
+      "en": "make a wish",
+      "ru": "загадать желание",
+      "acceptedEn": [
+        "to make a wish"
+      ],
+      "acceptedRu": [
+        "загадай желание",
+        "загадывать желание"
+      ],
+      "semanticCategory": "my-favourite-food"
+    },
+    {
+      "id": "sp2-p1-letters1-ant",
+      "unitId": "sp2-p1-letters1",
+      "order": 1,
+      "en": "ant",
+      "ru": "муравей",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-cat",
+      "unitId": "sp2-p1-letters1",
+      "order": 2,
+      "en": "cat",
+      "ru": "кошка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кот",
+        "кошечка",
+        "котик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-dog",
+      "unitId": "sp2-p1-letters1",
+      "order": 3,
+      "en": "dog",
+      "ru": "собака",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пёс",
+        "собачка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-egg",
+      "unitId": "sp2-p1-letters1",
+      "order": 4,
+      "en": "egg",
+      "ru": "яйцо",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "яичко"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-flag",
+      "unitId": "sp2-p1-letters1",
+      "order": 5,
+      "en": "flag",
+      "ru": "флаг",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "флажок"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-glass",
+      "unitId": "sp2-p1-letters1",
+      "order": 6,
+      "en": "glass",
+      "ru": "стакан",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "стаканчик"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-horse",
+      "unitId": "sp2-p1-letters1",
+      "order": 7,
+      "en": "horse",
+      "ru": "лошадь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "конь",
+        "лошадка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-ink",
+      "unitId": "sp2-p1-letters1",
+      "order": 8,
+      "en": "ink",
+      "ru": "чернила",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-jug",
+      "unitId": "sp2-p1-letters1",
+      "order": 9,
+      "en": "jug",
+      "ru": "кувшин",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кувшинчик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-kangaroo",
+      "unitId": "sp2-p1-letters1",
+      "order": 10,
+      "en": "kangaroo",
+      "ru": "кенгуру",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-lamp",
+      "unitId": "sp2-p1-letters1",
+      "order": 11,
+      "en": "lamp",
+      "ru": "лампа",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "лампочка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-mouse",
+      "unitId": "sp2-p1-letters1",
+      "order": 12,
+      "en": "mouse",
+      "ru": "мышь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "мышка",
+        "мышонок"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-nest",
+      "unitId": "sp2-p1-letters1",
+      "order": 13,
+      "en": "nest",
+      "ru": "гнездо",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "гнёздышко"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-orange",
+      "unitId": "sp2-p1-letters1",
+      "order": 14,
+      "en": "orange",
+      "ru": "апельсин",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-pin",
+      "unitId": "sp2-p1-letters1",
+      "order": 15,
+      "en": "pin",
+      "ru": "булавка",
+      "acceptedEn": [
+        "safety pin"
+      ],
+      "acceptedRu": [
+        "английская булавка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters1-queen",
+      "unitId": "sp2-p1-letters1",
+      "order": 16,
+      "en": "queen",
+      "ru": "королева",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-rabbit",
+      "unitId": "sp2-p1-letters2",
+      "order": 1,
+      "en": "rabbit",
+      "ru": "кролик",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кроличек"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-snake",
+      "unitId": "sp2-p1-letters2",
+      "order": 2,
+      "en": "snake",
+      "ru": "змея",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "змейка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-tree",
+      "unitId": "sp2-p1-letters2",
+      "order": 3,
+      "en": "tree",
+      "ru": "дерево",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-umbrella",
+      "unitId": "sp2-p1-letters2",
+      "order": 4,
+      "en": "umbrella",
+      "ru": "зонт",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "зонтик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-vest",
+      "unitId": "sp2-p1-letters2",
+      "order": 5,
+      "en": "vest",
+      "ru": "жилет",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "жилетка",
+        "майка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-box",
+      "unitId": "sp2-p1-letters2",
+      "order": 6,
+      "en": "box",
+      "ru": "коробка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "коробочка",
+        "ящик"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-yacht",
+      "unitId": "sp2-p1-letters2",
+      "order": 7,
+      "en": "yacht",
+      "ru": "яхта",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-zip",
+      "unitId": "sp2-p1-letters2",
+      "order": 8,
+      "en": "zip",
+      "ru": "застёжка-молния",
+      "acceptedEn": [
+        "zipper"
+      ],
+      "acceptedRu": [
+        "молния",
+        "застёжка молния",
+        "замок-молния"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-alphabet",
+      "unitId": "sp2-p1-letters2",
+      "order": 9,
+      "en": "alphabet",
+      "ru": "алфавит",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "азбука"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-letters2-letter",
+      "unitId": "sp2-p1-letters2",
+      "order": 10,
+      "en": "letter",
+      "ru": "буква",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-sheep",
+      "unitId": "sp2-p1-sounds",
+      "order": 1,
+      "en": "sheep",
+      "ru": "овца",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "овечка",
+        "овцы"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-fish",
+      "unitId": "sp2-p1-sounds",
+      "order": 2,
+      "en": "fish",
+      "ru": "рыба",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "рыбка",
+        "рыбы"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-ship",
+      "unitId": "sp2-p1-sounds",
+      "order": 3,
+      "en": "ship",
+      "ru": "корабль",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кораблик",
+        "судно"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-chick",
+      "unitId": "sp2-p1-sounds",
+      "order": 4,
+      "en": "chick",
+      "ru": "цыплёнок",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "птенец"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-cheese",
+      "unitId": "sp2-p1-sounds",
+      "order": 5,
+      "en": "cheese",
+      "ru": "сыр",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-thumb",
+      "unitId": "sp2-p1-sounds",
+      "order": 6,
+      "en": "thumb",
+      "ru": "большой палец руки",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "большой палец",
+        "большой палец на руке"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-this",
+      "unitId": "sp2-p1-sounds",
+      "order": 7,
+      "en": "this",
+      "ru": "этот",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "эта",
+        "это"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-the",
+      "unitId": "sp2-p1-sounds",
+      "order": 8,
+      "en": "the",
+      "ru": "определённый артикль",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "артикль"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-photo",
+      "unitId": "sp2-p1-sounds",
+      "order": 9,
+      "en": "photo",
+      "ru": "фотография",
+      "acceptedEn": [
+        "photograph"
+      ],
+      "acceptedRu": [
+        "фото",
+        "снимок"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-dolphin",
+      "unitId": "sp2-p1-sounds",
+      "order": 10,
+      "en": "dolphin",
+      "ru": "дельфин",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-sounds-elephant",
+      "unitId": "sp2-p1-sounds",
+      "order": 11,
+      "en": "elephant",
+      "ru": "слон",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "слоник"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-today",
+      "unitId": "sp2-p1-familyplus",
+      "order": 1,
+      "en": "today",
+      "ru": "сегодня",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-everyone",
+      "unitId": "sp2-p1-familyplus",
+      "order": 2,
+      "en": "everyone",
+      "ru": "все",
+      "acceptedEn": [
+        "everybody"
+      ],
+      "acceptedRu": [
+        "каждый"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-school",
+      "unitId": "sp2-p1-familyplus",
+      "order": 3,
+      "en": "school",
+      "ru": "школа",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-at-school",
+      "unitId": "sp2-p1-familyplus",
+      "order": 4,
+      "en": "at school",
+      "ru": "в школе",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-now",
+      "unitId": "sp2-p1-familyplus",
+      "order": 5,
+      "en": "now",
+      "ru": "сейчас",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "теперь"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-open-your-eyes",
+      "unitId": "sp2-p1-familyplus",
+      "order": 6,
+      "en": "Open your eyes!",
+      "ru": "Открой глаза!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Откройте глаза",
+        "Открывай глаза"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-close-your-eyes",
+      "unitId": "sp2-p1-familyplus",
+      "order": 7,
+      "en": "Close your eyes!",
+      "ru": "Закрой глаза!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Закройте глаза",
+        "Закрывай глаза"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-his",
+      "unitId": "sp2-p1-familyplus",
+      "order": 8,
+      "en": "his",
+      "ru": "его",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-her",
+      "unitId": "sp2-p1-familyplus",
+      "order": 9,
+      "en": "her",
+      "ru": "её",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-tea",
+      "unitId": "sp2-p1-familyplus",
+      "order": 10,
+      "en": "tea",
+      "ru": "чай",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-come-in",
+      "unitId": "sp2-p1-familyplus",
+      "order": 11,
+      "en": "come in",
+      "ru": "входи",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "войдите",
+        "заходи",
+        "заходите"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-familyplus-get-ready",
+      "unitId": "sp2-p1-familyplus",
+      "order": 12,
+      "en": "get ready",
+      "ru": "приготовься",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "приготовьтесь",
+        "готовься",
+        "готовьтесь"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-look-at",
+      "unitId": "sp2-p1-homeplus",
+      "order": 1,
+      "en": "look at",
+      "ru": "смотреть на",
+      "acceptedEn": [
+        "to look at"
+      ],
+      "acceptedRu": [
+        "посмотри на",
+        "смотри на",
+        "посмотреть на"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-see",
+      "unitId": "sp2-p1-homeplus",
+      "order": 2,
+      "en": "see",
+      "ru": "видеть",
+      "acceptedEn": [
+        "to see"
+      ],
+      "acceptedRu": [
+        "увидеть"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-lovely",
+      "unitId": "sp2-p1-homeplus",
+      "order": 3,
+      "en": "lovely",
+      "ru": "прекрасный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "чудесный",
+        "красивый",
+        "прелестный",
+        "прекрасная",
+        "прекрасное",
+        "прекрасные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-nice",
+      "unitId": "sp2-p1-homeplus",
+      "order": 4,
+      "en": "nice",
+      "ru": "приятный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "хороший",
+        "милый",
+        "приятная",
+        "приятное",
+        "приятные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-come-here",
+      "unitId": "sp2-p1-homeplus",
+      "order": 5,
+      "en": "come here",
+      "ru": "иди сюда",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "идите сюда",
+        "подойди сюда"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-quick",
+      "unitId": "sp2-p1-homeplus",
+      "order": 6,
+      "en": "Quick!",
+      "ru": "Скорее!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Быстрее",
+        "Быстро"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-clean",
+      "unitId": "sp2-p1-homeplus",
+      "order": 7,
+      "en": "clean",
+      "ru": "чистый",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "чистая",
+        "чистое",
+        "чистые"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-outside",
+      "unitId": "sp2-p1-homeplus",
+      "order": 8,
+      "en": "outside",
+      "ru": "снаружи",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "на улице",
+        "вне"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-chimney",
+      "unitId": "sp2-p1-homeplus",
+      "order": 9,
+      "en": "chimney",
+      "ru": "дымоход",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "печная труба",
+        "труба"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-smoke",
+      "unitId": "sp2-p1-homeplus",
+      "order": 10,
+      "en": "smoke",
+      "ru": "дым",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-hall",
+      "unitId": "sp2-p1-homeplus",
+      "order": 11,
+      "en": "hall",
+      "ru": "прихожая",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "холл",
+        "коридор"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-stairs",
+      "unitId": "sp2-p1-homeplus",
+      "order": 12,
+      "en": "stairs",
+      "ru": "лестница",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "ступеньки"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-footprints",
+      "unitId": "sp2-p1-homeplus",
+      "order": 13,
+      "en": "footprints",
+      "ru": "следы",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "отпечатки ног",
+        "следы ног"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-homeplus-bubbles",
+      "unitId": "sp2-p1-homeplus",
+      "order": 14,
+      "en": "bubbles",
+      "ru": "пузырьки",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пузыри",
+        "мыльные пузыри"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-the-uk",
+      "unitId": "sp2-p1-garden",
+      "order": 1,
+      "en": "the UK",
+      "ru": "Соединённое Королевство",
+      "acceptedEn": [
+        "UK",
+        "the United Kingdom",
+        "United Kingdom"
+      ],
+      "acceptedRu": [
+        "Великобритания"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-people",
+      "unitId": "sp2-p1-garden",
+      "order": 2,
+      "en": "people",
+      "ru": "люди",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-their",
+      "unitId": "sp2-p1-garden",
+      "order": 3,
+      "en": "their",
+      "ru": "их",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-them",
+      "unitId": "sp2-p1-garden",
+      "order": 4,
+      "en": "them",
+      "ru": "им",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "их",
+        "ними",
+        "них"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-bird-house",
+      "unitId": "sp2-p1-garden",
+      "order": 5,
+      "en": "bird house",
+      "ru": "скворечник",
+      "acceptedEn": [
+        "birdhouse",
+        "nest box"
+      ],
+      "acceptedRu": [
+        "домик для птиц",
+        "домик для птичек"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-greenhouse",
+      "unitId": "sp2-p1-garden",
+      "order": 6,
+      "en": "greenhouse",
+      "ru": "теплица",
+      "acceptedEn": [
+        "green house"
+      ],
+      "acceptedRu": [
+        "парник"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-gnome",
+      "unitId": "sp2-p1-garden",
+      "order": 7,
+      "en": "gnome",
+      "ru": "гном",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "гномик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-country-house",
+      "unitId": "sp2-p1-garden",
+      "order": 8,
+      "en": "country house",
+      "ru": "дача",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "загородный дом",
+        "загородный домик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-grow",
+      "unitId": "sp2-p1-garden",
+      "order": 9,
+      "en": "grow",
+      "ru": "выращивать",
+      "acceptedEn": [
+        "to grow"
+      ],
+      "acceptedRu": [
+        "расти",
+        "вырастить"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-fruit",
+      "unitId": "sp2-p1-garden",
+      "order": 10,
+      "en": "fruit",
+      "ru": "фрукт",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "фрукты"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-vegetable",
+      "unitId": "sp2-p1-garden",
+      "order": 11,
+      "en": "vegetable",
+      "ru": "овощ",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-flower",
+      "unitId": "sp2-p1-garden",
+      "order": 12,
+      "en": "flower",
+      "ru": "цветок",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "цветочек"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-garden-love",
+      "unitId": "sp2-p1-garden",
+      "order": 13,
+      "en": "love",
+      "ru": "любить",
+      "acceptedEn": [
+        "to love"
+      ],
+      "acceptedRu": [
+        "обожать"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-craft-matchbox",
+      "unitId": "sp2-p1-craft",
+      "order": 1,
+      "en": "matchbox",
+      "ru": "спичечный коробок",
+      "acceptedEn": [
+        "match box"
+      ],
+      "acceptedRu": [
+        "коробок спичек",
+        "коробок от спичек"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-craft-paper-clip",
+      "unitId": "sp2-p1-craft",
+      "order": 2,
+      "en": "paper clip",
+      "ru": "скрепка",
+      "acceptedEn": [
+        "paperclip"
+      ],
+      "acceptedRu": [
+        "канцелярская скрепка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-craft-toothpick",
+      "unitId": "sp2-p1-craft",
+      "order": 3,
+      "en": "toothpick",
+      "ru": "зубочистка",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-craft-string",
+      "unitId": "sp2-p1-craft",
+      "order": 4,
+      "en": "string",
+      "ru": "нитка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "бечёвка",
+        "верёвочка",
+        "шнурок"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-craft-telephone",
+      "unitId": "sp2-p1-craft",
+      "order": 5,
+      "en": "telephone",
+      "ru": "телефон",
+      "acceptedEn": [
+        "phone"
+      ],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-craft-long",
+      "unitId": "sp2-p1-craft",
+      "order": 6,
+      "en": "long",
+      "ru": "длинный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "длинная",
+        "длинное",
+        "длинные"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-mice",
+      "unitId": "sp2-p1-story1",
+      "order": 1,
+      "en": "mice",
+      "ru": "мыши",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "мышки",
+        "мышата"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-the-country",
+      "unitId": "sp2-p1-story1",
+      "order": 2,
+      "en": "the country",
+      "ru": "сельская местность",
+      "acceptedEn": [
+        "countryside",
+        "the countryside"
+      ],
+      "acceptedRu": [
+        "деревня",
+        "за городом"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-town-mouse",
+      "unitId": "sp2-p1-story1",
+      "order": 3,
+      "en": "town mouse",
+      "ru": "городская мышка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "городской мышонок",
+        "городская мышь"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-country-mouse",
+      "unitId": "sp2-p1-story1",
+      "order": 4,
+      "en": "country mouse",
+      "ru": "деревенская мышка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "деревенский мышонок",
+        "деревенская мышь"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-small",
+      "unitId": "sp2-p1-story1",
+      "order": 5,
+      "en": "small",
+      "ru": "маленький",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "небольшой",
+        "маленькая",
+        "маленькое",
+        "маленькие"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-bare",
+      "unitId": "sp2-p1-story1",
+      "order": 6,
+      "en": "bare",
+      "ru": "пустой",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пустая",
+        "пустое",
+        "пустые",
+        "голый"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-very",
+      "unitId": "sp2-p1-story1",
+      "order": 7,
+      "en": "very",
+      "ru": "очень",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-but",
+      "unitId": "sp2-p1-story1",
+      "order": 8,
+      "en": "but",
+      "ru": "но",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "а"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-want",
+      "unitId": "sp2-p1-story1",
+      "order": 9,
+      "en": "want",
+      "ru": "хотеть",
+      "acceptedEn": [
+        "to want"
+      ],
+      "acceptedRu": [
+        "желать"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-go-home",
+      "unitId": "sp2-p1-story1",
+      "order": 10,
+      "en": "go home",
+      "ru": "идти домой",
+      "acceptedEn": [
+        "to go home"
+      ],
+      "acceptedRu": [
+        "пойти домой",
+        "возвращаться домой"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-here",
+      "unitId": "sp2-p1-story1",
+      "order": 11,
+      "en": "here",
+      "ru": "здесь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "тут"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story1-welcome",
+      "unitId": "sp2-p1-story1",
+      "order": 12,
+      "en": "Welcome!",
+      "ru": "Добро пожаловать!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Приветствуем"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-surprise",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 1,
+      "en": "surprise",
+      "ru": "сюрприз",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "неожиданность"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-give",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 2,
+      "en": "give",
+      "ru": "давать",
+      "acceptedEn": [
+        "to give"
+      ],
+      "acceptedRu": [
+        "дать",
+        "дай"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-please",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 3,
+      "en": "please",
+      "ru": "пожалуйста",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "прошу"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-thank-you",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 4,
+      "en": "thank you",
+      "ru": "спасибо",
+      "acceptedEn": [
+        "thanks"
+      ],
+      "acceptedRu": [
+        "благодарю"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-youre-welcome",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 5,
+      "en": "You're welcome!",
+      "ru": "Не за что!",
+      "acceptedEn": [
+        "You are welcome"
+      ],
+      "acceptedRu": [
+        "Пожалуйста"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-too",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 6,
+      "en": "too",
+      "ru": "тоже",
+      "acceptedEn": [
+        "also"
+      ],
+      "acceptedRu": [
+        "также"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-more",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 7,
+      "en": "more",
+      "ru": "больше",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "ещё"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-how-many",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 8,
+      "en": "How many?",
+      "ru": "Сколько?",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Сколько штук"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-candles",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 9,
+      "en": "candles",
+      "ru": "свечи",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "свечки"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-apples",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 10,
+      "en": "apples",
+      "ru": "яблоки",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-eggs",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 11,
+      "en": "eggs",
+      "ru": "яйца",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-burgers",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 12,
+      "en": "burgers",
+      "ru": "бургеры",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "гамбургеры"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-bananas",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 13,
+      "en": "bananas",
+      "ru": "бананы",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-birthdayplus-sandwiches",
+      "unitId": "sp2-p1-birthdayplus",
+      "order": 14,
+      "en": "sandwiches",
+      "ru": "бутерброды",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "сэндвичи",
+        "сандвичи"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-dish",
+      "unitId": "sp2-p1-foodplus",
+      "order": 1,
+      "en": "dish",
+      "ru": "блюдо",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кушанье"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-popular",
+      "unitId": "sp2-p1-foodplus",
+      "order": 2,
+      "en": "popular",
+      "ru": "популярный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "популярная",
+        "популярное",
+        "популярные"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-fish-and-chips",
+      "unitId": "sp2-p1-foodplus",
+      "order": 3,
+      "en": "fish and chips",
+      "ru": "рыба с картошкой фри",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "рыба с картофелем фри",
+        "рыба с картошкой"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-kebab",
+      "unitId": "sp2-p1-foodplus",
+      "order": 4,
+      "en": "kebab",
+      "ru": "кебаб",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "шашлык"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-curry",
+      "unitId": "sp2-p1-foodplus",
+      "order": 5,
+      "en": "curry",
+      "ru": "карри",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-pie",
+      "unitId": "sp2-p1-foodplus",
+      "order": 6,
+      "en": "pie",
+      "ru": "пирог",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пирожок"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-dumplings",
+      "unitId": "sp2-p1-foodplus",
+      "order": 7,
+      "en": "dumplings",
+      "ru": "пельмени",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "клёцки"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-chicken",
+      "unitId": "sp2-p1-foodplus",
+      "order": 8,
+      "en": "chicken",
+      "ru": "курица",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "курятина"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-russian",
+      "unitId": "sp2-p1-foodplus",
+      "order": 9,
+      "en": "Russian",
+      "ru": "русский",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "русская",
+        "русское",
+        "русские",
+        "российский",
+        "российская"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-foodplus-typical",
+      "unitId": "sp2-p1-foodplus",
+      "order": 10,
+      "en": "typical",
+      "ru": "типичный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "обычный",
+        "характерный",
+        "типичная",
+        "типичное",
+        "типичные"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-new-year",
+      "unitId": "sp2-p1-festive",
+      "order": 1,
+      "en": "New Year",
+      "ru": "Новый год",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-christmas",
+      "unitId": "sp2-p1-festive",
+      "order": 2,
+      "en": "Christmas",
+      "ru": "Рождество",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-christmas-tree",
+      "unitId": "sp2-p1-festive",
+      "order": 3,
+      "en": "Christmas tree",
+      "ru": "рождественская ёлка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "ёлка",
+        "новогодняя ёлка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-father-christmas",
+      "unitId": "sp2-p1-festive",
+      "order": 4,
+      "en": "Father Christmas",
+      "ru": "Санта-Клаус",
+      "acceptedEn": [
+        "Santa Claus",
+        "Santa"
+      ],
+      "acceptedRu": [
+        "Санта Клаус",
+        "Дед Мороз",
+        "Санта"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-present",
+      "unitId": "sp2-p1-festive",
+      "order": 5,
+      "en": "present",
+      "ru": "подарок",
+      "acceptedEn": [
+        "gift"
+      ],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-snowman",
+      "unitId": "sp2-p1-festive",
+      "order": 6,
+      "en": "snowman",
+      "ru": "снеговик",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-decorations",
+      "unitId": "sp2-p1-festive",
+      "order": 7,
+      "en": "decorations",
+      "ru": "украшения",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "ёлочные украшения"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-candy-cane",
+      "unitId": "sp2-p1-festive",
+      "order": 8,
+      "en": "candy cane",
+      "ru": "леденец-трость",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "леденец",
+        "карамельная трость",
+        "рождественский леденец"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-bells",
+      "unitId": "sp2-p1-festive",
+      "order": 9,
+      "en": "bells",
+      "ru": "колокольчики",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "колокола"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-christmas-pudding",
+      "unitId": "sp2-p1-festive",
+      "order": 10,
+      "en": "Christmas pudding",
+      "ru": "рождественский пудинг",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-happy-new-year",
+      "unitId": "sp2-p1-festive",
+      "order": 11,
+      "en": "Happy New Year!",
+      "ru": "С Новым годом!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Поздравляю с Новым годом"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-festive-merry-christmas",
+      "unitId": "sp2-p1-festive",
+      "order": 12,
+      "en": "Merry Christmas!",
+      "ru": "С Рождеством!",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "Весёлого Рождества",
+        "Счастливого Рождества"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-meat",
+      "unitId": "sp2-p1-story2",
+      "order": 1,
+      "en": "meat",
+      "ru": "мясо",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-bread",
+      "unitId": "sp2-p1-story2",
+      "order": 2,
+      "en": "bread",
+      "ru": "хлеб",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-honey",
+      "unitId": "sp2-p1-story2",
+      "order": 3,
+      "en": "honey",
+      "ru": "мёд",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-bee",
+      "unitId": "sp2-p1-story2",
+      "order": 4,
+      "en": "bee",
+      "ru": "пчела",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пчёлка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-bees",
+      "unitId": "sp2-p1-story2",
+      "order": 5,
+      "en": "bees",
+      "ru": "пчёлы",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "пчёлки"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-pretty",
+      "unitId": "sp2-p1-story2",
+      "order": 6,
+      "en": "pretty",
+      "ru": "симпатичный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "хорошенький",
+        "красивый",
+        "симпатичная",
+        "симпатичное",
+        "симпатичные"
+      ],
+      "partOfSpeech": "adjective",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-place",
+      "unitId": "sp2-p1-story2",
+      "order": 7,
+      "en": "place",
+      "ru": "место",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-help",
+      "unitId": "sp2-p1-story2",
+      "order": 8,
+      "en": "help",
+      "ru": "помогать",
+      "acceptedEn": [
+        "to help"
+      ],
+      "acceptedRu": [
+        "помочь",
+        "помоги"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-yuk",
+      "unitId": "sp2-p1-story2",
+      "order": 9,
+      "en": "Yuk!",
+      "ru": "Фу!",
+      "acceptedEn": [
+        "Yuck!"
+      ],
+      "acceptedRu": [
+        "Гадость"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-story2-no-thank-you",
+      "unitId": "sp2-p1-story2",
+      "order": 10,
+      "en": "No, thank you!",
+      "ru": "Нет, спасибо!",
+      "acceptedEn": [
+        "No thanks"
+      ],
+      "acceptedRu": [
+        "Спасибо, нет"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-fat",
+      "unitId": "sp2-p1-read1",
+      "order": 1,
+      "en": "fat",
+      "ru": "толстый",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "упитанный",
+        "толстая",
+        "толстое",
+        "толстые"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-cap",
+      "unitId": "sp2-p1-read1",
+      "order": 2,
+      "en": "cap",
+      "ru": "кепка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "бейсболка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-man",
+      "unitId": "sp2-p1-read1",
+      "order": 3,
+      "en": "man",
+      "ru": "мужчина",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "человек"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-lake",
+      "unitId": "sp2-p1-read1",
+      "order": 4,
+      "en": "lake",
+      "ru": "озеро",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-plane",
+      "unitId": "sp2-p1-read1",
+      "order": 5,
+      "en": "plane",
+      "ru": "самолёт",
+      "acceptedEn": [
+        "airplane",
+        "aeroplane"
+      ],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-plate",
+      "unitId": "sp2-p1-read1",
+      "order": 6,
+      "en": "plate",
+      "ru": "тарелка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "тарелочка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-kitten",
+      "unitId": "sp2-p1-read1",
+      "order": 7,
+      "en": "kitten",
+      "ru": "котёнок",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-bike",
+      "unitId": "sp2-p1-read1",
+      "order": 8,
+      "en": "bike",
+      "ru": "велосипед",
+      "acceptedEn": [
+        "bicycle"
+      ],
+      "acceptedRu": [
+        "велик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-kite",
+      "unitId": "sp2-p1-read1",
+      "order": 9,
+      "en": "kite",
+      "ru": "воздушный змей",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "змей"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-ice",
+      "unitId": "sp2-p1-read1",
+      "order": 10,
+      "en": "ice",
+      "ru": "лёд",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-zebra",
+      "unitId": "sp2-p1-read1",
+      "order": 11,
+      "en": "zebra",
+      "ru": "зебра",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-desk",
+      "unitId": "sp2-p1-read1",
+      "order": 12,
+      "en": "desk",
+      "ru": "письменный стол",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "парта"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-leg",
+      "unitId": "sp2-p1-read1",
+      "order": 13,
+      "en": "leg",
+      "ru": "нога",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-dress",
+      "unitId": "sp2-p1-read1",
+      "order": 14,
+      "en": "dress",
+      "ru": "платье",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read1-elf",
+      "unitId": "sp2-p1-read1",
+      "order": 15,
+      "en": "elf",
+      "ru": "эльф",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-sky",
+      "unitId": "sp2-p1-read2",
+      "order": 1,
+      "en": "sky",
+      "ru": "небо",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-baby",
+      "unitId": "sp2-p1-read2",
+      "order": 2,
+      "en": "baby",
+      "ru": "малыш",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "младенец",
+        "ребёнок"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-bone",
+      "unitId": "sp2-p1-read2",
+      "order": 3,
+      "en": "bone",
+      "ru": "кость",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "косточка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-rose",
+      "unitId": "sp2-p1-read2",
+      "order": 4,
+      "en": "rose",
+      "ru": "роза",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-ghost",
+      "unitId": "sp2-p1-read2",
+      "order": 5,
+      "en": "ghost",
+      "ru": "привидение",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "призрак"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-rope",
+      "unitId": "sp2-p1-read2",
+      "order": 6,
+      "en": "rope",
+      "ru": "верёвка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "канат"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-pupil",
+      "unitId": "sp2-p1-read2",
+      "order": 7,
+      "en": "pupil",
+      "ru": "ученик",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "ученица",
+        "школьник",
+        "школьница"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-computer",
+      "unitId": "sp2-p1-read2",
+      "order": 8,
+      "en": "computer",
+      "ru": "компьютер",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-nut",
+      "unitId": "sp2-p1-read2",
+      "order": 9,
+      "en": "nut",
+      "ru": "орех",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "орешек"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-drum",
+      "unitId": "sp2-p1-read2",
+      "order": 10,
+      "en": "drum",
+      "ru": "барабан",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-cup",
+      "unitId": "sp2-p1-read2",
+      "order": 11,
+      "en": "cup",
+      "ru": "чашка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "кружка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-puppy",
+      "unitId": "sp2-p1-read2",
+      "order": 12,
+      "en": "puppy",
+      "ru": "щенок",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-rubber",
+      "unitId": "sp2-p1-read2",
+      "order": 13,
+      "en": "rubber",
+      "ru": "ластик",
+      "acceptedEn": [
+        "eraser"
+      ],
+      "acceptedRu": [
+        "стёрка",
+        "резинка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-sweets",
+      "unitId": "sp2-p1-read2",
+      "order": 14,
+      "en": "sweets",
+      "ru": "конфеты",
+      "acceptedEn": [
+        "candy"
+      ],
+      "acceptedRu": [
+        "сладости"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read2-peas",
+      "unitId": "sp2-p1-read2",
+      "order": 15,
+      "en": "peas",
+      "ru": "горошек",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "горох"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-teeth",
+      "unitId": "sp2-p1-read3",
+      "order": 1,
+      "en": "teeth",
+      "ru": "зубы",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-think",
+      "unitId": "sp2-p1-read3",
+      "order": 2,
+      "en": "think",
+      "ru": "думать",
+      "acceptedEn": [
+        "to think"
+      ],
+      "acceptedRu": [
+        "подумать"
+      ],
+      "partOfSpeech": "verb",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-whale",
+      "unitId": "sp2-p1-read3",
+      "order": 3,
+      "en": "whale",
+      "ru": "кит",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-shell",
+      "unitId": "sp2-p1-read3",
+      "order": 4,
+      "en": "shell",
+      "ru": "ракушка",
+      "acceptedEn": [
+        "seashell"
+      ],
+      "acceptedRu": [
+        "раковина"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-chin",
+      "unitId": "sp2-p1-read3",
+      "order": 5,
+      "en": "chin",
+      "ru": "подбородок",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-cherry",
+      "unitId": "sp2-p1-read3",
+      "order": 6,
+      "en": "cherry",
+      "ru": "вишня",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "черешня"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-beach",
+      "unitId": "sp2-p1-read3",
+      "order": 7,
+      "en": "beach",
+      "ru": "пляж",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-teacher",
+      "unitId": "sp2-p1-read3",
+      "order": 8,
+      "en": "teacher",
+      "ru": "учитель",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "учительница",
+        "преподаватель"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-king",
+      "unitId": "sp2-p1-read3",
+      "order": 9,
+      "en": "king",
+      "ru": "король",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-ring",
+      "unitId": "sp2-p1-read3",
+      "order": 10,
+      "en": "ring",
+      "ru": "кольцо",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "колечко"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-strong",
+      "unitId": "sp2-p1-read3",
+      "order": 11,
+      "en": "strong",
+      "ru": "сильный",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "крепкий",
+        "сильная",
+        "сильное",
+        "сильные"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-jungle",
+      "unitId": "sp2-p1-read3",
+      "order": 12,
+      "en": "jungle",
+      "ru": "джунгли",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-clock",
+      "unitId": "sp2-p1-read3",
+      "order": 13,
+      "en": "clock",
+      "ru": "часы",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "настенные часы"
+      ],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read3-duck",
+      "unitId": "sp2-p1-read3",
+      "order": 14,
+      "en": "duck",
+      "ru": "утка",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "уточка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-grey",
+      "unitId": "sp2-p1-read4",
+      "order": 1,
+      "en": "grey",
+      "ru": "серый",
+      "acceptedEn": [
+        "gray"
+      ],
+      "acceptedRu": [
+        "серая",
+        "серое",
+        "серые"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-day",
+      "unitId": "sp2-p1-read4",
+      "order": 2,
+      "en": "day",
+      "ru": "день",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-say",
+      "unitId": "sp2-p1-read4",
+      "order": 3,
+      "en": "say",
+      "ru": "сказать",
+      "acceptedEn": [
+        "to say"
+      ],
+      "acceptedRu": [
+        "говорить",
+        "скажи"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-friday",
+      "unitId": "sp2-p1-read4",
+      "order": 4,
+      "en": "Friday",
+      "ru": "пятница",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-toy",
+      "unitId": "sp2-p1-read4",
+      "order": 5,
+      "en": "toy",
+      "ru": "игрушка",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "partOfSpeech": "noun",
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-pear",
+      "unitId": "sp2-p1-read4",
+      "order": 6,
+      "en": "pear",
+      "ru": "груша",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-square",
+      "unitId": "sp2-p1-read4",
+      "order": 7,
+      "en": "square",
+      "ru": "квадрат",
+      "acceptedEn": [],
+      "acceptedRu": [],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-bear",
+      "unitId": "sp2-p1-read4",
+      "order": 8,
+      "en": "bear",
+      "ru": "медведь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "мишка"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-hare",
+      "unitId": "sp2-p1-read4",
+      "order": 9,
+      "en": "hare",
+      "ru": "заяц",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "зайчик"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-share",
+      "unitId": "sp2-p1-read4",
+      "order": 10,
+      "en": "share",
+      "ru": "делиться",
+      "acceptedEn": [
+        "to share"
+      ],
+      "acceptedRu": [
+        "поделиться"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-tall",
+      "unitId": "sp2-p1-read4",
+      "order": 11,
+      "en": "tall",
+      "ru": "высокий",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "высокая",
+        "высокое",
+        "высокие"
+      ],
+      "semanticCategory": "supplementary"
+    },
+    {
+      "id": "sp2-p1-read4-all",
+      "unitId": "sp2-p1-read4",
+      "order": 12,
+      "en": "all",
+      "ru": "весь",
+      "acceptedEn": [],
+      "acceptedRu": [
+        "вся",
+        "всё"
+      ],
+      "semanticCategory": "supplementary"
+    }
+  ]
+}

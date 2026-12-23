@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 import workbookFile from "../../../public/academy-stars-1.json";
+import partOneFile from "../../../public/spotlight-2-part-1.json";
+import partTwoFile from "../../../public/spotlight-2-part-2.json";
 import { planCurriculumImport } from "./import";
 import { parseCurriculumBundle } from "./schema";
 import { newConceptsAcrossSources } from "./newConcepts";
@@ -17,6 +19,18 @@ test("loads the actual workbook including Welcome and optional extras", () => {
   expect(workbook.concepts).toHaveLength(263);
   const orange = planCurriculumImport(workbook, []).find((row) => row.concept.en === "orange")!;
   expect(orange).toMatchObject({ ambiguous: true, choice: "review" });
+});
+
+test("both Spotlight parts are independent and reuse shared cards in either order", () => {
+  const first = parseCurriculumBundle(partOneFile);
+  const second = parseCurriculumBundle(partTwoFile);
+  expect([first.curriculumId, first.units.length, first.concepts.length]).toEqual(["spotlight-2-sb-part-1", 26, 318]);
+  expect([second.curriculumId, second.units.length, second.concepts.length]).toEqual(["spotlight-2-sb-part-2", 22, 226]);
+  for (const [installed, incoming] of [[first, second], [second, first]]) {
+    const rows = planCurriculumImport(incoming, installed.concepts);
+    expect(rows.filter((row) => row.choice.startsWith("link:"))).toHaveLength(28);
+    expect(rows.some((row) => row.choice === "review")).toBe(false);
+  }
 });
 
 test("matches both canonical forms but leaves aliases and other meanings for review", () => {
