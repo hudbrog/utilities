@@ -28,7 +28,7 @@ The parent route (`#parent`) provides today's workload, learner settings, diffic
 
 The committed seed contains 1,372 LLM-reviewed proposals across 62 Duome-derived units. The resumable generation, independent review, incremental parent approval, validation, and assembly workflow is documented in [`docs/curriculum/README.md`](docs/curriculum/README.md). Unreviewed proposals are never question targets or correct answers, but non-excluded proposals may safely enlarge the multiple-choice distractor pool.
 
-The parent **Курс** screen also supports Academy Stars 1 (263 vocabulary entries in 22 independently selectable core/extra blocks) and additional JSON curricula. Import previews reuse matching word identities and existing directional progress, ask about ambiguous matches, and leave new blocks inactive until the parent starts them. Active sources share one daily quota and alternate new vocabulary; a shared word is introduced only once. Imported curricula and their identity mappings are included in backup version 4. See [`docs/curriculum/multiple-sources.md`](docs/curriculum/multiple-sources.md) for the import contract, matching policy, and limitations.
+The parent **Курс** screen offers Academy Stars 1 and both parts of Spotlight 2 as separate offline courses. Parents can also import JSON curricula. The preview reuses matching words and existing directional progress, asks about ambiguous matches, and leaves new blocks inactive until the parent starts them. Active sources share one daily quota and alternate new vocabulary. A shared word is introduced only once. Backups include imported curricula and their identity mappings. See [`docs/curriculum/multiple-sources.md`](docs/curriculum/multiple-sources.md) for course details and the import contract.
 
 The previous math trainer is preserved at [`/utilities/legacy/math-trainer.html`](https://hudbrog.github.io/utilities/legacy/math-trainer.html).
 
@@ -79,7 +79,7 @@ Pushes to `main` run the pinned GitHub Pages workflow. It installs from the lock
 
 ### English pronunciation
 
-The Duolingo and Academy Stars vocabularies include prerecorded American English
+The Duolingo, Academy Stars and Spotlight vocabularies include prerecorded American English
 from Kokoro v1.0 (`af_heart`). The PWA downloads the complete set on its first
 online installation. In the parent settings, **Готово без интернета** means
 the service worker is ready and all English audio packs are cached.

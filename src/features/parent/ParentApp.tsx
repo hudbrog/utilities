@@ -262,8 +262,9 @@ export function ParentApp({
             <option value="duolingo-ru-en">Duolingo</option>
             {snapshot.importedCurricula.map((source) => <option key={source.id} value={source.id}>{source.title}</option>)}
           </select></label>
-          <CurriculumImport academyInstalled={snapshot.importedCurricula.some((source) => source.id === "academy-stars-1-workbook-2017")} onImported={async (id) => {
-            await refresh(); setSelectedCourse(id); setSelectedReviewUnit(null); setMessage("Курс добавлен. Включите нужные блоки; остальные останутся на паузе.");
+          <CurriculumImport installedIds={snapshot.importedCurricula.map((source) => source.id)} onImported={async (id) => {
+            await refresh(); setSelectedCourse(id); setSelectedReviewUnit(null); setExpandedImportedUnit(null);
+            setMessage("Курс добавлен. Включите нужные блоки. Остальные останутся на паузе.");
           }} />
           {selectedCourse !== "duolingo-ru-en" ? <>
             <h2>{snapshot.importedCurricula.find((source) => source.id === selectedCourse)?.title}</h2>

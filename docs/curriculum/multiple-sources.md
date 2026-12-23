@@ -4,12 +4,18 @@ The learner has one vocabulary history. A curriculum block contains references t
 
 ## Parent flow
 
-1. Open **Для взрослого → Курс → Добавить Academy Stars 1**, or **Добавить набор из JSON** for another source.
+1. Open **Для взрослого → Курс** and select **Добавить Academy Stars 1**, **Добавить Spotlight 2 — часть 1** or **Добавить Spotlight 2 — часть 2**. Use **Добавить набор из JSON** for other sources.
 2. Review the preview. Exact canonical English/Russian matches link automatically. Other English/alias matches and entries containing multiple meanings require a decision. Inspect all rows by disabling the ambiguity filter.
 3. For an uncertain match, choose a shared existing word, a separate word, or skip it. Multi-meaning entries cannot be linked until split in the source file; they may be skipped or kept as a separate card.
 4. Add the blocks, then enable only the units currently being studied. Core vocabulary and extras are separate blocks. Imported units start inactive unless all their words have already been introduced.
 
-The uploaded workbook is packaged unchanged: 263 entries across Welcome and units 1–10, with a core block and an extra block for each. In particular, `orange → апельсин / оранжевый` is flagged rather than silently merged with one sense.
+| Bundled course | Blocks | Entries |
+| --- | ---: | ---: |
+| Academy Stars 1, Welcome and units 1–10 | 22 | 263 |
+| Spotlight 2, part 1, Starter and units 1–6 | 26 | 318 |
+| Spotlight 2, part 2, units 7–15 | 22 | 226 |
+
+The Spotlight sets follow the 2023 two-part Student’s Book. Either part can be installed first. There are 28 common entries across the two sets. The course ID also identifies a copy previously imported from JSON, even if its display name has changed. Check meanings in the preview, for example `to swing` (качаться) and `swing` (качели) need separate cards.
 
 “Already in lessons” means introduced on this device, not mastered. A word in progress or due for review stays on its current schedule. The app does not fetch live Duolingo progress or infer mastery from workbook coverage. Matching words in future Duolingo blocks reserve the same ID but still count as new to the learner until first shown.
 
@@ -61,4 +67,4 @@ Current limits: no automatic coalescing of historical duplicate progress records
 
 ## Validation
 
-Coverage includes database versions 1–3, old backup formats, fresh-device source restoration, shared schedules and answer overrides, idempotent imports, invalid-link/ambiguity rejection, transaction rollback, simultaneous source queues, school-first Duolingo activation, source approval invalidation, and parent import controls. Production builds precache the workbook JSON for offline use.
+Coverage includes database versions 1–3, old backup formats, fresh-device source restoration, shared schedules and answer overrides, idempotent imports, invalid-link/ambiguity rejection, transaction rollback, simultaneous source queues, school-first Duolingo activation, source approval invalidation, and parent import controls. The parent screen, pronunciation generator and build verification share `src/domain/curriculum/bundled.json`. The English PWA precaches each listed file and its recordings.

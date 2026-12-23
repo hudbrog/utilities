@@ -17,15 +17,19 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python tools/pronunciation/generate.py 
 pnpm build && pnpm build:verify
 ```
 
-The generator reads canonical English from both shipped curricula, deduplicates
+The generator reads canonical English from Duolingo and every course in
+`src/domain/curriculum/bundled.json`, deduplicates
 case and surrounding whitespace, and renders each missing word with the US
 Misaki pronunciation dictionary. Set an entry in `PHONES` for a sense-specific
 pronunciation (e.g. *live* meaning «жить»), or in `SPOKEN` for an expansion.
-Listen to the changed recordings before shipping.
+For selected short words in `SECOND_TAKE`, the generator records two readings
+and keeps the second one to improve final consonants. Listen to the changed
+recordings before shipping.
 
 Each pack contains independent 24 kHz mono MP3 clips. Its index stores the pack
 number, byte offset and length for each word. Existing packs supply unchanged clips
-on the next run. The stable buckets keep unrelated packs intact across updates.
+on the next run. Duolingo and Academy Stars keep their original 16 hash buckets.
+Words unique to the additional courses use four more buckets.
 Commit `public/audio/en/` and `src/generated/englishAudio.json` together.
 
 ## Russian spelling hints

@@ -23,8 +23,17 @@ PHONES = {
     'i': 'ˈI', 'a': 'ˈA', 'the': 'ðˈi', 'the us': 'ðə jˌu ˈɛs',
     'a.m.': 'ˌA ˈɛm', 'p.m.': 'pˌi ˈɛm', 'ms.': 'mˈɪz',
     'mr.': 'mˈɪstəɹ', 'mrs.': 'mˈɪsᵻz', 'dr.': 'dˈɑktəɹ',
+    'matryoshka doll': 'mˌɑtɹiˈOʃkə dˈɑl',
+    'bee': 'bˈiː.', 'film': 'fˈɪlm.', 'radio': 'ɹˈAdiO.', 'sunbathe': 'sˈʌnbˌAð.',
+    'vest': 'vˈɛst.', 'village': 'vˈɪlɪʤ.',
 }
 SPOKEN = {'st. petersburg': 'Saint Petersburg', 'ok': 'okay', "'s": 'apostrophe s'}
+# In isolation Kokoro sometimes drops a final consonant or adds a vowel.
+# Render two readings and keep the clearer second one for these short words.
+SECOND_TAKE = {
+    'age', 'camp', 'cap', 'chimp', 'chips', 'cup', 'dish', 'king',
+    'nest', 'peas', 'pick', 'quick!', 'sheep', 'ship', 'sit', 'stay', 'trick',
+}
 
 
 def sha(data):
@@ -48,7 +57,20 @@ def render(item):
     word, phones = item
     if not phones or any(c not in engine.tokenizer.vocab for c in phones):
         raise ValueError(f'Invalid pronunciation for {word!r}: {phones!r}')
+    if word in SECOND_TAKE:
+        phones = phones.rstrip('!')
+        phones = f'{phones}. ... {phones}.'
     samples, rate = engine.create(phones, style, is_phonemes=True, speed=1.0)
+    if word in SECOND_TAKE:
+        # Locate a quiet 20 ms window in the pause between readings.
+        width = int(rate * 0.02)
+        start = int(len(samples) * 0.39)
+        energy = np.cumsum(samples[start:int(len(samples) * 0.59)].astype('float64') ** 2)
+        windows = energy[width:] - energy[:-width]
+        split = int(windows.argmin())
+        if windows[split] / width > 1e-3:
+            raise ValueError(f'No clear pause between readings of {word!r}')
+        samples = samples[start + split + width // 2:]
     if len(samples) < rate * 0.10 or not np.isfinite(samples).all() or np.max(np.abs(samples)) < 0.01:
         raise ValueError(f'Invalid waveform for {word!r}')
     audio = subprocess.run([
@@ -66,10 +88,18 @@ def main():
     parser.add_argument('--workers', type=int, default=2)
     args = parser.parse_args()
     duo = json.loads((ROOT / 'public/curriculum-review.json').read_text())['proposals']
-    workbook = json.loads((ROOT / 'public/academy-stars-1.json').read_text())['concepts']
-    words = sorted({entry['en'].strip().lower() for entry in duo + workbook})
+    bundled = json.loads((ROOT / 'src/domain/curriculum/bundled.json').read_text())
+    # Keep the original Duolingo/Academy recordings in their existing 16 packs.
+    # Additional courses share four smaller packs and reuse any shared words.
+    original = {entry['en'].strip().lower() for entry in duo}
+    additional = set()
+    for course in bundled:
+        entries = json.loads((ROOT / 'public' / course['file']).read_text())['concepts']
+        target = original if course['id'] == 'academy-stars-1-workbook-2017' else additional
+        target.update(entry['en'].strip().lower() for entry in entries)
+    words = sorted(original | additional)
     old = json.loads(INDEX.read_text()) if INDEX.exists() else {}
-    overrides = PHONES | SPOKEN
+    overrides = PHONES | SPOKEN | {word: f'{word}. ... {word}. (second take)' for word in SECOND_TAKE}
     clips = {}
     if old.get('recipe') == RECIPE:
         packs = []
@@ -101,10 +131,12 @@ def main():
                     print(f'Rendered {i}/{len(missing)}', flush=True)
 
     # Stable hash buckets limit download churn when a unit or pronunciation changes.
-    buckets = [bytearray() for _ in range(16)]
+    buckets = [bytearray() for _ in range(20)]
     entries = {}
     for word in words:
         bucket = int(sha(word.encode())[0], 16)
+        if word not in original:
+            bucket = 16 + bucket % 4
         data = clips[word]
         entries[word] = [bucket, len(buckets[bucket]), len(data)]
         buckets[bucket].extend(data)

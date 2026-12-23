@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 
+const bundled = JSON.parse(await readFile("src/domain/curriculum/bundled.json", "utf8"));
 const requiredFiles = [
   "dist/index.html",
   "dist/manifest.webmanifest",
@@ -13,7 +14,7 @@ const requiredFiles = [
   "dist/icons/apple-touch-icon.png",
   "dist/legacy/math-trainer.html",
   "dist/curriculum-review.json",
-  "dist/academy-stars-1.json",
+  ...bundled.map(({ file }) => "dist/" + file),
 ];
 
 await Promise.all(requiredFiles.map((path) => access(path)));
@@ -60,9 +61,15 @@ if (escapedUrls.length > 0) throw new Error(`Build contains URLs outside /utilit
 console.log(`Verified ${requiredFiles.length} required files, ${rootRelativeUrls.length} root-relative URLs, and ${proposalIds.size} curriculum proposals.`);
 
 const audio = JSON.parse(await readFile("src/generated/englishAudio.json", "utf8"));
-const workbook = JSON.parse(await readFile("dist/academy-stars-1.json", "utf8"));
 const worker = await readFile("dist/sw.js", "utf8");
-const vocabulary = new Set([...reviewPackage.proposals, ...workbook.concepts].map(({ en }) => en.trim().toLowerCase()));
+const vocabulary = new Set(reviewPackage.proposals.map(({ en }) => en.trim().toLowerCase()));
+for (const { id, file } of bundled) {
+  const course = JSON.parse(await readFile("dist/" + file, "utf8"));
+  if (course.curriculumId !== id || !worker.includes(file)) {
+    throw new Error("Mismatched or unprecached curriculum: " + file);
+  }
+  for (const { en } of course.concepts) vocabulary.add(en.trim().toLowerCase());
+}
 async function verifyRecordings(audio, vocabulary, folder, prefix, sw) {
   for (const word of vocabulary) {
     if (!Object.hasOwn(audio.clips, word)) throw new Error("Missing recording: " + word);
@@ -106,7 +113,9 @@ for (const subject of ["russian", "multiplication"]) {
     await access(folder + path);
     if (!sw.includes(path)) throw new Error("Missing subject precache entry: " + path);
   }
-  if (sw.includes("audio/en/") || sw.includes("curriculum-review.json")) throw new Error("English assets leaked into " + subject);
+  if (sw.includes("audio/en/") || sw.includes("curriculum-review.json") || bundled.some(({ file }) => sw.includes(file))) {
+    throw new Error("English assets leaked into " + subject);
+  }
   if (subject === "russian") {
     await verifyRecordings(russianAudio, new Set(words.map(({ word }) => word)), folder, "audio/", sw);
     await verifyRecordings(russianSentences, new Set(words.map(({ context }) => context).filter(Boolean)), folder, "audio/", sw);
